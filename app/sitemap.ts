@@ -24,7 +24,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { route: "", priority: 1.0, changeFrequency: "weekly" as const },
         { route: "/tools", priority: 0.9, changeFrequency: "weekly" as const },
         { route: "/blog", priority: 0.8, changeFrequency: "weekly" as const },
-        { route: "/links", priority: 0.5, changeFrequency: "weekly" as const },
         { route: "/compare", priority: 0.8, changeFrequency: "weekly" as const },
         { route: "/community-stacks", priority: 0.8, changeFrequency: "weekly" as const },
         { route: "/about", priority: 0.6, changeFrequency: "monthly" as const },
@@ -37,7 +36,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { route: "/faq", priority: 0.6, changeFrequency: "monthly" as const },
         { route: "/testimonials", priority: 0.5, changeFrequency: "monthly" as const },
         { route: "/roadmap", priority: 0.5, changeFrequency: "monthly" as const },
-        { route: "/guidelines", priority: 0.4, changeFrequency: "monthly" as const },
         { route: "/privacy", priority: 0.3, changeFrequency: "yearly" as const },
         { route: "/terms", priority: 0.3, changeFrequency: "yearly" as const },
     ].map(({ route, priority, changeFrequency }) => ({

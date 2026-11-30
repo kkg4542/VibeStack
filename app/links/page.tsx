@@ -13,6 +13,8 @@ export const metadata: Metadata = {
     title: "vibestack.ai 정리본 모음",
     description: "@vibestack.ai 인스타그램 릴스·카드뉴스에서 약속한 정리본을 한곳에 모았어요.",
     alternates: { canonical: "/links" },
+    // Utility hub for Instagram/Threads bio links, not search content: keep it out of the index.
+    robots: { index: false, follow: true },
 };
 
 export default function LinksPage() {

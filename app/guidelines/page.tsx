@@ -12,6 +12,8 @@ export const metadata: Metadata = {
     title: "Content Guidelines",
     description: "Editorial standards and submission guidelines for tools and stacks featured on VibeStack.",
     alternates: { canonical: "https://usevibestack.com/guidelines" },
+    // Submission-form helper page with no standalone search value.
+    robots: { index: false, follow: true },
 };
 
 export default function ContentGuidelinesPage() {
