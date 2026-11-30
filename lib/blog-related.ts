@@ -152,3 +152,39 @@ export function pickInlineCallout(related: RelatedContent): InlineCallout | null
 
     return null;
 }
+
+/**
+ * Other posts worth reading next, for the "More from the blog" list.
+ *
+ * Blog posts used to link only outward to tool/guide pages, so an older post's
+ * only inbound links were the blog index and a couple of in-body mentions —
+ * too few for Google to bother indexing it. Every post now links to `limit`
+ * siblings: strongest topical match first (shared tags, then same category),
+ * and ties broken by distance from the post's own position in the list, so
+ * the links spread across the archive instead of piling onto the newest posts.
+ * Only same-language posts are considered.
+ */
+export function getRelatedPosts(post: BlogPost, posts: BlogPost[], limit = 4): BlogPost[] {
+    const lang = post.lang ?? "en";
+    const pool = posts.filter((p) => (p.lang ?? "en") === lang);
+    const self = pool.findIndex((p) => p.slug === post.slug);
+    const n = pool.length;
+    const tagSet = new Set((post.tags ?? []).map(normalize).filter(Boolean));
+
+    const ranked = pool
+        .map((p, i) => {
+            const shared = (p.tags ?? []).map(normalize).filter((t) => tagSet.has(t)).length;
+            const score = shared * 3 + (p.category === post.category ? 1 : 0);
+            const d = self < 0 ? i : Math.abs(i - self);
+            return { p, score, dist: Math.min(d, n - d) };
+        })
+        .filter(({ p }) => p.slug !== post.slug)
+        .sort((a, b) => b.score - a.score || a.dist - b.dist)
+        .map(({ p }) => p);
+
+    // The last slot always goes to the next post in the list (wrapping), so the
+    // links form a ring and no post can end up with zero inbound links.
+    const next = self >= 0 && n > 1 ? pool[(self + 1) % n] : undefined;
+    const picked = ranked.filter((p) => p !== next).slice(0, next ? limit - 1 : limit);
+    return next ? [...picked, next] : picked;
+}

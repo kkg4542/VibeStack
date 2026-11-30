@@ -172,3 +172,22 @@ describe("classifyBlogLinkTarget", () => {
         }
     );
 });
+
+describe("getRelatedPosts", () => {
+    it("links every post to 4 same-language siblings, never itself", async () => {
+        const { getRelatedPosts } = await import("@/lib/blog-related");
+        for (const post of blogPosts) {
+            const related = getRelatedPosts(post, blogPosts);
+            expect(related.map((p) => p.slug)).not.toContain(post.slug);
+            expect(related.every((p) => (p.lang ?? "en") === (post.lang ?? "en"))).toBe(true);
+            expect(related.length).toBe(4);
+        }
+    });
+
+    it("gives every post at least one inbound related link", async () => {
+        const { getRelatedPosts } = await import("@/lib/blog-related");
+        const inbound = new Map(blogPosts.map((p) => [p.slug, 0]));
+        for (const post of blogPosts) for (const r of getRelatedPosts(post, blogPosts)) inbound.set(r.slug, inbound.get(r.slug)! + 1);
+        expect([...inbound.entries()].filter(([, c]) => c === 0)).toEqual([]);
+    });
+});

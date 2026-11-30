@@ -7,6 +7,7 @@ import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { StackPromoCard } from "@/components/blog/StackPromoCard";
 import { BlogRelatedLinks } from "@/components/seo/BlogRelatedLinks";
+import { BlogRelatedPosts } from "@/components/seo/BlogRelatedPosts";
 import { BlogInlineCallout } from "@/components/blog/BlogInlineCallout";
 import { InstagramReelCard } from "@/components/blog/InstagramReelCard";
 import { BlogBodyLinkTracker, BLOG_BODY_ID } from "@/components/analytics/BlogBodyLinkTracker";
@@ -219,6 +220,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 </article>
 
                 <BlogRelatedLinks post={post} tools={tools} />
+                <BlogRelatedPosts post={post} posts={blogPosts} />
             </Container>
 
             {/* Structured Data */}
