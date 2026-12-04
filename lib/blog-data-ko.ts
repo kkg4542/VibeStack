@@ -8,6 +8,496 @@ import { BlogPost } from "./blog-types";
  */
 export const postsKo: BlogPost[] = [
   {
+    slug: "custom-gpt-retire-dec-11",
+    lang: "ko",
+    title: "맞춤 GPT 12월 11일 종료: 내가 할 일 3가지 정리",
+    excerpt:
+      "릴스에서 말씀드린 맞춤 GPT(GPTs) 종료 정리본. OpenAI 고객센터 안내 기준으로 만든 사람, 쓰기만 한 사람, 지시문과 파일을 같이 쓰던 사람이 할 일을 나눠 적었어요.",
+    date: "Dec 3, 2026",
+    author: "David Kim",
+    category: "Guide",
+    readTime: "3 min read",
+    image: "/images/blog/custom-gpt-retire-dec-11.png",
+    // No tags: tag matching would drop an English "Our X review" callout mid-article.
+    tags: [],
+    reel: { url: "https://www.instagram.com/vibestack.ai/reel/Dge-adzsmtb/" },
+    content: `
+      <p>릴스에서 말씀드린 정리본이에요. OpenAI 고객센터 안내에 따르면 맞춤 GPT(GPTs, 커스텀 GPT)는 <strong>2026년 12월 11일</strong>에 종료될 예정이고, 모든 ChatGPT 요금제에 해당해요. 일부 기업 계정은 날짜가 다를 수 있어서 계정에 뜨는 안내를 따라야 해요.</p>
+
+      <h2>먼저 안심할 점</h2>
+      <p>예전 GPT와 나눈 대화는 종료 뒤에도 남아요. 다만 내가 만든 GPT라면 안에 넣어 둔 지시문과 파일은 직접 챙겨야 해요.</p>
+
+      <h2>할 일 3갈래</h2>
+      <h3>1. 내가 만든 GPT라면</h3>
+      <ul>
+        <li>이전이 열린 계정에서 <code>My GPTs</code> → <code>Migrate to plugin</code>을 눌러요.</li>
+        <li>지시문은 스킬로, 지식 파일은 참조 파일로 옮겨져요.</li>
+        <li>커스텀 액션과 고른 모델은 안 넘어가요.</li>
+        <li>마지막으로 게시한 버전만 옮겨지고, 초안은 안 넘어가요.</li>
+        <li>이전이 열리는 때는 계정마다 달라요.</li>
+      </ul>
+      <h3>2. 쓰기만 했다면</h3>
+      <p>GPT에 붙은 안내와 만든 사람의 대체 안내를 확인해요. 직접 옮길 필요는 없어요.</p>
+      <h3>3. 지시문과 파일을 같이 쓰던 용도라면</h3>
+      <p>프로젝트로 대신할 수 있어요. 사이드바에서 <code>New project</code> → Project settings에 지시문 붙여넣기 → 파일 올리기 순서예요. 예전 GPT 대화는 프로젝트로 못 옮기고, 커스텀 액션도 옮겨지지 않아요.</p>
+
+      <h2>알아 둘 점</h2>
+      <ul>
+        <li>저희가 직접 해 본 결과가 아니라 OpenAI 고객센터 안내 기준이에요.</li>
+        <li>릴스 속 사이드바와 프로젝트 화면은 다시 그린 재구성이고, 아이콘 이름은 예시예요.</li>
+        <li>한국어 앱의 메뉴 이름은 다를 수 있어요.</li>
+        <li>릴스 속 사람은 AI로 만든 아바타예요.</li>
+      </ul>
+      <p>GPT 만들어 쓰는 분께 이 글을 보내 주세요.</p>
+
+      <h2>출처</h2>
+      <ul>
+        <li><a href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq" target="_blank" rel="noopener noreferrer">OpenAI 고객센터, Custom GPT retirement and migration FAQ</a> (12/1 확인)</li>
+      </ul>
+    `,
+  },
+  {
+    slug: "vibestack-week1-scorecard",
+    lang: "ko",
+    title: "1주차 성적표: 팔로워 0에서 6, 릴스 6편 조회 합계 346",
+    excerpt:
+      "릴스에서 공개한 vibestack.ai 인스타그램 1주차 숫자 정리본. 11/26 기준 인사이트 값과 이번 주에 시험하고 있는 것을 그대로 적었어요.",
+    date: "Dec 2, 2026",
+    author: "David Kim",
+    category: "Guide",
+    readTime: "2 min read",
+    image: "/images/blog/vibestack-week1-scorecard.png",
+    // No tags: tag matching would drop an English "Our X review" callout mid-article.
+    tags: [],
+    reel: { url: "https://www.instagram.com/vibestack.ai/reel/DgcZq4QMgr2/" },
+    content: `
+      <p>릴스에서 말씀드린 숫자를 글로 정리했어요. 일주일 동안 매일 한 편씩(카드뉴스 1편, 릴스 6편) 올리고, 그 숫자를 그대로 공개합니다.</p>
+
+      <h2>11/26 기준 인사이트 값</h2>
+      <ul>
+        <li>팔로워 0 → 6 (0은 11/19 값)</li>
+        <li>릴스 6편</li>
+        <li>조회 합계 346</li>
+        <li>가장 많이 본 편 130회</li>
+      </ul>
+      <p>올린 지 시간이 편마다 달라서, 나중에 올린 편은 아직 집계 중이에요. 아직 작은 숫자예요.</p>
+
+      <h2>이번 주에 시험하고 있는 것</h2>
+      <p>이번 주엔 릴스 길이와 마지막 장면을 바꿔 가며 시험하고 있어요. 결과가 나오면 숫자로 다시 알려 드릴게요.</p>
+
+      <h2>알아 둘 점</h2>
+      <ul>
+        <li>모든 숫자는 11/26에 읽은 값이고, 이 글을 쓴 시점의 값과 다를 수 있어요.</li>
+        <li>팔로워 0은 11/19 값이라 같은 날 기준이 아니에요.</li>
+        <li>원인을 단정하는 글이 아니에요. 숫자만 공개해요.</li>
+      </ul>
+      <p>계정 키우는 친구가 있다면 이 글을 보내 주세요.</p>
+
+      <h2>출처</h2>
+      <ul>
+        <li>vibestack.ai 인스타그램 인사이트 (11/26 기준)</li>
+      </ul>
+    `,
+  },
+  {
+    slug: "chatgpt-scheduled-tasks",
+    lang: "ko",
+    title: "ChatGPT 예약 작업: 한 번 말해 두면 정해진 때에 알아서",
+    excerpt:
+      "릴스에서 소개한 ChatGPT 예약 작업(Scheduled tasks) 정리본. 무료 계정의 한도, 알아 둘 점, 멈추는 곳을 OpenAI 고객센터 안내 기준으로 적었어요.",
+    date: "Dec 1, 2026",
+    author: "David Kim",
+    category: "Guide",
+    readTime: "3 min read",
+    image: "/images/blog/chatgpt-scheduled-tasks.png",
+    // No tags: tag matching would drop an English "Our X review" callout mid-article.
+    tags: [],
+    reel: { url: "https://www.instagram.com/vibestack.ai/reel/DgZ02i_s6Bb/" },
+    content: `
+      <p>릴스에서 말씀드린 정리본이에요. 11/18 'AI 아침 비서' 릴스의 후속편으로, 그때는 따로 설치하고 연결했지만 이번에는 ChatGPT 앱 하나로 하는 방법이에요.</p>
+
+      <h2>무엇을 해 주나요</h2>
+      <p>OpenAI 고객센터에 따르면 ChatGPT는 작업을 한 번 또는 반복해서 실행할 수 있어요(Scheduled tasks). 채팅에 하고 싶은 일을 적으면 작업이 만들어져요.</p>
+      <p>예시(vibestack이 만든 문장): "매일 아침 오늘 날씨랑 우산 필요한지 알려 줘"</p>
+
+      <h2>무료 계정이라면</h2>
+      <ul>
+        <li>켜 둘 수 있는 작업은 3개까지예요(Go도 3개, Plus 5개).</li>
+        <li>한 번 또는 반복 작업을 하루 한 번까지 할 수 있어요.</li>
+        <li>시간은 아침·오후·밤 같은 시간대로 정해져요. 매시간 반복과 정확한 시각은 유료 요금제에서 돼요.</li>
+      </ul>
+
+      <h2>알아 둘 점</h2>
+      <ul>
+        <li>계정·앱·앱 버전에 따라 아직 안 보일 수 있어요.</li>
+        <li>결과를 올리지 않아도 작업이 끝나면 사용 한도는 쓰여요. 필요 없는 작업은 멈춰 두세요.</li>
+        <li>오래 쓰지 않거나 그 대화를 지우면 작업이 멈출 수 있어요.</li>
+        <li>멈추거나 지우는 곳은 <code>Scheduled</code>예요(Settings → Notifications → Manage tasks로도 열려요).</li>
+        <li>음성 대화·GPTs·잠긴 채팅에서는 쓸 수 없어요.</li>
+        <li>알림은 Settings → Notifications에서 Push·Email 중에 골라요.</li>
+      </ul>
+      <p>저희가 직접 해 본 결과가 아니라 OpenAI 고객센터 안내 기준이에요. 릴스 속 채팅 화면은 다시 그린 재구성 화면이고, 한국어 앱의 메뉴 이름은 다를 수 있어요.</p>
+      <p>매일 같은 걸 검색하는 친구에게 이 글을 보내 주세요.</p>
+
+      <h2>출처</h2>
+      <ul>
+        <li><a href="https://help.openai.com/en/articles/10291617" target="_blank" rel="noopener noreferrer">OpenAI 고객센터, Scheduled tasks in ChatGPT</a></li>
+      </ul>
+    `,
+  },
+  {
+    slug: "ai-avatar-gemini-pronunciation",
+    lang: "ko",
+    title: "AI 아바타에게 \"Gemini\"를 말하게 했더니 받아쓰기에 \"개인의\"가 나왔어요",
+    excerpt:
+      "릴스 훅 한 문장을 네 번 만들며 해 본 것을 순서대로 정리했어요. 로마자로 적기, 영어만 따로 만들어 이어 붙이기, 그리고 결국 쓴 방법까지.",
+    date: "Nov 30, 2026",
+    author: "David Kim",
+    category: "Guide",
+    readTime: "3 min read",
+    image: "/images/blog/ai-avatar-gemini-pronunciation.png",
+    // No tags: tag matching would drop an English "Our X review" callout mid-article.
+    tags: [],
+    reel: { url: "https://www.instagram.com/vibestack.ai/reel/DgXQXgfMh94/" },
+    content: `
+      <p>릴스에서 말씀드린 운영 기록이에요. 11/26 릴스 훅에서 4초도 안 되는 한 문장을 네 번 만들었어요. 영어 이름 하나 때문이었어요. 저희가 실제로 해 본 것을 순서대로 적어요(도구: Higgsfield 학습 음성 + Intone 아바타).</p>
+
+      <h2>해 본 것 1. 이름을 로마자로 적기</h2>
+      <p>"Gemini 대화 일부는…"으로 적어 음성을 만들었더니 받아쓰기가 "재미나의 대화 일부는…"이었어요. 받아쓰기만으로는 영어 발음으로 읽혔는지 알 수 없었어요.</p>
+
+      <h2>해 본 것 2. 영어 단어만 따로 만들어 이어 붙이기</h2>
+      <p>같은 목소리로 영어만 따로 만들고, 받아쓰기에서 "Gemini"로 잡힌 조각을 골라 한국어 문장 앞에 붙였어요. 그런데 이 음성으로 아바타 영상을 만들자, 아바타가 다시 말하면서 받아쓰기 세 모델 모두 "개인의"로 바뀌었어요.</p>
+
+      <h2>결국 쓴 방법: 말에서는 빼고, 이름은 화면 글자로</h2>
+      <p>아바타 대사는 "이 대화 일부는 사람 검토자가 볼 수 있어요"로 바꾸고, "Gemini"는 화면 글자로 보여 줬어요. 받아쓰기 세 모델 모두 온전했어요. 아바타 없이 목소리만 쓰는 부분에는 지금도 영어 조각 이어 붙이기를 써요.</p>
+      <p>댓글로 알려 주신 방법도 있어요. 소리 나는 대로 적기, 이름 뒤에 '아/야' 붙이기예요. 저희는 아직 해 보지 않았어요.</p>
+
+      <h2>알아 둘 점</h2>
+      <ul>
+        <li>저희 릴스 한 편에서 겪은 일이에요. 도구와 목소리에 따라 다를 수 있어요.</li>
+        <li>발음은 받아쓰기(whisper)로 확인했어요. 귀로 듣는 느낌과는 다를 수 있어요.</li>
+        <li>"이 방법이 정답"은 아니에요. 저희가 다음 편부터 쓰는 방법이에요.</li>
+      </ul>
+      <p>AI 목소리로 영상을 만드는 친구에게 이 글을 보내 주세요.</p>
+    `,
+  },
+  {
+    slug: "usevibestack-pick-goal-ai-tool-stack",
+    lang: "ko",
+    title: "AI 도구 뭐부터 깔죠? 목표만 고르면 도구 조합이 나와요",
+    excerpt:
+      "usevibestack.com 소개 릴스 정리본. 목표를 고르면 맞는 AI 도구 조합과 설정 순서가 나오는 방식을 'Coding beginners' 예시로 적었어요.",
+    date: "Nov 29, 2026",
+    author: "David Kim",
+    category: "Guide",
+    readTime: "2 min read",
+    image: "/images/blog/usevibestack-pick-goal-ai-tool-stack.png",
+    // No tags: tag matching would drop an English "Our X review" callout mid-article.
+    tags: [],
+    reel: { url: "https://www.instagram.com/vibestack.ai/reel/DgV9ND4MEL1/" },
+    content: `
+      <p>릴스에서 보여 드린 usevibestack.com 이용 방법 정리본이에요. 어떤 AI 도구부터 시작해야 할지 몰라서 못 시작했다면, 목표를 먼저 고르면 돼요.</p>
+
+      <h2>어떻게 쓰나요</h2>
+      <p><a href="https://usevibestack.com" target="_blank" rel="noopener noreferrer">usevibestack.com</a> 첫 화면에서 목표를 고르면, 그 목표에 맞는 AI 도구 조합(스택)과 설정 순서가 나와요.</p>
+
+      <h2>예시: Coding beginners</h2>
+      <p>"Coding beginners"를 고르면 <strong>The Learner Stack (Cursor + Replit)</strong>이 열리고, 설정 순서 4단계가 같이 나와요.</p>
+      <ol>
+        <li>Replit 열기 (설치 없이)</li>
+        <li>Cursor AI로 코드 쓰기</li>
+        <li>쓰면서 바로 설명 받기</li>
+        <li>만들고 바로 공유</li>
+      </ol>
+      <p>둘 다 무료 플랜이 있다고 사이트에 표시돼 있어요. 가격과 한도는 바뀔 수 있으니 각 도구 페이지에서 확인해 주세요.</p>
+
+      <h2>알아 둘 점</h2>
+      <ul>
+        <li>릴스 캡션에 적은 도구·스택 개수는 11/29 사이트 기준이고, 사이트는 계속 바뀌어요.</li>
+        <li>둘러보는 건 무료예요.</li>
+      </ul>
+      <p>목표를 골라 보세요 → <a href="https://usevibestack.com" target="_blank" rel="noopener noreferrer">usevibestack.com</a></p>
+    `,
+  },
+  {
+    slug: "gemini-tasks-hand-off-work",
+    lang: "ko",
+    title: "Gemini Tasks: 묻지 말고 일을 맡겨 보세요, 쓰려면 필요한 것 세 가지",
+    excerpt:
+      "릴스에서 소개한 Gemini Tasks 정리본(11/20 카드뉴스 후속편). 지원 지역, 쓰려면 필요한 조건, 알아 둘 점을 구글 공식 안내 기준으로 적었어요.",
+    date: "Nov 29, 2026",
+    author: "David Kim",
+    category: "Guide",
+    readTime: "3 min read",
+    image: "/images/blog/gemini-tasks-hand-off-work.png",
+    // No tags: tag matching would drop an English "Our X review" callout mid-article.
+    tags: [],
+    reel: { url: "https://www.instagram.com/vibestack.ai/reel/DgUrLu2MnJD/" },
+    content: `
+      <p>릴스에서 말씀드린 정리본이에요. 11/20 카드뉴스의 후속편으로, 이번에는 쓰려면 무엇이 필요한지를 정리했어요.</p>
+
+      <h2>어디서 쓸 수 있나요</h2>
+      <p>구글 블로그와 고객센터에 따르면 Gemini의 Tasks는 미국·일본·한국·캐나다·호주·인도에서 Google AI 구독 없이 쓸 수 있어요. 그 밖의 지역은 Google AI Pro·Ultra 구독이 필요하고, 유럽경제지역·나이지리아·스위스·영국은 제외예요.</p>
+      <p>한국 계정에서 실제로 보이는지는 저희가 확인하지 못했어요. 공식 안내 기준이에요.</p>
+
+      <h2>쓰려면 필요한 것 (고객센터 기준)</h2>
+      <ol>
+        <li>18세 이상</li>
+        <li>개인 Google 계정으로 로그인(회사·학교 계정은 아직 안 돼요)</li>
+        <li>기록(History) 켜짐</li>
+      </ol>
+      <p>기록을 끄면 Tasks는 못 써요. 11/26 릴스에서 끄는 법을 다룬 바로 그 기록 설정이에요. <a href="/blog/gemini-human-reviewers-history-setting">그때 정리한 글</a>도 같이 보세요.</p>
+
+      <h2>켜는 법</h2>
+      <p>Gemini 모바일 앱·Mac 앱·웹에서 입력창 옆 <code>Chat/Task</code> 토글을 Task로 바꾸고 맡길 일을 적어요.</p>
+
+      <h2>알아 둘 점</h2>
+      <ul>
+        <li>순차 배포라 아직 안 보일 수 있어요.</li>
+        <li>문자로 맡기기·이메일 전달·Google Pay 결제는 미국 영어 사용자부터예요.</li>
+        <li>구글은 '구매' 버튼을 누르기 전에 확인을 받도록 설계했고, 지출 상한을 미리 정할 수 있다고 밝혔어요.</li>
+        <li>로그인 정보·결제 정보·민감한 정보는 Task 대화창에 직접 적지 말라고 안내해요.</li>
+        <li>릴스 속 사례(정비소 전화, 전기요금 분석, 장보기)는 발표자가 미국에서 쓴 사례예요.</li>
+        <li>구글도 실수를 다 없애지는 못했다고 밝혔어요. 결과는 꼭 확인하세요.</li>
+      </ul>
+      <p>저희가 직접 써 본 결과가 아니라 구글 공식 문서 기준이에요. Gemini 쓰는 가족에게 이 글을 보내 주세요.</p>
+
+      <h2>출처</h2>
+      <ul>
+        <li><a href="https://blog.google/innovation-and-ai/products/gemini-app/tasks-in-gemini-free-new-features/" target="_blank" rel="noopener noreferrer">Google 블로그, Put Gemini to work for you</a> (2026.11.17)</li>
+        <li><a href="https://support.google.com/gemini/answer/17171264?hl=en" target="_blank" rel="noopener noreferrer">Gemini 앱 릴리스 노트</a> (2026.11.17)</li>
+        <li><a href="https://support.google.com/gemini/answer/17094507?hl=en" target="_blank" rel="noopener noreferrer">고객센터, Manage your tasks &amp; workflows in Gemini Apps</a></li>
+      </ul>
+    `,
+  },
+  {
+    slug: "chatgpt-live-dictation",
+    lang: "ko",
+    title: "ChatGPT 음성 입력(Live Dictation): 말하는 대로 글자, 10분 제한 없어짐",
+    excerpt:
+      "릴스에서 소개한 ChatGPT Live Dictation 정리본. 무엇이 바뀌었는지, 누가 쓸 수 있는지, 음성이 어떻게 보관되는지를 OpenAI 공식 문서 기준으로 적었어요.",
+    date: "Nov 28, 2026",
+    author: "David Kim",
+    category: "Guide",
+    readTime: "3 min read",
+    image: "/images/blog/chatgpt-live-dictation.png",
+    // No tags: tag matching would drop an English "Our X review" callout mid-article.
+    tags: [],
+    reel: { url: "https://www.instagram.com/vibestack.ai/reel/DgSGXhks9Rd/" },
+    content: `
+      <p>릴스에서 말씀드린 정리본이에요. OpenAI 릴리스 노트(11/18 'Live Dictation')에 따르면 받아쓰기가 "더 빠르고 안정적으로(faster and more reliable)" 바뀌었어요.</p>
+
+      <h2>무엇이 바뀌었나요</h2>
+      <ul>
+        <li>말하는 동안 글자로 바뀌어서 받아쓰기가 끝나길 기다리는 시간이 줄어든다고 해요.</li>
+        <li>10분 녹음 제한이 없어졌어요.</li>
+        <li>파형을 누르면 글자를 보이거나 숨길 수 있어요.</li>
+      </ul>
+
+      <h2>누가 쓸 수 있나요</h2>
+      <ul>
+        <li>모든 ChatGPT 요금제</li>
+        <li>iOS·Android·웹·데스크톱 앱</li>
+        <li>전 세계 순차 배포라 아직 안 보일 수 있어요.</li>
+      </ul>
+
+      <h2>쓰는 법</h2>
+      <p>입력창의 마이크 아이콘을 누르고 말하면 돼요. 바뀐 글은 보내기 전에 고칠 수 있어요.</p>
+
+      <h2>알아 둘 점</h2>
+      <ul>
+        <li>받아쓰기 음성은 그 대화가 기록에 남아 있는 동안 보관돼요. 대화를 지우면 30일 안에 함께 지워져요(보안·법적 이유 등 예외 있음).</li>
+        <li>개인 계정에서 음성 공유를 켜 두었다면 받아쓰기 음성이 모델 학습에 쓰일 수 있어요. Settings의 Data controls에서 <code>Include your audio recordings</code>를 끄면 멈춰요(음성 대화 음성도 함께 멈춰요). <a href="/blog/chatgpt-turn-off-model-training">학습 설정 끄는 법</a>도 같이 보세요.</li>
+        <li>비즈니스 요금제는 기본적으로 학습에 쓰지 않는다고 적혀 있어요.</li>
+        <li>한국어를 얼마나 잘 받아 적는지는 발표에 없어요.</li>
+      </ul>
+      <p>저희가 직접 써 본 결과가 아니라 OpenAI 공식 문서 기준이에요. 릴스 속 입력창은 다시 그린 재구성 화면이고, 문장은 vibestack 예시예요.</p>
+      <p>타자가 느린 부모님께 이 글을 보내 주세요.</p>
+
+      <h2>출처</h2>
+      <ul>
+        <li><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener noreferrer">OpenAI, ChatGPT release notes</a> (2026-11-18)</li>
+        <li><a href="https://help.openai.com/en/articles/12168547-voice-dictation-faq" target="_blank" rel="noopener noreferrer">OpenAI 고객센터, Voice Dictation FAQ</a></li>
+      </ul>
+    `,
+  },
+  {
+    slug: "chatgpt-custom-instructions",
+    lang: "ko",
+    title: "ChatGPT 맞춤 지침: 같은 부탁은 한 번만 적어 두세요",
+    excerpt:
+      "릴스에서 소개한 ChatGPT 맞춤 지침(Custom Instructions) 정리본. 설정하는 법, 글자 수 한도, 개인정보 관련 알아 둘 점을 OpenAI 고객센터 안내 기준으로 적었어요.",
+    date: "Nov 27, 2026",
+    author: "David Kim",
+    category: "Guide",
+    readTime: "3 min read",
+    image: "/images/blog/chatgpt-custom-instructions.png",
+    // No tags: tag matching would drop an English "Our X review" callout mid-article.
+    tags: [],
+    reel: { url: "https://www.instagram.com/vibestack.ai/reel/DgPhnxus8ze/" },
+    content: `
+      <p>릴스에서 말씀드린 정리본이에요. OpenAI 고객센터에 따르면 맞춤 지침은 ChatGPT가 답할 때 고려했으면 하는 내용을 적어 두는 곳이에요. 모든 요금제에서 웹·데스크톱·iOS·Android 모두 쓸 수 있어요.</p>
+
+      <h2>설정하는 법 (웹·데스크톱)</h2>
+      <ol>
+        <li><code>Settings</code> → <code>Personalization</code></li>
+        <li><code>Enable customization</code> 켜기</li>
+        <li><code>Custom Instructions</code> 칸에 원하는 걸 적기</li>
+      </ol>
+      <p>모바일 앱은 Settings → Customize ChatGPT예요. 예시(vibestack이 만든 문장): "답은 세 줄 이내로, 존댓말로"</p>
+
+      <h2>알아 둘 점</h2>
+      <ul>
+        <li>무료와 Go는 1,500자, Plus, Pro, Business, Enterprise, Education은 5,000자까지 저장돼요.</li>
+        <li>고치면 바로 적용돼요. 공식 문서에는 '기존 대화에도 적용'과 '이후 대화부터 반영'이 함께 적혀 있어서, 하던 대화에서 안 바뀌면 새 대화를 열어 보세요.</li>
+        <li>적은 내용도 모델 성능 개선에 쓰일 수 있어요. <a href="/blog/chatgpt-turn-off-model-training">11/24 릴스에서 다룬 학습 설정</a>으로 뺄 수 있어요.</li>
+        <li>서드파티 플러그인을 쓰면 지침 내용 중 관련 정보가 플러그인 개발자에게 전달될 수 있어요.</li>
+        <li>공유 링크로 대화를 보는 사람에게는 지침이 보이지 않아요.</li>
+        <li>그래서 비밀번호·건강·회사 기밀처럼 민감한 정보는 적지 않는 게 좋아요.</li>
+      </ul>
+      <p>저희가 직접 해 본 결과가 아니라 OpenAI 고객센터 안내 기준이에요. 릴스 속 설정 화면은 안내를 바탕으로 다시 그린 재구성 화면이고, 한국어 앱의 메뉴 이름은 다를 수 있어요.</p>
+      <p>ChatGPT를 매일 쓰는 동료에게 이 글을 보내 주세요.</p>
+
+      <h2>출처</h2>
+      <ul>
+        <li><a href="https://help.openai.com/en/articles/8096356" target="_blank" rel="noopener noreferrer">OpenAI 고객센터, ChatGPT Custom Instructions</a></li>
+      </ul>
+    `,
+  },
+  {
+    slug: "gemini-human-reviewers-history-setting",
+    lang: "ko",
+    title: "Gemini에 쓴 대화 일부는 사람이 검토할 수 있어요: 기록 설정 확인하는 법",
+    excerpt:
+      "릴스에서 소개한 Gemini 사람 검토와 기록(History) 설정 정리본. 구글 고객센터 안내 기준으로 알아 둘 점, 기록 끄는 법, 임시 채팅을 적었어요.",
+    date: "Nov 26, 2026",
+    author: "David Kim",
+    category: "Guide",
+    readTime: "4 min read",
+    image: "/images/blog/gemini-human-reviewers-history-setting.png",
+    // No tags: tag matching would drop an English "Our X review" callout mid-article.
+    tags: [],
+    reel: { url: "https://www.instagram.com/vibestack.ai/reel/DgM8yBCs7hg/" },
+    content: `
+      <p>릴스에서 말씀드린 정리본이에요. 구글 고객센터(Gemini 앱 개인정보 허브)에 따르면 서비스 개선을 위해 사람 검토자(서비스 제공업체의 검토자 포함)가 수집된 데이터 일부를 검토해요. 구글은 "검토자가 보면 안 되는 기밀 정보는 넣지 말라"고 적어 두었어요.</p>
+
+      <h2>알아 둘 점</h2>
+      <ul>
+        <li>검토된 대화는 서비스 제공업체에 보내기 전에 계정과 분리돼요.</li>
+        <li>검토된 대화는 기록을 지워도 지워지지 않고 최대 3년 보관돼요.</li>
+        <li>History를 꺼도 대화는 약 2개월 저장돼요.</li>
+        <li>설정과 상관없이 답변과 보호 목적으로는 사람 검토가 있을 수 있어요.</li>
+        <li>History를 끄면 일부 연결 앱을 쓸 수 없어요.</li>
+        <li>꺼도 피드백을 보낸 대화는 학습에 쓰일 수 있어요.</li>
+      </ul>
+
+      <h2>기록 끄는 법 (웹, 개인 계정)</h2>
+      <ol>
+        <li>gemini.google.com 아래쪽 <code>Settings</code> → <code>History</code></li>
+        <li>위쪽 On → <code>Turn off</code> (또는 <code>Turn off and delete history</code>)</li>
+        <li>민감한 질문은 임시 채팅으로 해요. 임시 채팅은 AI 학습에는 쓰이지 않지만 약 2개월은 저장돼요.</li>
+      </ol>
+      <p>기록은 두고 학습만 끄려면 History에서 <code>Chat content including text &amp; uploads</code> 체크를 풀어요.</p>
+      <p>자동 삭제는 기본 18개월이고 3개월·36개월로 바꿀 수 있어요. 회사·학교 계정은 관리자가 설정을 관리해요.</p>
+      <p>릴스 속 설정 화면은 고객센터 설명을 바탕으로 다시 그린 재구성 화면이에요. 실제 메뉴 이름은 앱 언어에 따라 다를 수 있어요.</p>
+      <p>Gemini 쓰는 가족에게 이 글을 보내 주세요.</p>
+
+      <h2>출처</h2>
+      <ul>
+        <li><a href="https://support.google.com/gemini/answer/13594961?hl=en" target="_blank" rel="noopener noreferrer">Google 고객센터, Gemini Apps Privacy Hub</a></li>
+        <li><a href="https://support.google.com/gemini/answer/13278892?hl=en" target="_blank" rel="noopener noreferrer">Google 고객센터, Manage &amp; delete your history in Gemini Apps</a></li>
+      </ul>
+    `,
+  },
+  {
+    slug: "reels-first-3-seconds-4s-vs-22s",
+    lang: "ko",
+    title: "비슷한 길이의 우리 릴스 두 편, 평균 재생 4초 대 22초: 첫 3초의 차이 세 가지",
+    excerpt:
+      "릴스에서 공개한 우리 계정 숫자 정리본. 11/19 기준 Meta 비즈니스 스위트 값과 두 릴스의 첫 3초에서 달랐던 세 가지를 그대로 적었어요.",
+    date: "Nov 25, 2026",
+    author: "David Kim",
+    category: "Guide",
+    readTime: "3 min read",
+    image: "/images/blog/reels-first-3-seconds-4s-vs-22s.png",
+    // No tags: tag matching would drop an English "Our X review" callout mid-article.
+    tags: [],
+    reel: { url: "https://www.instagram.com/vibestack.ai/reel/DgKYFm1MPwF/" },
+    content: `
+      <p>릴스에서 말씀드린 숫자를 글로 정리했어요. AI 팀으로 이 계정을 운영하면서 나온 실제 숫자예요(11/19 기준, Meta 비즈니스 스위트).</p>
+
+      <h2>계정 숫자 (11/19 기준)</h2>
+      <ul>
+        <li>릴스 12편, 조회 합계 1,198회</li>
+        <li>팔로워 0명</li>
+        <li>비교한 두 편의 평균 재생은 4초(조회 126회)와 22초(조회 109회)</li>
+      </ul>
+
+      <h2>첫 3초에서 달랐던 세 가지</h2>
+      <ol>
+        <li>22초 쪽은 첫 화면에 완결된 문장이 떠 있었어요. 4초 쪽은 제목 조각만 있었어요.</li>
+        <li>22초 쪽 첫마디에는 안 하면 생기는 일(위험)이 들어 있었어요.</li>
+        <li>22초 쪽은 3초 내내 얼굴이 가운데에 크게 나왔어요. 4초 쪽은 1초 뒤 그래픽이 위를 채웠어요.</li>
+      </ol>
+
+      <h2>알아 둘 점</h2>
+      <ul>
+        <li>그래도 22초짜리 조회는 109회로 다른 편과 비슷했어요.</li>
+        <li>한 편씩 비교라 원인이라고 단정하진 못해요.</li>
+        <li>두 편의 정확한 영상 길이는 저희가 확인하지 못했어요. '비슷한 길이'는 대략적인 표현이에요.</li>
+        <li>얼굴이 나오는 편부터 이 세 가지를 지켜 보고 숫자로 다시 알려 드릴게요. 1주차 숫자는 <a href="/blog/vibestack-week1-scorecard">1주차 성적표</a>에 있어요.</li>
+      </ul>
+      <p>릴스를 올리는 친구가 있다면 이 글을 보내 주세요.</p>
+
+      <h2>출처</h2>
+      <ul>
+        <li>@vibestack.ai 인사이트 (Meta 비즈니스 스위트, 2026.11.19 수집)</li>
+      </ul>
+    `,
+  },
+  {
+    slug: "chatgpt-turn-off-model-training",
+    lang: "ko",
+    title: "ChatGPT 개인 계정, 내 대화를 모델 학습에 쓰는 설정 끄는 법",
+    excerpt:
+      "릴스에서 소개한 ChatGPT 모델 개선(학습) 설정 끄는 법 정리본. 웹과 모바일 경로, 꺼도 남는 것, 임시 채팅을 OpenAI 고객센터 안내 기준으로 적었어요.",
+    date: "Nov 24, 2026",
+    author: "David Kim",
+    category: "Guide",
+    readTime: "3 min read",
+    image: "/images/blog/chatgpt-turn-off-model-training.png",
+    // No tags: tag matching would drop an English "Our X review" callout mid-article.
+    tags: [],
+    reel: { url: "https://www.instagram.com/vibestack.ai/reel/DgHzQd_MjPn/" },
+    content: `
+      <p>릴스에서 말씀드린 정리본이에요. OpenAI 고객센터에 따르면 무료·Plus·Pro 개인 계정은 대화를 모델 개선에 쓰는 설정이 기본으로 켜져 있어요.</p>
+
+      <h2>끄는 법 (웹)</h2>
+      <ol>
+        <li>계정 메뉴 → <code>Settings</code></li>
+        <li><code>Data controls</code></li>
+        <li><code>Improve the model for everyone</code> 끄기 → <code>Done</code></li>
+      </ol>
+      <p>모바일은 사이드바 → 프로필 아이콘 → Data controls에서 꺼요.</p>
+
+      <h2>알아 둘 점</h2>
+      <ul>
+        <li>꺼도 저장된 대화는 지워지거나 숨겨지지 않아요.</li>
+        <li>꺼도 좋아요·싫어요를 누른 대화는 학습에 쓰일 수 있어요.</li>
+        <li>음성 모드는 학습 데이터 공유 설정이 따로 있어요.</li>
+        <li>임시 채팅은 모델 개선에 쓰이지 않아요. 안전 목적으로 최대 30일 보관될 수 있어요.</li>
+        <li>Business·Enterprise·Edu 같은 회사 계정은 기본적으로 학습에 쓰지 않는다고 해요.</li>
+      </ul>
+      <p>릴스 속 설정 화면은 고객센터 설명을 바탕으로 다시 그린 재구성 화면이에요. 실제 메뉴 이름은 앱 언어에 따라 다를 수 있어요.</p>
+      <p>ChatGPT에 업무 자료를 넣는 동료에게 이 글을 보내 주세요.</p>
+
+      <h2>출처</h2>
+      <ul>
+        <li><a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI 고객센터, Data controls in ChatGPT</a></li>
+      </ul>
+    `,
+  },
+  {
     slug: "gemini-notebook-make-me-a-site",
     lang: "ko",
     title: "Gemini Notebook \"make me a site\": 쌓아 둔 자료로 사이트 만드는 법",
