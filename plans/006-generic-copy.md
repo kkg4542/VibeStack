@@ -2,7 +2,7 @@
 
 **Blocking status:** `REQUIRES-APPROVAL` (the owner signs off the wording; proposed lines below) · not TOUCHES-DS
 
-Provenance: judgement (copy). Canon unavailable for this run. The homepage voice is the reference: "Pick a goal. Get the stack." / "Hand-picked AI tools grouped into stacks, with the order to set them up. Free to browse." (`components/landing/VibeHero.tsx:59-74,114-117`) — short, concrete, no adjectives.
+Provenance: canon rules **ST-5** (soft: sentence case by default), **DEC-7** (hard: labels above headings only as a system), **ST-2** (hard: AI features named by what they do). The stock-phrase rewrites ("Unlock…", "Streamline…", "Seamlessly…") are **judgement outside the canon**: no pinned rule covers them. Canon: `public-2026.11.06-1`, checksum `2ff9cedd3abd8868acb8ea7c4fffa3b32cd6ed6971788ad3aca4a1a8d19ab78f`, read from `https://oleg.design/unslop/mcp` (remote, validated). The homepage voice is the reference: "Pick a goal. Get the stack." / "Hand-picked AI tools grouped into stacks, with the order to set them up. Free to browse." (`components/landing/VibeHero.tsx:59-74,114-117`) — short, concrete, no adjectives.
 
 ## Problem (verbatim, with proposed replacement)
 | Where | Current | Proposed |
@@ -16,6 +16,10 @@ Provenance: judgement (copy). Canon unavailable for this run. The homepage voice
 | `app/categories/[category]/page.tsx:28` | `…Streamline your workflow with intelligent task automation.` | `AI tools for project management and team task tracking, compared on pricing and features.` |
 | `app/categories/[category]/page.tsx:29` | `Boost your productivity … Get more done in less time.` | `AI writing assistants, note-taking and automation tools, compared on pricing and features.` |
 | `app/categories/[category]/page.tsx:31` | `Create stunning visuals with AI design tools…` | `AI image generation and UI design tools, compared on pricing and features.` |
+| `components/monetization/SponsorshipPlanCard.tsx:34` badge (ST-5) | `Most Popular` set `uppercase tracking-wider` | `Most popular`, and remove `uppercase tracking-wider` from that element |
+| `app/submit-tool/page.tsx:199` badge (ST-5) | `Most Popular` | `Most popular` |
+| `components/layout/Navbar.tsx:41` nav button (ST-5) | `Find Stack` | `Find a stack` |
+| `app/not-found.tsx:100-104` button (ST-2) | `<Sparkles …/> AI Stack Finder` | `Find your stack` with no icon (same wording as the homepage CTA); delete the `<Sparkles>` element and its import if unused |
 | `app/build/components/QuizInterface.tsx:131` | `Seamlessly bridge design and development with AI-powered conversion` | `Turns Figma frames into React code you can edit.` |
 
 (The category strings are also the page `<meta description>`; the proposed lines keep the target keywords "AI … tools" and "pricing".)
@@ -32,5 +36,5 @@ Approve, edit, or reject each proposed line. American vs British spelling ("favo
 No layout, class or component changes. Do not edit blog content in `lib/blog-data-*.ts`.
 
 ## Verification
-- `grep -rnE "Unlock the|Streamline|Seamless|stunning|Boost your|Welcome Back" app components --include=*.tsx` returns nothing.
+- `grep -rnE "Unlock the|Streamline|Seamless|stunning|Boost your|Welcome Back|Most Popular|AI Stack Finder|Find Stack<" app components --include=*.tsx` returns nothing.
 - Read `/auth/signin`, `/categories/management`, `/categories/design` aloud: no sentence should be swappable onto any other SaaS site.

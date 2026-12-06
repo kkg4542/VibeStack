@@ -2,7 +2,7 @@
 
 **Blocking status:** `REQUIRES-APPROVAL` (choose Route A or B below before Step 1) · `TOUCHES-DS` (`app/globals.css` `@theme`)
 
-Provenance: detector rule B-3 (orange), unslop detector 1.0.3. Canon: **unavailable for this run** (MCP server `plugin:unslop:unslop` not connected; host blocked by the session network). Severity is the detector's, not a canon-verified verdict.
+Provenance: canon rule **US-004** (hard, judgement: fix systemic issues at the design-system source), evidence from detector rule B-3 (orange), unslop detector 1.0.3. Canon: `public-2026.11.06-1`, checksum `2ff9cedd3abd8868acb8ea7c4fffa3b32cd6ed6971788ad3aca4a1a8d19ab78f`, read from `https://oleg.design/unslop/mcp` (remote, validated).
 
 ## Problem
 The site has a real type scale, but it lives only in arbitrary utilities. Detector B-3 counted 761 arbitrary values; the font-size ones dominate:

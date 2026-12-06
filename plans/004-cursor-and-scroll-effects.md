@@ -2,7 +2,7 @@
 
 **Blocking status:** `REQUIRES-APPROVAL` (remove vs keep-and-fix, below) · not TOUCHES-DS
 
-Provenance: judgement (motion, accessibility). Canon unavailable for this run.
+Provenance: canon rules **UR-1** (hard: effects ship only if requested or in the approved layout) and **US-002** (needed additions are proposed, not shipped). Whether these effects were ever requested is unknown to the audit, which is why this plan is an owner decision. Canon: `public-2026.11.06-1`, checksum `2ff9cedd3abd8868acb8ea7c4fffa3b32cd6ed6971788ad3aca4a1a8d19ab78f`, read from `https://oleg.design/unslop/mcp` (remote, validated).
 
 ## Problem
 `app/layout.tsx:127-128` mounts two effects on every page:

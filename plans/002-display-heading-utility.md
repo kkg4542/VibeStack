@@ -2,7 +2,7 @@
 
 **Blocking status:** `TOUCHES-DS` (`app/globals.css`) · not REQUIRES-APPROVAL
 
-Provenance: judgement (design-system integrity), supported by detector B-3 and C-4 hits on the same strings. Canon unavailable for this run.
+Provenance: canon rule **US-004** (hard, judgement), evidence from detector B-3 and C-4 hits on the same strings. Canon: `public-2026.11.06-1`, checksum `2ff9cedd3abd8868acb8ea7c4fffa3b32cd6ed6971788ad3aca4a1a8d19ab78f`, read from `https://oleg.design/unslop/mcp` (remote, validated).
 
 ## Problem
 The display heading is the site's signature (Big Shoulders, uppercase, tight leading), but it is re-typed by hand. `font-display … uppercase leading-[0.88|0.9] tracking-[-0.005em]` appears **62 times**, and four pages each declare their own identical constant:

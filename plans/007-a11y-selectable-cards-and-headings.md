@@ -2,7 +2,7 @@
 
 **Blocking status:** none
 
-Provenance: detector B-8a (red), J-6 (orange); verified by reading the code. Canon unavailable for this run.
+Provenance: detector B-8a (red), J-6 (orange), verified by reading the code. **No pinned canon rule covers these** (the public canon has no keyboard-operability or heading-order rule); they are detector findings, not canon findings. Canon: `public-2026.11.06-1`, checksum `2ff9cedd3abd8868acb8ea7c4fffa3b32cd6ed6971788ad3aca4a1a8d19ab78f`, read from `https://oleg.design/unslop/mcp` (remote, validated).
 
 ## Problem
 1. **A plan card is a clickable `<div>` with no keyboard path.** `components/monetization/SponsorshipPlanCard.tsx:24-31`: `<div onClick={() => setSelectedPlan(plan.name …)} className={cn("relative flex flex-col p-6 cursor-pointer …")}>`. Nothing inside it is a button, so a keyboard or screen-reader user cannot choose Standard vs Premium.
