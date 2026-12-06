@@ -27,7 +27,7 @@ export default function ContentGuidelinesPage() {
                             Back to submission
                         </Link>
                     </Button>
-                    <h1 className={`${designSystem.typography.hero} mb-2`}>Content Quality Guidelines</h1>
+                    <h1 className={`${designSystem.typography.hero} mb-2`}>Content quality guidelines</h1>
                     <p className="text-muted-foreground">
                         Please follow these guidelines to ensure your tool listing gets approved quickly and looks professional.
                     </p>
@@ -40,19 +40,19 @@ export default function ContentGuidelinesPage() {
                             <div className="p-2 bg-secondary">
                                 <ImageIcon className="w-5 h-5 text-vibe-link" />
                             </div>
-                            <h2 className="text-2xl font-semibold">1. Images & Visuals</h2>
+                            <h2 className="text-2xl font-semibold">1. Images & visuals</h2>
                         </div>
 
                         <div className="grid md:grid-cols-2 gap-6">
                             <Card>
                                 <CardHeader>
-                                    <CardTitle className="text-lg">Logo / Icon</CardTitle>
+                                    <CardTitle className="text-lg">Logo / icon</CardTitle>
                                 </CardHeader>
                                 <CardContent className="space-y-4">
                                     <div className="flex items-start gap-3">
                                         <CheckCircle2 className="w-5 h-5 text-vibe-link shrink-0 mt-0.5" />
                                         <div className="text-sm">
-                                            <strong>Aspect Ratio:</strong> 1:1 (Square)
+                                            <strong>Aspect ratio:</strong> 1:1 (Square)
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-3">
@@ -78,7 +78,7 @@ export default function ContentGuidelinesPage() {
                                     <div className="flex items-start gap-3">
                                         <CheckCircle2 className="w-5 h-5 text-vibe-link shrink-0 mt-0.5" />
                                         <div className="text-sm">
-                                            <strong>Aspect Ratio:</strong> 16:9 (Widescreen)
+                                            <strong>Aspect ratio:</strong> 16:9 (Widescreen)
                                         </div>
                                     </div>
                                     <div className="flex items-start gap-3">
@@ -98,7 +98,7 @@ export default function ContentGuidelinesPage() {
                             <div className="p-2 bg-secondary">
                                 <FileText className="w-5 h-5 text-vibe-link" />
                             </div>
-                            <h2 className="text-2xl font-semibold">2. Text & Descriptions</h2>
+                            <h2 className="text-2xl font-semibold">2. Text & descriptions</h2>
                         </div>
 
                         <Card>
@@ -113,7 +113,7 @@ export default function ContentGuidelinesPage() {
                                 </div>
 
                                 <div>
-                                    <h3 className="font-medium mb-2">Tagline (Short Description)</h3>
+                                    <h3 className="font-medium mb-2">Tagline (short description)</h3>
                                     <p className="text-sm text-muted-foreground mb-2">Keep it objective and under 60 characters.</p>
                                     <div className="flex flex-col gap-2 text-sm">
                                         <div className="flex items-start gap-2 text-foreground"><Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-vibe-link" /><span>AI pair programmer that helps you write code faster.</span></div>
@@ -130,14 +130,14 @@ export default function ContentGuidelinesPage() {
                             <div className="p-2 bg-secondary">
                                 <Tag className="w-5 h-5 text-vibe-link" />
                             </div>
-                            <h2 className="text-2xl font-semibold">3. Categories & Tags</h2>
+                            <h2 className="text-2xl font-semibold">3. Categories & tags</h2>
                         </div>
 
                         <Card>
                             <CardContent className="p-6">
                                 <div className="grid sm:grid-cols-2 gap-4">
                                     <div>
-                                        <h3 className="font-medium mb-2">Preferred Categories</h3>
+                                        <h3 className="font-medium mb-2">Preferred categories</h3>
                                         <ul className="space-y-1 text-sm text-muted-foreground">
                                             <li>• Coding</li>
                                             <li>• Design</li>
@@ -147,7 +147,7 @@ export default function ContentGuidelinesPage() {
                                         </ul>
                                     </div>
                                     <div>
-                                        <h3 className="font-medium mb-2">Tagging Rules</h3>
+                                        <h3 className="font-medium mb-2">Tagging rules</h3>
                                         <ul className="space-y-1 text-sm text-muted-foreground">
                                             <li>• Use kebab-case (e.g., <code>open-source</code>)</li>
                                             <li>• Focus on features and tech stack</li>

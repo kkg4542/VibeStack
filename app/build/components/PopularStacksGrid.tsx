@@ -115,7 +115,7 @@ export function PopularStacksGrid() {
     <section className="mb-24">
       <div className="mb-10">
         <h2 className="font-display mb-4 display-section text-balance text-foreground">
-          Popular Stacks
+          Popular stacks
         </h2>
         <p className="text-lead text-muted-foreground">Editor&apos;s picks, hand-curated workflows</p>
       </div>

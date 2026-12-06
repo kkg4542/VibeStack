@@ -17,7 +17,7 @@ import { Container } from "@/components/primitives/Container";
 const team = [
     {
         name: "David Kim",
-        role: "Founder & Developer",
+        role: "Founder & developer",
         bio: "Full-stack developer passionate about AI tools and productivity.",
         avatar: "DK"
     }
@@ -56,7 +56,7 @@ const values = [
         icon: Code2
     },
     {
-        title: "Speed & Efficiency",
+        title: "Speed & efficiency",
         description: "If it slows you down, it's not a productivity tool. We prioritize tools that enhance your workflow.",
         icon: Zap
     },
@@ -76,10 +76,10 @@ export default function AboutPage() {
             <Container size="default">
                 {/* Hero */}
                 <header className="mb-24 pt-8">
-                    <p className="mb-5 text-body font-semibold text-vibe-link">About Us</p>
+                    <p className="mb-5 text-body font-semibold text-vibe-link">About us</p>
 
                     <h1 className="mb-8 font-display text-balance text-[clamp(32px,6vw,96px)] text-foreground">
-                        Building the Future of AI Productivity
+                        Building the future of AI productivity
                     </h1>
 
                     <p className="max-w-[60ch] text-[19px] leading-normal text-muted-foreground">
@@ -91,7 +91,7 @@ export default function AboutPage() {
                 {/* Mission and vision */}
                 <div className="mb-24 grid gap-3 md:grid-cols-2 md:gap-6">
                     <div className="bg-foreground p-8 text-background sm:p-10">
-                        <h2 className="mb-4 font-display text-[clamp(32px,3.6vw,48px)]">Our Mission</h2>
+                        <h2 className="mb-4 font-display text-[clamp(32px,3.6vw,48px)]">Our mission</h2>
                         <p className="text-lead leading-normal">
                             To help developers discover and adopt AI tools that genuinely improve their workflow.
                             We cut through the hype to find tools that deliver real value.
@@ -99,7 +99,7 @@ export default function AboutPage() {
                     </div>
 
                     <div className="bg-card p-8 sm:p-10">
-                        <h2 className="mb-4 font-display text-[clamp(32px,3.6vw,48px)]">Our Vision</h2>
+                        <h2 className="mb-4 font-display text-[clamp(32px,3.6vw,48px)]">Our vision</h2>
                         <p className="text-lead leading-normal text-muted-foreground">
                             A world where every developer has access to the best AI tools, enabling them to build
                             better software faster and more efficiently than ever before.
@@ -110,7 +110,7 @@ export default function AboutPage() {
                 {/* Core values */}
                 <section className="mb-24">
                     <div className="mb-10">
-                        <h2 className={`${h2} mb-4`}>Our Core Values</h2>
+                        <h2 className={`${h2} mb-4`}>Our core values</h2>
                         <p className="text-lead text-muted-foreground">The principles that guide everything we do</p>
                     </div>
 
@@ -131,7 +131,7 @@ export default function AboutPage() {
                 {/* Verification process */}
                 <section className="mb-24">
                     <div className="mb-10">
-                        <h2 className={`${h2} mb-4`}>How We Vet Tools</h2>
+                        <h2 className={`${h2} mb-4`}>How we vet tools</h2>
                         <p className="text-lead text-muted-foreground">Our recommendations are backed by real-use validation and ongoing checks.</p>
                     </div>
 
@@ -146,7 +146,7 @@ export default function AboutPage() {
 
                         <div className="bg-card p-6">
                             <RefreshCw aria-hidden="true" className="mb-5 h-7 w-7 text-vibe-link" />
-                            <h3 className="mb-2 text-title font-semibold">Monthly Rechecks</h3>
+                            <h3 className="mb-2 text-title font-semibold">Monthly rechecks</h3>
                             <p className="text-body leading-normal text-muted-foreground">
                                 Pricing, policies, and feature changes are reviewed on a monthly cadence.
                             </p>
@@ -154,7 +154,7 @@ export default function AboutPage() {
 
                         <div className="bg-card p-6">
                             <Layers aria-hidden="true" className="mb-5 h-7 w-7 text-vibe-link" />
-                            <h3 className="mb-2 text-title font-semibold">Stack Compatibility</h3>
+                            <h3 className="mb-2 text-title font-semibold">Stack compatibility</h3>
                             <p className="text-body leading-normal text-muted-foreground">
                                 We evaluate how tools work together, not just in isolation.
                             </p>
@@ -165,7 +165,7 @@ export default function AboutPage() {
                 {/* Timeline */}
                 <section className="mb-24">
                     <div className="mb-10">
-                        <h2 className={`${h2} mb-4`}>Our Journey</h2>
+                        <h2 className={`${h2} mb-4`}>Our journey</h2>
                         <p className="text-lead text-muted-foreground">How VibeStack has evolved over time</p>
                     </div>
 
@@ -189,7 +189,7 @@ export default function AboutPage() {
                 {/* Team */}
                 <section className="mb-24">
                     <div className="mb-10">
-                        <h2 className={`${h2} mb-4`}>Meet the Team</h2>
+                        <h2 className={`${h2} mb-4`}>Meet the team</h2>
                         <p className="text-lead text-muted-foreground">The people behind VibeStack</p>
                     </div>
 
@@ -211,7 +211,7 @@ export default function AboutPage() {
                 <section>
                     <div className="max-w-2xl">
                         <div className="mb-10">
-                            <h2 className={`${h2} mb-4`}>Get in Touch</h2>
+                            <h2 className={`${h2} mb-4`}>Get in touch</h2>
                             <p className="text-lead text-muted-foreground">Have a question or suggestion? We&apos;d love to hear from you.</p>
                         </div>
 

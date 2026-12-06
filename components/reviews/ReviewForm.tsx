@@ -66,7 +66,7 @@ export function ReviewForm({ toolSlug }: { toolSlug: string }) {
 
     return (
         <div className="bg-card p-6">
-            <h3 className="mb-4 text-title font-semibold text-foreground">Write a Review</h3>
+            <h3 className="mb-4 text-title font-semibold text-foreground">Write a review</h3>
 
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="flex gap-1" role="radiogroup" aria-label="Rating">
@@ -112,7 +112,7 @@ export function ReviewForm({ toolSlug }: { toolSlug: string }) {
                                 Submitting...
                             </>
                         ) : (
-                            "Post Review"
+                            "Post review"
                         )}
                     </Button>
                 </div>

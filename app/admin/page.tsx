@@ -23,19 +23,19 @@ export default async function AdminDashboardPage() {
 
   const statCards = [
     {
-      title: "Total Tools",
+      title: "Total tools",
       value: stats.tools,
       icon: Wrench,
       href: "/admin/tools",
     },
     {
-      title: "Total Stacks",
+      title: "Total stacks",
       value: stats.stacks,
       icon: Layers,
       href: "/admin/stacks",
     },
     {
-      title: "Blog Posts",
+      title: "Blog posts",
       value: stats.blogPosts,
       icon: FileText,
       href: "/admin/blog",
@@ -79,7 +79,7 @@ export default async function AdminDashboardPage() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Card className="col-span-2">
           <CardHeader>
-            <CardTitle>Quick Actions</CardTitle>
+            <CardTitle>Quick actions</CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
             <p className="text-sm text-muted-foreground">
@@ -96,7 +96,7 @@ export default async function AdminDashboardPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>System Status</CardTitle>
+            <CardTitle>System status</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">

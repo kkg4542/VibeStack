@@ -75,7 +75,7 @@ export default function WebhookDashboard() {
     return (
         <div className="container mx-auto p-6 space-y-6">
             <div>
-                <h1 className={`${designSystem.typography.hero} mb-2`}>Webhook Monitoring Dashboard</h1>
+                <h1 className={`${designSystem.typography.hero} mb-2`}>Webhook monitoring dashboard</h1>
                 <p className="text-muted-foreground">Last 24 hours</p>
             </div>
 
@@ -83,7 +83,7 @@ export default function WebhookDashboard() {
             <div className="grid gap-4 md:grid-cols-4">
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Total Events</CardTitle>
+                        <CardTitle className="text-sm font-medium">Total events</CardTitle>
                         <TrendingUp className="h-4 w-4 text-muted-foreground" />
                     </CardHeader>
                     <CardContent>
@@ -113,7 +113,7 @@ export default function WebhookDashboard() {
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">Success Rate</CardTitle>
+                        <CardTitle className="text-sm font-medium">Success rate</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <div className="text-2xl font-bold">{successPercentage}%</div>
@@ -130,7 +130,7 @@ export default function WebhookDashboard() {
             {/* Event Types Distribution */}
             <Card>
                 <CardHeader>
-                    <CardTitle>Events by Type</CardTitle>
+                    <CardTitle>Events by type</CardTitle>
                     <CardDescription>Breakdown of webhook events received</CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -164,7 +164,7 @@ export default function WebhookDashboard() {
             {stats.recentFailures.length > 0 && (
                 <Card>
                     <CardHeader>
-                        <CardTitle>Recent Failures</CardTitle>
+                        <CardTitle>Recent failures</CardTitle>
                         <CardDescription>Last 10 failed webhook events</CardDescription>
                     </CardHeader>
                     <CardContent>

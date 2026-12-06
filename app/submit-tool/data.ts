@@ -17,7 +17,7 @@ export const pricingPlans = [
         notIncluded: [
             "Featured/homepage placement (see /sponsor)"
         ],
-        cta: "Submit for Free",
+        cta: "Submit for free",
         popular: false
     }
 ];
@@ -37,7 +37,7 @@ export const criteria = [
     },
     {
         icon: Star,
-        title: "AI Integration",
+        title: "AI integration",
         description: "Must meaningfully integrate AI/ML capabilities - not just a basic wrapper around GPT.",
         required: true
     },
@@ -61,11 +61,11 @@ export const rejectionReasons = [
         explanation: "The tool doesn't meaningfully use AI or is just a thin wrapper around existing APIs without added value."
     },
     {
-        reason: "Poor Quality",
+        reason: "Poor quality",
         explanation: "The tool has significant bugs, poor UX, or doesn't work as advertised."
     },
     {
-        reason: "Too Early",
+        reason: "Too early",
         explanation: "The tool is in very early alpha with limited functionality or stability issues."
     },
     {
@@ -73,7 +73,7 @@ export const rejectionReasons = [
         explanation: "A very similar tool is already listed and yours doesn't offer significant differentiation."
     },
     {
-        reason: "Spam or Scam",
+        reason: "Spam or scam",
         explanation: "The tool appears to be spam, misleading, or potentially harmful to users."
     }
 ];

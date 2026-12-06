@@ -38,14 +38,14 @@ export default function PrivacyPage() {
 
                 <section className="mb-12">
                     <h2 className="flex items-center gap-2">
-                        <span className="text-vibe-link">2.</span> Data We Collect / 수집하는 정보
+                        <span className="text-vibe-link">2.</span> Data we collect / 수집하는 정보
                     </h2>
                     <p>We collect information to provide better services to all our users. The types of personal data we collect include:</p>
                     <ul>
-                        <li><strong>Identity Data:</strong> Name, username, or similar identifiers provided during account creation or tool submission.</li>
-                        <li><strong>Contact Data:</strong> Email address for newsletter subscription, tool submission updates, or support inquiries.</li>
-                        <li><strong>Usage Data:</strong> Information about how you use our website, including IP address, browser type, and interaction patterns (via Google Analytics).</li>
-                        <li><strong>Technical Data:</strong> Device identifiers, browser settings, and operating system information.</li>
+                        <li><strong>Identity data:</strong> Name, username, or similar identifiers provided during account creation or tool submission.</li>
+                        <li><strong>Contact data:</strong> Email address for newsletter subscription, tool submission updates, or support inquiries.</li>
+                        <li><strong>Usage data:</strong> Information about how you use our website, including IP address, browser type, and interaction patterns (via Google Analytics).</li>
+                        <li><strong>Technical data:</strong> Device identifiers, browser settings, and operating system information.</li>
                     </ul>
                     <p className="text-sm italic">
                         회사는 더 나은 서비스 제공을 위해 다음과 같은 정보를 수집합니다: 이명, 아이디, 성명(Identity), 이메일 주소(Contact), 
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
 
                 <section className="mb-12">
                     <h2 className="flex items-center gap-2">
-                        <span className="text-vibe-link">3.</span> How We Use Your Data / 정보 활용 목적
+                        <span className="text-vibe-link">3.</span> How we use your data / 정보 활용 목적
                     </h2>
                     <p>We process your personal data for the following purposes:</p>
                     <ul>
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
 
                 <section className="mb-12">
                     <h2 className="flex items-center gap-2">
-                        <span className="text-vibe-link">4.</span> Cookies and Tracking / 쿠키 및 추적 기술
+                        <span className="text-vibe-link">4.</span> Cookies and tracking / 쿠키 및 추적 기술
                     </h2>
                     <p>
                         We use cookies and similar tracking technologies to track the activity on our service and hold certain information. 
@@ -85,7 +85,7 @@ export default function PrivacyPage() {
 
                 <section className="mb-12">
                     <h2 className="flex items-center gap-2">
-                        <span className="text-vibe-link">5.</span> Third-Party Services / 제3자 서비스 제공
+                        <span className="text-vibe-link">5.</span> Third-party services / 제3자 서비스 제공
                     </h2>
                     <p>We share certain data with trusted third-party service providers to facilitate our services:</p>
                     <ul>
@@ -101,7 +101,7 @@ export default function PrivacyPage() {
 
                 <section className="mb-12">
                     <h2 className="flex items-center gap-2">
-                        <span className="text-vibe-link">6.</span> Your Rights / 이용자의 권리
+                        <span className="text-vibe-link">6.</span> Your rights / 이용자의 권리
                     </h2>
                     <p>Depending on your location, you may have the following rights regarding your personal data:</p>
                     <ul>
@@ -116,11 +116,11 @@ export default function PrivacyPage() {
 
                 <section className="mb-12">
                     <h2 className="flex items-center gap-2">
-                        <span className="text-vibe-link">7.</span> Contact Us / 문의처
+                        <span className="text-vibe-link">7.</span> Contact us / 문의처
                     </h2>
                     <p>If you have any questions about this privacy policy, please contact us at:</p>
                     <div className="p-6 bg-secondary">
-                        <p className="font-bold text-foreground m-0">VibeStack Support Team</p>
+                        <p className="font-bold text-foreground m-0">VibeStack support team</p>
                         <p className="m-0 text-vibe-link">hello@usevibestack.com</p>
                     </div>
                 </section>

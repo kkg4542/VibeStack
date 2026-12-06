@@ -27,7 +27,7 @@ export default async function AdminToolsPage() {
         <Button asChild>
           <Link href="/admin/tools/new">
             <Plus className="mr-2 h-4 w-4" />
-            Add Tool
+            Add tool
           </Link>
         </Button>
       </div>

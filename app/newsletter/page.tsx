@@ -122,10 +122,10 @@ export default function NewsletterPage() {
             <div className="container mx-auto max-w-6xl px-4 py-16 md:py-24">
                 {/* Hero: plain SSR markup, no entrance animation, visible without JS */}
                 <header className="mb-24">
-                    <p className="mb-5 text-body font-semibold text-vibe-link">Weekly Newsletter</p>
+                    <p className="mb-5 text-body font-semibold text-vibe-link">Weekly newsletter</p>
 
                     <h1 className="mb-6 max-w-[14ch] font-display text-balance display-page text-foreground">
-                        The VibeStack Newsletter
+                        The VibeStack newsletter
                     </h1>
 
                     <p className="mb-10 max-w-[60ch] text-[19px] leading-normal text-muted-foreground">
@@ -178,7 +178,7 @@ export default function NewsletterPage() {
                 {/* What to expect */}
                 <section className="mb-20">
                     <div className="mb-10">
-                        <h2 className="mb-3 font-display text-balance display-section text-foreground">What to Expect</h2>
+                        <h2 className="mb-3 font-display text-balance display-section text-foreground">What to expect</h2>
                         <p className="text-lead text-muted-foreground">Every issue includes</p>
                     </div>
 
@@ -216,7 +216,7 @@ export default function NewsletterPage() {
                 {newsletterArchive.length > 0 && (
                     <section>
                         <div className="mb-10">
-                            <h2 className="mb-3 font-display text-balance display-section text-foreground">Newsletter Archive</h2>
+                            <h2 className="mb-3 font-display text-balance display-section text-foreground">Newsletter archive</h2>
                             <p className="text-lead text-muted-foreground">Browse previous issues</p>
                         </div>
 

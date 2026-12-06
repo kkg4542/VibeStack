@@ -321,7 +321,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                         {/* Key Features - Desktop */}
                         <div className="hidden md:block">
                             <section className={sectionField}>
-                                <h2 className={`${sectionTitle} mb-8`}>Key Features</h2>
+                                <h2 className={`${sectionTitle} mb-8`}>Key features</h2>
                                 <ul className="grid gap-1">
                                     {tool.features?.map((feature) => (
                                         <li
@@ -338,7 +338,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
 
                         {/* Key Features - Mobile Accordion */}
                         <div className="md:hidden">
-                            <SimpleAccordionItem title="Key Features" defaultOpen={true}>
+                            <SimpleAccordionItem title="Key features" defaultOpen={true}>
                                 <ul className="grid gap-1">
                                     {tool.features?.map((feature) => (
                                         <li
@@ -409,7 +409,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                             <section className={`${sectionField} space-y-12`}>
                                 {extendedOverviewHtml && (
                                     <div>
-                                        <h2 className={`${sectionTitle} mb-6`}>In-Depth Overview</h2>
+                                        <h2 className={`${sectionTitle} mb-6`}>In-depth overview</h2>
                                         <div
                                             className="prose prose-zinc max-w-none dark:prose-invert prose-a:text-vibe-link"
                                             dangerouslySetInnerHTML={{ __html: extendedOverviewHtml }}
@@ -419,7 +419,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
 
                                 {extended.useCases && extended.useCases.length > 0 && (
                                     <div>
-                                        <h2 className={`${sectionTitle} mb-6`}>Use Cases</h2>
+                                        <h2 className={`${sectionTitle} mb-6`}>Use cases</h2>
                                         <div className="grid gap-1 sm:grid-cols-2">
                                             {extended.useCases.map((uc) => (
                                                 <div key={uc.title} className="bg-background p-5">
@@ -437,7 +437,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
 
                                 {extended.pricingDetail && (
                                     <div>
-                                        <h2 className={`${sectionTitle} mb-4`}>Pricing Detail</h2>
+                                        <h2 className={`${sectionTitle} mb-4`}>Pricing detail</h2>
                                         <p className="text-base leading-normal text-muted-foreground md:text-lead">
                                             {extended.pricingDetail}
                                         </p>
@@ -446,7 +446,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
 
                                 {extended.faq && extended.faq.length > 0 && (
                                     <div>
-                                        <h2 className={`${sectionTitle} mb-6`}>Frequently Asked Questions</h2>
+                                        <h2 className={`${sectionTitle} mb-6`}>Frequently asked questions</h2>
                                         <div className="grid gap-1">
                                             {extended.faq.map((item) => (
                                                 <div key={item.q} className="bg-background p-5">
@@ -466,7 +466,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
 
                         {/* In-depth Review */}
                         <section className={sectionField}>
-                            <h2 className={`${sectionTitle} mb-6`}>Expert Review</h2>
+                            <h2 className={`${sectionTitle} mb-6`}>Expert review</h2>
                             {tool.review ? (
                                 <div className="space-y-6">
                                     <div className="flex flex-wrap items-center gap-4 bg-background p-4">
@@ -503,7 +503,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
 
                         {/* User Reviews */}
                         <section className="reveal mt-12">
-                            <h2 className={`${sectionTitle} mb-8`}>User Reviews</h2>
+                            <h2 className={`${sectionTitle} mb-8`}>User reviews</h2>
                             <div className="grid gap-8">
                                 <ReviewForm toolSlug={tool.slug} />
                                 <ReviewList toolSlug={tool.slug} />
@@ -544,7 +544,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
 
                         {/* Tool Details Card */}
                         <div className="sticky top-24 bg-card p-6">
-                            <h3 className={`${cardTitle} mb-5`}>Tool Details</h3>
+                            <h3 className={`${cardTitle} mb-5`}>Tool details</h3>
                             <dl className="grid gap-1 text-base">
                                 <div className="flex items-center justify-between gap-4 bg-background px-4 py-3">
                                     <dt className="text-muted-foreground">Pricing</dt>

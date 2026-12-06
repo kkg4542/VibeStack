@@ -21,9 +21,9 @@ const sortOptions = [
 
 const timeOptions = [
   { value: 'all', label: 'All time' },
-  { value: 'week', label: 'This Week' },
-  { value: 'month', label: 'This Month' },
-  { value: 'year', label: 'This Year' },
+  { value: 'week', label: 'This week' },
+  { value: 'month', label: 'This month' },
+  { value: 'year', label: 'This year' },
 ] as const;
 
 export function CommunityStacksFilter({ initialFilters }: CommunityStacksFilterProps) {

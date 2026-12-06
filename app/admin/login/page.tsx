@@ -58,7 +58,7 @@ export default function AdminLoginPage() {
               className="h-11 w-full rounded-none font-semibold" 
               disabled={isPending}
             >
-              {isPending ? "Authenticating..." : "Sign In"}
+              {isPending ? "Authenticating..." : "Sign in"}
             </Button>
           </CardFooter>
         </form>

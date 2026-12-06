@@ -20,9 +20,9 @@ export default async function TestimonialsPage() {
             <Container size="default">
                 {/* Header */}
                 <div className="mb-20 max-w-3xl pt-8">
-                    <p className="mb-5 text-body font-semibold text-vibe-link">Community Love</p>
+                    <p className="mb-5 text-body font-semibold text-vibe-link">Community love</p>
                     <h1 className="mb-6 font-display text-balance display-page text-foreground">
-                        Loved by Developers
+                        Loved by developers
                     </h1>
                     <p className="max-w-[60ch] text-[19px] leading-normal text-muted-foreground">
                         See how developers use VibeStack to find tools and build their AI stack faster.

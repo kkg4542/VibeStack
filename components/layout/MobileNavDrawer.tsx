@@ -256,7 +256,7 @@ function DrawerBody({
                             onClick={onSignIn}
                             className="inline-flex h-12 w-full items-center justify-center bg-vibe-electric px-6 text-base font-semibold text-vibe-deep transition-[color,background-color,transform] hover:bg-vibe-electric/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
                         >
-                            Sign In
+                            Sign in
                         </button>
                     </div>
                 )}

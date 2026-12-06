@@ -170,7 +170,7 @@ export default function BlogListingPage() {
                                 </div>
 
                                 <div>
-                                    <span className="mb-2 block text-small text-muted-foreground">Sort By</span>
+                                    <span className="mb-2 block text-small text-muted-foreground">Sort by</span>
                                     <div className="flex flex-wrap gap-2">
                                         {[
                                             { value: "newest", label: "Newest first" },
@@ -214,7 +214,7 @@ export default function BlogListingPage() {
                         {!searchQuery && selectedCategory === "All" && (
                             <section className="mb-20">
                                 <h2 className="mb-8 font-display display-section text-foreground">
-                                    Featured Articles
+                                    Featured articles
                                 </h2>
 
                                 <div className="grid gap-3 md:grid-cols-2 md:gap-6">
@@ -269,7 +269,7 @@ export default function BlogListingPage() {
                         <section>
                             <div className="mb-8 flex items-baseline gap-3">
                                 <h2 className="font-display display-section text-foreground">
-                                    {searchQuery || selectedCategory !== "All" ? "Search Results" : "Latest Articles"}
+                                    {searchQuery || selectedCategory !== "All" ? "Search results" : "Latest articles"}
                                 </h2>
                                 {filteredPosts.length > 0 && (
                                     <span className="text-body text-muted-foreground">
@@ -339,7 +339,7 @@ export default function BlogListingPage() {
                     <aside className="space-y-3 lg:col-span-1 lg:mt-[88px]">
                         {/* Newsletter CTA: the accent field */}
                         <div className="bg-vibe-electric p-6 text-vibe-deep">
-                            <h3 className="mb-2 font-display text-[36px]">Stay Updated</h3>
+                            <h3 className="mb-2 font-display text-[36px]">Stay updated</h3>
                             <p className="mb-5 text-body leading-normal">
                                 Get weekly insights on AI tools and productivity tips.
                             </p>

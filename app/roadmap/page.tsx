@@ -27,7 +27,7 @@ const roadmapItems = [
     {
         quarter: "Q2 2026",
         status: "completed",
-        title: "Community & Content",
+        title: "Community & content",
         description: "Building our community",
         items: [
             { text: "Blog with AI industry insights", completed: true },
@@ -141,7 +141,7 @@ function StatusBadge({ status }: { status: string }) {
     return (
         <span className={`inline-flex items-center px-2.5 py-1 text-small font-semibold ${styles[status as keyof typeof styles]}`}>
             <Icon aria-hidden="true" className="mr-1.5 h-3.5 w-3.5" />
-            {status === "in-progress" ? "In Progress" : status.charAt(0).toUpperCase() + status.slice(1)}
+            {status === "in-progress" ? "In progress" : status.charAt(0).toUpperCase() + status.slice(1)}
         </span>
     );
 }
@@ -182,7 +182,7 @@ export default function RoadmapPage() {
 
                 {/* Roadmap */}
                 <section className="mb-24">
-                    <h2 className={`${H2} mb-10`}>Product Roadmap</h2>
+                    <h2 className={`${H2} mb-10`}>Product roadmap</h2>
 
                     <ol className="space-y-3">
                         {roadmapItems.map((item) => (

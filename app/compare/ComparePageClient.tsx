@@ -88,7 +88,7 @@ export default function ComparePageClient() {
                             pricing, pros and cons in one view.
                         </p>
                         <Button asChild className="h-12 rounded-none bg-vibe-electric px-8 text-body font-semibold text-vibe-deep shadow-none hover:bg-vibe-electric/90">
-                            <Link href="/tools">Browse Tools Directory</Link>
+                            <Link href="/tools">Browse tools directory</Link>
                         </Button>
                     </div>
                 </Container>
@@ -189,7 +189,7 @@ export default function ComparePageClient() {
 
                             {/* Features */}
                             <div className="mb-6">
-                                <h3 className="mb-3 text-small font-semibold text-muted-foreground">Key Features</h3>
+                                <h3 className="mb-3 text-small font-semibold text-muted-foreground">Key features</h3>
                                 <ul className="space-y-2">
                                     {tool.features?.slice(0, 4).map((feature) => (
                                         <li key={feature} className="flex items-start gap-2 text-body">
@@ -240,7 +240,7 @@ export default function ComparePageClient() {
                 {/* Comparison Table */}
                 {selectedTools.length > 1 && (
                     <div className="mt-12">
-                        <h2 className="mb-6 font-display display-section text-foreground">Feature Comparison</h2>
+                        <h2 className="mb-6 font-display display-section text-foreground">Feature comparison</h2>
                         <div className="overflow-x-auto">
                             <table className="w-full border-separate border-spacing-y-1 text-body">
                                 <thead>

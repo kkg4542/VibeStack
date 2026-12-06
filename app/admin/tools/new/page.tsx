@@ -13,7 +13,7 @@ export default function NewToolPage() {
           </Link>
         </Button>
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Add Tool</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Add tool</h1>
           <p className="text-muted-foreground">
             Create a new AI tool listing for the directory.
           </p>

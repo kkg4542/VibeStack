@@ -155,7 +155,7 @@ export default function FavoritesPage() {
                 <div className="mb-10">
                     <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                         <div>
-                            <h1 className="mb-4 font-display display-page text-foreground">My Favorites</h1>
+                            <h1 className="mb-4 font-display display-page text-foreground">My favorites</h1>
                             <p className="text-body text-muted-foreground">
                                 {favorites.length} {favorites.length === 1 ? 'item' : 'items'} saved
                                 {session?.user && " (synced to your account)"}
@@ -235,7 +235,7 @@ export default function FavoritesPage() {
                         aria-label="Filter by category"
                         className="h-11 rounded-none bg-card px-4 text-body text-foreground hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
                     >
-                        <option value="all">All Categories</option>
+                        <option value="all">All categories</option>
                         {categories.filter(c => c !== 'all').map(cat => (
                             <option key={cat} value={cat}>{cat}</option>
                         ))}
@@ -248,8 +248,8 @@ export default function FavoritesPage() {
                         aria-label="Sort favorites"
                         className="h-11 rounded-none bg-card px-4 text-body text-foreground hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
                     >
-                        <option value="newest">Newest First</option>
-                        <option value="oldest">Oldest First</option>
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
                         <option value="name">Name A-Z</option>
                     </select>
                 </div>
@@ -268,7 +268,7 @@ export default function FavoritesPage() {
                         </p>
                         <div className="flex flex-wrap gap-1">
                             <Button asChild className="h-11 rounded-none bg-vibe-electric px-6 text-body font-semibold text-vibe-deep shadow-none hover:bg-vibe-electric/90">
-                                <Link href="/tools">Browse Tools</Link>
+                                <Link href="/tools">Browse tools</Link>
                             </Button>
                             <Button asChild variant="secondary" className="h-11 rounded-none px-6 text-body font-semibold">
                                 <Link href="/build">Find a stack</Link>

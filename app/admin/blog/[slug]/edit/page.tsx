@@ -24,7 +24,7 @@ export default async function EditBlogPage({ params }: { params: Promise<{ slug:
           </Link>
         </Button>
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Edit Post</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Edit post</h1>
           <p className="text-muted-foreground">
             Update information for {post.title}.
           </p>

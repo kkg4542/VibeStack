@@ -29,7 +29,7 @@ export function BlogForm({ post }: { post?: BlogPostLike }) {
     <Card className="max-w-4xl mx-auto">
       <form action={action}>
         <CardHeader>
-          <CardTitle>{isEditing ? "Edit Blog Post" : "Add New Post"}</CardTitle>
+          <CardTitle>{isEditing ? "Edit blog post" : "Add new post"}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -64,7 +64,7 @@ export function BlogForm({ post }: { post?: BlogPostLike }) {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="image">Cover Image URL (Optional)</Label>
+              <Label htmlFor="image">Cover image URL (optional)</Label>
               <Input id="image" name="image" defaultValue={post?.image || ""} />
             </div>
             
@@ -85,7 +85,7 @@ export function BlogForm({ post }: { post?: BlogPostLike }) {
             <Link href="/admin/blog">Cancel</Link>
           </Button>
           <Button type="submit">
-            {isEditing ? "Save Changes" : "Publish Post"}
+            {isEditing ? "Save changes" : "Publish post"}
           </Button>
         </CardFooter>
       </form>

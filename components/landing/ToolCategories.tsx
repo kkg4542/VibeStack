@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 const categories = [
   {
     id: "coding",
-    name: "AI Coding",
+    name: "AI coding",
     description: "Code faster with AI-powered IDEs and assistants",
     // Names are display-only text, but they still have to be products a
     // reader can go and find. Windsurf sat here until Cognition folded it into
@@ -20,13 +20,13 @@ const categories = [
   },
   {
     id: "design",
-    name: "AI Design",
+    name: "AI design",
     description: "Image generation and UI design",
     tools: ["Midjourney", "v0", "Framer", "Runway"],
   },
   {
     id: "assistance",
-    name: "AI Assistants",
+    name: "AI assistants",
     description: "Chat assistants for writing, research and analysis",
     tools: ["ChatGPT", "Claude", "Gemini", "Perplexity"],
   },
@@ -44,7 +44,7 @@ const categories = [
   },
   {
     id: "other",
-    name: "More Tools",
+    name: "More tools",
     description: "Explore specialized AI tools for every need",
     tools: ["ElevenLabs", "Descript", "Vercel"],
   },

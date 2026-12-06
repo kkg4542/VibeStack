@@ -30,7 +30,7 @@ export function WhyStacksMatter() {
     <section className="mb-24">
       <div className="mb-10">
         <h2 className="font-display mb-4 display-section text-balance text-foreground">
-          Why Stacks Matter
+          Why stacks matter
         </h2>
         <p className="text-lead text-muted-foreground">The right combination does more than the sum of its parts</p>
       </div>

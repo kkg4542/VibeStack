@@ -13,7 +13,7 @@ export default function NewBlogPage() {
           </Link>
         </Button>
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Add Blog Post</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Add blog post</h1>
           <p className="text-muted-foreground">
             Create a new blog article or guide.
           </p>

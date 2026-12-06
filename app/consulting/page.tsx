@@ -24,19 +24,19 @@ export default function ConsultingPage() {
             title: "AI Workflow Audit",
             description: "We analyze your current development process and identify bottlenecks where AI agents can accelerate delivery.",
             icon: <Terminal className="h-6 w-6 text-vibe-link" />,
-            features: ["Codebase Analysis", "Agent Integration Plan", "ROI Estimation"],
+            features: ["Codebase analysis", "Agent integration plan", "ROI estimation"],
         },
         {
             title: "Custom Agent Build",
             description: "Need a specialized agent for your internal data? We build secure, private RAG pipelines tailored to your business logic.",
             icon: <Zap className="h-6 w-6 text-vibe-link" />,
-            features: ["Private LLM Setup", "Custom vector DB", "Slack/Discord Integration"],
+            features: ["Private LLM setup", "Custom vector DB", "Slack/Discord integration"],
         },
         {
             title: "Vibe Coding Training",
             description: "Train your engineering team to move from 'writing code' to 'orchestrating agents'. The shift requires a new mindset.",
             icon: <Rocket className="h-6 w-6 text-vibe-link" />,
-            features: ["Prompt Architecture", "Cursor Mastery", "Review Workflows"],
+            features: ["Prompt architecture", "Cursor mastery", "Review workflows"],
         },
     ];
 
@@ -51,7 +51,7 @@ export default function ConsultingPage() {
                 </p>
 
                 <h1 className="font-display text-balance text-[clamp(32px,6vw,96px)] text-foreground">
-                    Promote Your AI Tool to Developers Choosing Their Stack
+                    Promote your AI tool to developers choosing their stack
                 </h1>
 
                 <p className="mt-8 max-w-[60ch] text-[19px] leading-normal text-muted-foreground">
@@ -87,22 +87,22 @@ export default function ConsultingPage() {
             <Section spacing="large" container={false} className="bg-foreground text-background">
                 <Container size="default">
                     <h2 className="mb-12 font-display text-balance display-section">
-                        Why Advertise with Us?
+                        Why advertise with us?
                     </h2>
                     <div className="grid gap-10 md:grid-cols-3">
                         <div>
                             <Shield aria-hidden="true" className="mb-4 h-7 w-7 text-vibe-electric" />
-                            <h3 className="text-[22px] font-semibold">High Intent</h3>
+                            <h3 className="text-[22px] font-semibold">High intent</h3>
                             <p className="mt-2 text-body leading-normal text-background/80">Our users are actively looking for tools to adopt, not just browsing.</p>
                         </div>
                         <div>
                             <Rocket aria-hidden="true" className="mb-4 h-7 w-7 text-vibe-electric" />
-                            <h3 className="text-[22px] font-semibold">Developer Focused</h3>
+                            <h3 className="text-[22px] font-semibold">Developer focused</h3>
                             <p className="mt-2 text-body leading-normal text-background/80">Reach software engineers, founders, and CTOs making purchasing decisions.</p>
                         </div>
                         <div>
                             <Terminal aria-hidden="true" className="mb-4 h-7 w-7 text-vibe-electric" />
-                            <h3 className="text-[22px] font-semibold">Native Feel</h3>
+                            <h3 className="text-[22px] font-semibold">Native feel</h3>
                             <p className="mt-2 text-body leading-normal text-background/80">Ads are integrated directly into the UI, maintaining our premium aesthetic.</p>
                         </div>
                     </div>
@@ -114,7 +114,7 @@ export default function ConsultingPage() {
             {/* Sponsor copy guidelines */}
             <Section spacing="none" containerSize="default" className="pb-16">
                 <div className="max-w-3xl bg-card p-8">
-                    <h3 className="mb-3 text-[22px] font-semibold text-foreground">Sponsor Copy Guidelines</h3>
+                    <h3 className="mb-3 text-[22px] font-semibold text-foreground">Sponsor copy guidelines</h3>
                     <p className="mb-4 text-body text-muted-foreground">Keep it clear and honest. We review copy to maintain user trust.</p>
                     <ul className="list-disc space-y-2 pl-5 text-body text-foreground">
                         <li>Length: 60–120 characters (one-line summary)</li>
@@ -129,7 +129,7 @@ export default function ConsultingPage() {
                 <div className="bg-vibe-electric p-8 text-vibe-deep sm:p-12 lg:p-16">
                     <div className="max-w-3xl">
                         <h2 className="mb-4 font-display text-balance display-section">
-                            Ready to Get Started?
+                            Ready to get started?
                         </h2>
                         <p className="mb-8 text-lead leading-normal">
                             Let&apos;s discuss how we can help you reach developers who are actively searching for tools like yours.

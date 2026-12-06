@@ -32,7 +32,7 @@ export function ServicesGrid() {
         <Section spacing="default" containerSize="default">
             <div className="mb-12">
                 <h2 className="font-display text-balance display-section text-foreground">
-                    Advertising Solutions
+                    Advertising solutions
                 </h2>
                 <p className="mt-4 text-lead text-muted-foreground">High-impact placements to drive growth.</p>
             </div>

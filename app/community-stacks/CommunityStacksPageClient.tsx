@@ -66,9 +66,9 @@ export function CommunityStacksPageClient({ stacks: initialStacks, totalCount, f
             <Container className="pt-24 pb-20">
                 {/* Header */}
                 <div className="mb-16">
-                    <p className="mb-5 text-body font-semibold text-vibe-link">Community Curated</p>
+                    <p className="mb-5 text-body font-semibold text-vibe-link">Community curated</p>
                     <h1 className="mb-6 font-display text-balance display-page text-foreground">
-                        Community Stacks
+                        Community stacks
                     </h1>
                     <p className="max-w-[60ch] text-lead leading-normal text-muted-foreground">
                         Discover AI tool workflows curated by developers like you.
@@ -228,7 +228,7 @@ export function CommunityStacksPageClient({ stacks: initialStacks, totalCount, f
                             disabled={isLoadingMore}
                             className="h-12 rounded-none px-8 text-body font-semibold hover:bg-accent"
                         >
-                            {isLoadingMore ? 'Loading...' : 'Load More Stacks'}
+                            {isLoadingMore ? 'Loading...' : 'Load more stacks'}
                         </Button>
                     </div>
                 )}

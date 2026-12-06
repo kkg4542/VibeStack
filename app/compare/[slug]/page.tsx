@@ -269,7 +269,7 @@ export default async function ComparisonSlugPage({ params }: Props) {
                             <div className="space-y-6">
                                 <div>
                                     <h3 className="mb-3 flex items-center gap-2 text-body font-semibold">
-                                        <Check aria-hidden="true" className="h-4 w-4" /> Key Features
+                                        <Check aria-hidden="true" className="h-4 w-4" /> Key features
                                     </h3>
                                     <ul className="space-y-2 text-body text-muted-foreground">
                                         {tool.features?.slice(0, 5).map(f => (
@@ -287,7 +287,7 @@ export default async function ComparisonSlugPage({ params }: Props) {
 
                 {/* Feature Comparison Table */}
                 <div className="max-w-4xl">
-                    <h2 className="mb-8 font-display display-section text-foreground">Feature Breakdown</h2>
+                    <h2 className="mb-8 font-display display-section text-foreground">Feature breakdown</h2>
                     <div className="overflow-x-auto">
                         <table className="w-full border-separate border-spacing-y-1 text-body">
                             <thead>
@@ -299,12 +299,12 @@ export default async function ComparisonSlugPage({ params }: Props) {
                             </thead>
                             <tbody>
                                 <tr className="bg-card">
-                                    <th scope="row" className="px-4 py-4 text-left font-semibold text-muted-foreground">Pricing Model</th>
+                                    <th scope="row" className="px-4 py-4 text-left font-semibold text-muted-foreground">Pricing model</th>
                                     <td className="px-4 py-4 font-semibold">{tool1.pricing}</td>
                                     <td className="px-4 py-4 font-semibold">{tool2.pricing}</td>
                                 </tr>
                                 <tr className="bg-card">
-                                    <th scope="row" className="px-4 py-4 text-left align-top font-semibold text-muted-foreground">Standout Features</th>
+                                    <th scope="row" className="px-4 py-4 text-left align-top font-semibold text-muted-foreground">Standout features</th>
                                     <td className="px-4 py-4 align-top text-muted-foreground">
                                         {(tool1.features ?? []).slice(0, 3).join(" · ") || "—"}
                                     </td>
@@ -379,7 +379,7 @@ export default async function ComparisonSlugPage({ params }: Props) {
 
                 {/* FAQ Section */}
                 <div className="mt-20 max-w-3xl">
-                    <h2 className="mb-8 font-display display-section text-foreground">Frequently Asked Questions</h2>
+                    <h2 className="mb-8 font-display display-section text-foreground">Frequently asked questions</h2>
                     <div className="space-y-1 text-left">
                         {faqs.map((f) => (
                             <div key={f.q} className="bg-card p-6">

@@ -25,7 +25,7 @@ export function BuildPageHero({ onStartQuiz }: BuildPageHeroProps) {
       <p className="mb-6 text-body font-semibold text-vibe-link">Stack Finder</p>
 
       <h1 className="font-display mb-6 max-w-4xl display-page text-balance text-foreground">
-        Find Your Vibe Stack
+        Find your vibe stack
       </h1>
 
       <p className="mb-10 max-w-2xl text-title leading-normal text-muted-foreground">
@@ -48,7 +48,7 @@ export function BuildPageHero({ onStartQuiz }: BuildPageHeroProps) {
       </div>
 
       <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-body text-muted-foreground">
-        {["A few quick questions", "100% Free", "Personalized Results"].map((item) => (
+        {["A few quick questions", "100% Free", "Personalized results"].map((item) => (
           <li key={item} className="flex items-center gap-2">
             <Check className="h-4 w-4 text-vibe-link" aria-hidden="true" />
             <span>{item}</span>

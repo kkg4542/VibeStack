@@ -35,7 +35,7 @@ export const BEST_CATEGORIES: CategoryCopy[] = [
   {
     slug: "coding",
     category: "Coding",
-    heading: "Best AI Coding Tools",
+    heading: "Best AI coding tools",
     metaTitle: "Best AI Coding Tools (2026) — Editors, Agents & Assistants",
     metaDescription:
       "The best AI coding tools of 2026, ranked. Compare AI code editors, agents, and assistants like Cursor, Copilot, and more — features, pricing, pros & cons.",
@@ -86,7 +86,7 @@ export const BEST_CATEGORIES: CategoryCopy[] = [
   {
     slug: "design",
     category: "Design",
-    heading: "Best AI Design Tools",
+    heading: "Best AI design tools",
     metaTitle: "Best AI Design Tools (2026) — Image, UI & Video Generators",
     metaDescription:
       "The best AI design tools of 2026, ranked. Generate images, UI, and video with tools like Midjourney, Framer, Runway, and more — compared by features and pricing.",
@@ -134,7 +134,7 @@ export const BEST_CATEGORIES: CategoryCopy[] = [
   {
     slug: "assistance",
     category: "Assistance",
-    heading: "Best AI Assistants",
+    heading: "Best AI assistants",
     metaTitle: "Best AI Assistants (2026) — Chatbots & Research Tools Compared",
     metaDescription:
       "The best AI assistants of 2026, ranked. Compare ChatGPT, Claude, Perplexity, and more for writing, research, coding, and everyday tasks.",
@@ -177,7 +177,7 @@ export const BEST_CATEGORIES: CategoryCopy[] = [
   {
     slug: "productivity",
     category: "Productivity",
-    heading: "Best AI Productivity Tools",
+    heading: "Best AI productivity tools",
     metaTitle: "Best AI Productivity Tools for Work (2026)",
     metaDescription:
       "The best AI productivity tools for work in 2026, ranked and compared. See how top AI tools for productivity — writing, meetings, and workflow automation — like Notion AI, Microsoft 365 Copilot, and Coda stack up on features and pricing, so you can find the best AI for work at your job.",
@@ -233,7 +233,7 @@ export const BEST_CATEGORIES: CategoryCopy[] = [
   {
     slug: "management",
     category: "Management",
-    heading: "Best AI Project Management Tools",
+    heading: "Best AI project management tools",
     metaTitle: "Best AI Project Management Tools (2026) — Compared & Ranked",
     metaDescription:
       "The best AI project management tools of 2026, ranked and compared. Find the right AI project management software for your team — Linear, Jira, Asana, ClickUp, Monday & more, with features, pricing, and pros & cons.",
@@ -285,7 +285,7 @@ export const BEST_CATEGORIES: CategoryCopy[] = [
   {
     slug: "other",
     category: "Other",
-    heading: "Best AI Tools",
+    heading: "Best AI tools",
     metaTitle: "Best AI Tools (2026) — Specialized & Emerging Picks",
     metaDescription:
       "The best specialized AI tools of 2026, ranked. Voice, video, audio, and emerging AI tools worth trying this year.",

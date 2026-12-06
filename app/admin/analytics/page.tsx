@@ -63,7 +63,7 @@ export default function AnalyticsPage() {
     return (
       <div className="space-y-6">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-balance">Analytics Dashboard</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-balance">Analytics dashboard</h1>
           <p className="text-muted-foreground">Loading analytics data...</p>
         </div>
         <div className="grid gap-4 md:grid-cols-4">
@@ -86,7 +86,7 @@ export default function AnalyticsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-balance">Analytics Dashboard</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-balance">Analytics dashboard</h1>
           <p className="text-muted-foreground">
             Track affiliate clicks, email captures, and conversion metrics.
           </p>
@@ -109,7 +109,7 @@ export default function AnalyticsPage() {
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Clicks</CardTitle>
+            <CardTitle className="text-sm font-medium">Total clicks</CardTitle>
             <MousePointerClick className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -122,7 +122,7 @@ export default function AnalyticsPage() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Email Captures</CardTitle>
+            <CardTitle className="text-sm font-medium">Email captures</CardTitle>
             <Mail className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -135,7 +135,7 @@ export default function AnalyticsPage() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Avg Clicks/Day</CardTitle>
+            <CardTitle className="text-sm font-medium">Avg clicks/day</CardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -150,7 +150,7 @@ export default function AnalyticsPage() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Top Tool</CardTitle>
+            <CardTitle className="text-sm font-medium">Top tool</CardTitle>
             <BarChart3 className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -167,16 +167,16 @@ export default function AnalyticsPage() {
       {/* Detailed Analytics */}
       <Tabs defaultValue="tools" className="space-y-4">
         <TabsList>
-          <TabsTrigger value="tools">Tool Performance</TabsTrigger>
-          <TabsTrigger value="pages">Top Pages</TabsTrigger>
-          <TabsTrigger value="ab">A/B Testing</TabsTrigger>
-          <TabsTrigger value="emails">Email Sources</TabsTrigger>
+          <TabsTrigger value="tools">Tool performance</TabsTrigger>
+          <TabsTrigger value="pages">Top pages</TabsTrigger>
+          <TabsTrigger value="ab">A/B testing</TabsTrigger>
+          <TabsTrigger value="emails">Email sources</TabsTrigger>
         </TabsList>
 
         <TabsContent value="tools" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Clicks by Tool</CardTitle>
+              <CardTitle>Clicks by tool</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
@@ -212,7 +212,7 @@ export default function AnalyticsPage() {
         <TabsContent value="pages" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Top Pages by Affiliate Clicks</CardTitle>
+              <CardTitle>Top pages by affiliate clicks</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
@@ -248,14 +248,14 @@ export default function AnalyticsPage() {
         <TabsContent value="ab" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>A/B Test Results</CardTitle>
+              <CardTitle>A/B test results</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 {data?.abStats.map((stat) => (
                   <div key={stat.variant} className="flex items-center justify-between">
                     <div className="font-medium">
-                      Variant {stat.variant === "none" ? "No Test" : stat.variant}
+                      Variant {stat.variant === "none" ? "No test" : stat.variant}
                     </div>
                     <div className="flex items-center gap-4">
                       <div className="h-2 w-32 overflow-hidden bg-muted">
@@ -283,7 +283,7 @@ export default function AnalyticsPage() {
         <TabsContent value="emails" className="space-y-4">
           <Card>
             <CardHeader>
-              <CardTitle>Email Capture Sources</CardTitle>
+              <CardTitle>Email capture sources</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">

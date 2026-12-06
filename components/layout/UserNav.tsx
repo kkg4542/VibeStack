@@ -28,7 +28,7 @@ export function UserNav() {
                 onOpenChange={setIsAuthOpen}
                 trigger={
                     <Button size="sm" variant="ghost" className="ml-1 h-11 px-3 font-medium md:ml-2 md:h-8">
-                        Sign In
+                        Sign in
                     </Button>
                 }
             />

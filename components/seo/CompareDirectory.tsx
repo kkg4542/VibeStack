@@ -39,7 +39,7 @@ export async function CompareDirectory() {
             className="mt-24 border-t border-border/60 pt-12"
         >
             <div className="mb-10">
-                <h2 className="text-2xl font-semibold text-foreground">All Tool Comparisons</h2>
+                <h2 className="text-2xl font-semibold text-foreground">All tool comparisons</h2>
                 <p className="text-sm text-muted-foreground mt-1">
                     All {comparisons.length} head-to-head breakdowns on VibeStack — features,
                     pricing, and a verdict — grouped by the category the two tools share.

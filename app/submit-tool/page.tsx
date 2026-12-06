@@ -127,7 +127,7 @@ export default function SubmitToolPage() {
                 <Section spacing="large" containerSize="xs">
                     <div className="bg-card p-8 sm:p-12">
                         <CheckCircle2 aria-hidden="true" className="mb-6 h-12 w-12 text-vibe-link" />
-                        <h2 className={`${H2} mb-4`}>Submission Received!</h2>
+                        <h2 className={`${H2} mb-4`}>Submission received!</h2>
                         <p className="mb-8 text-lead leading-normal text-muted-foreground">
                             {submittedPaid ? (
                                 <>
@@ -141,10 +141,10 @@ export default function SubmitToolPage() {
                         </p>
                         <div className="flex flex-wrap gap-3">
                             <Button asChild variant="secondary" className="h-11 rounded-none bg-background px-6 text-body font-semibold hover:bg-accent">
-                                <Link href="/tools">Browse Tools</Link>
+                                <Link href="/tools">Browse tools</Link>
                             </Button>
                             <Button asChild className="h-11 rounded-none px-6 text-body font-semibold">
-                                <Link href="/">Back to Home</Link>
+                                <Link href="/">Back to home</Link>
                             </Button>
                         </div>
                     </div>
@@ -164,10 +164,10 @@ export default function SubmitToolPage() {
 
                 {/* Hero */}
                 <header className="mb-20">
-                    <p className="mb-5 text-body font-semibold text-vibe-link">For Tool Creators</p>
+                    <p className="mb-5 text-body font-semibold text-vibe-link">For tool creators</p>
 
                     <h1 className="mb-6 font-display text-balance display-page text-foreground">
-                        Submit Your AI Tool
+                        Submit your AI tool
                     </h1>
 
                     <p className="max-w-[60ch] text-[19px] leading-normal text-muted-foreground">
@@ -178,7 +178,7 @@ export default function SubmitToolPage() {
                 {/* Pricing plans */}
                 <section className="mb-20">
                     <div className="mb-10">
-                        <h2 className={`${H2} mb-3`}>Choose Your Submission Tier</h2>
+                        <h2 className={`${H2} mb-3`}>Choose your submission tier</h2>
                         <p className="text-lead text-muted-foreground">Select the option that best fits your promotion needs</p>
                     </div>
 
@@ -244,7 +244,7 @@ export default function SubmitToolPage() {
 
                 {/* Submission form */}
                 <section className="max-w-2xl bg-card p-6 sm:p-10">
-                    <h2 className="mb-2 text-[26px] font-semibold">Tool Information</h2>
+                    <h2 className="mb-2 text-[26px] font-semibold">Tool information</h2>
                     <p className="text-body text-muted-foreground">
                         Tell us about your AI tool. Selected tier: <strong className="text-vibe-link">
                             {pricingPlans.find(p => p.id === selectedPlan)?.name}
@@ -262,11 +262,11 @@ export default function SubmitToolPage() {
 
                     <form onSubmit={handleSubmit} className="space-y-6" aria-busy={isSubmitting}>
                         <div className="space-y-2">
-                            <label htmlFor="tool-name" className="text-body font-semibold">Tool Name *</label>
+                            <label htmlFor="tool-name" className="text-body font-semibold">Tool name *</label>
                             <Input
                                 id="tool-name"
                                 required
-                                placeholder="e.g., AI Code Assistant"
+                                placeholder="e.g., AI code assistant"
                                 value={formData.toolName}
                                 onChange={(e) => setFormData({ ...formData, toolName: e.target.value })}
                                 className="bg-background"
@@ -328,7 +328,7 @@ export default function SubmitToolPage() {
                             </div>
 
                             <div className="space-y-2">
-                                <label htmlFor="tool-pricing" className="text-body font-semibold">Pricing Model *</label>
+                                <label htmlFor="tool-pricing" className="text-body font-semibold">Pricing model *</label>
                                 <select
                                     id="tool-pricing"
                                     required
@@ -346,7 +346,7 @@ export default function SubmitToolPage() {
                         </div>
 
                         <div className="space-y-2">
-                            <label htmlFor="tool-email" className="text-body font-semibold">Your Email *</label>
+                            <label htmlFor="tool-email" className="text-body font-semibold">Your email *</label>
                             <Input
                                 id="tool-email"
                                 required
@@ -394,7 +394,7 @@ export default function SubmitToolPage() {
                 {/* Criteria */}
                 <section className="my-20">
                     <div className="mb-10">
-                        <h2 className={`${H2} mb-3`}>Submission Criteria</h2>
+                        <h2 className={`${H2} mb-3`}>Submission criteria</h2>
                         <p className="text-lead text-muted-foreground">What we look for in every submission</p>
                     </div>
 

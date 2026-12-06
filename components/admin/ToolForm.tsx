@@ -40,7 +40,7 @@ export function ToolForm({ tool }: { tool?: ToolLike }) {
     <Card className="max-w-4xl mx-auto">
       <form action={action}>
         <CardHeader>
-          <CardTitle>{isEditing ? "Edit Tool" : "Add New Tool"}</CardTitle>
+          <CardTitle>{isEditing ? "Edit tool" : "Add new tool"}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -70,7 +70,7 @@ export function ToolForm({ tool }: { tool?: ToolLike }) {
             </div>
             
             <div className="space-y-2">
-              <Label htmlFor="affiliateUrl">Affiliate URL (Optional)</Label>
+              <Label htmlFor="affiliateUrl">Affiliate URL (optional)</Label>
               <Input id="affiliateUrl" name="affiliateUrl" type="url" defaultValue={tool?.affiliateUrl || ""} />
             </div>
             
@@ -80,7 +80,7 @@ export function ToolForm({ tool }: { tool?: ToolLike }) {
             </div>
             
             <div className="space-y-2">
-              <Label htmlFor="icon">Icon URL (Optional)</Label>
+              <Label htmlFor="icon">Icon URL (optional)</Label>
               <Input id="icon" name="icon" defaultValue={tool?.icon || ""} />
             </div>
             
@@ -95,7 +95,7 @@ export function ToolForm({ tool }: { tool?: ToolLike }) {
             </div>
             
             <div className="space-y-2">
-              <Label htmlFor="bgGradient">Tailwind BG Gradient</Label>
+              <Label htmlFor="bgGradient">Tailwind BG gradient</Label>
               <Input id="bgGradient" name="bgGradient" defaultValue={tool?.bgGradient || "from-transparent to-transparent"} required />
             </div>
 
@@ -122,7 +122,7 @@ export function ToolForm({ tool }: { tool?: ToolLike }) {
                 defaultChecked={tool?.isFeatured} 
                 className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
               />
-              <Label htmlFor="isFeatured" className="cursor-pointer">Featured Tool</Label>
+              <Label htmlFor="isFeatured" className="cursor-pointer">Featured tool</Label>
             </div>
           </div>
         </CardContent>
@@ -131,7 +131,7 @@ export function ToolForm({ tool }: { tool?: ToolLike }) {
             <Link href="/admin/tools">Cancel</Link>
           </Button>
           <Button type="submit">
-            {isEditing ? "Save Changes" : "Create Tool"}
+            {isEditing ? "Save changes" : "Create tool"}
           </Button>
         </CardFooter>
       </form>

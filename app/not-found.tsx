@@ -49,10 +49,10 @@ export default function NotFound() {
                         404
                     </p>
 
-                    <p className="mb-4 text-body font-semibold text-muted-foreground">Lost in the Stack?</p>
+                    <p className="mb-4 text-body font-semibold text-muted-foreground">Lost in the stack?</p>
 
                     <h1 className="mb-6 font-display text-balance display-page text-foreground">
-                        Page Not Found
+                        Page not found
                     </h1>
 
                     <p className="mb-10 max-w-[60ch] text-lead leading-normal text-muted-foreground">
@@ -108,7 +108,7 @@ export default function NotFound() {
                 <div className="grid gap-10 md:grid-cols-2 md:gap-6">
                     {/* Popular tools */}
                     <div>
-                        <h2 className="mb-6 text-heading font-semibold">Popular Tools</h2>
+                        <h2 className="mb-6 text-heading font-semibold">Popular tools</h2>
                         <div className="space-y-2">
                             {featuredTools.map((tool: Tool) => (
                                 <Link
@@ -140,7 +140,7 @@ export default function NotFound() {
 
                     {/* Latest articles */}
                     <div>
-                        <h2 className="mb-6 text-heading font-semibold">Latest Articles</h2>
+                        <h2 className="mb-6 text-heading font-semibold">Latest articles</h2>
                         <div className="space-y-2">
                             {latestPosts.map((post) => (
                                 <Link

@@ -171,10 +171,10 @@ function SearchPageContent() {
             <Container size="small">
                 {/* Search Header */}
                 <div className="mb-16">
-                    <p className="mb-6 text-body font-semibold text-vibe-link">Smart Search</p>
+                    <p className="mb-6 text-body font-semibold text-vibe-link">Smart search</p>
 
                     <h1 className="mb-6 font-display display-page text-balance text-foreground">
-                        Find Your Perfect AI Tool
+                        Find your perfect AI tool
                     </h1>
 
                     <p className="mb-8 text-lead text-muted-foreground sm:text-title">
@@ -332,7 +332,7 @@ function SearchPageContent() {
                         </p>
                         <div className="flex flex-wrap gap-1">
                             <Button asChild variant="default" className="h-11 rounded-none bg-vibe-electric px-6 text-body font-semibold text-vibe-deep hover:bg-vibe-electric/90">
-                                <Link href="/tools">Browse Tools</Link>
+                                <Link href="/tools">Browse tools</Link>
                             </Button>
                             <Button asChild variant="secondary" className="h-11 rounded-none px-6 text-body font-semibold">
                                 <Link href="/build">Find a stack</Link>

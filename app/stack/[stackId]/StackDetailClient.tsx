@@ -146,7 +146,7 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                                 )}
                             >
                                 <Heart aria-hidden="true" className={cn("h-4 w-4", isFavorite && "fill-current")} />
-                                {isFavorite ? "Saved" : "Save Stack"}
+                                {isFavorite ? "Saved" : "Save stack"}
                             </button>
                             <span role="status" aria-live="polite" className="sr-only">
                                 {favoriteStatus}
@@ -188,7 +188,7 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                     <div className="space-y-16 lg:col-span-2">
                         {/* About This Stack */}
                         <section className="reveal">
-                            <h2 className={sectionHeading}>About This Stack</h2>
+                            <h2 className={sectionHeading}>About this stack</h2>
                             <div className="bg-card p-8">
                                 <p className="text-lead leading-relaxed text-muted-foreground">
                                     {stack.longDescription}
@@ -198,7 +198,7 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
 
                         {/* Workflow Section */}
                         <section className="reveal">
-                            <h2 className={sectionHeading}>How It Works</h2>
+                            <h2 className={sectionHeading}>How it works</h2>
                             <ol className="flex flex-col">
                                 {stack.workflow.map((step, index) => (
                                     <li
@@ -255,7 +255,7 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
 
                         {/* Ideal For Section */}
                         <section className="reveal">
-                            <h2 className={sectionHeading}>Ideal For</h2>
+                            <h2 className={sectionHeading}>Ideal for</h2>
                             <ul className="flex flex-wrap gap-3">
                                 {stack.idealFor.map((item) => (
                                     <li key={item} className="inline-flex items-center bg-card px-5 py-2.5 text-body text-foreground">
@@ -271,7 +271,7 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                     <aside className="space-y-6">
                         {/* CTA: inverse field */}
                         <div className="bg-foreground p-6 text-background lg:sticky lg:top-24">
-                            <h3 className="mb-4 text-title font-semibold">Ready to Build?</h3>
+                            <h3 className="mb-4 text-title font-semibold">Ready to build?</h3>
                             <p className="mb-6 text-body leading-normal opacity-80">
                                 Start using this stack today and accelerate your development workflow.
                             </p>
@@ -294,7 +294,7 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                         {/* Curator Profile */}
                         {stack.curatedBy && (
                             <div className="bg-card p-6">
-                                <h3 className="mb-4 text-body font-semibold">Curated By</h3>
+                                <h3 className="mb-4 text-body font-semibold">Curated by</h3>
                                 <div className="flex items-center gap-4">
                                     <Avatar className="h-12 w-12">
                                         <AvatarImage src={stack.curatedBy.avatar} alt={stack.curatedBy.name} />
@@ -312,7 +312,7 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
 
                         {/* Stack Stats */}
                         <div className="bg-card p-6">
-                            <h3 className="mb-4 text-body font-semibold">Stack Stats</h3>
+                            <h3 className="mb-4 text-body font-semibold">Stack stats</h3>
                             <dl className="space-y-1">
                                 {[
                                     { label: "Tools", value: stackTools.length },
@@ -350,7 +350,7 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
 
                             return (
                                 <div className="bg-card p-6">
-                                    <h3 className="mb-6 text-body font-semibold">Community Insights</h3>
+                                    <h3 className="mb-6 text-body font-semibold">Community insights</h3>
 
                                     {(hasViews || hasShares) && (
                                         <div className={cn("grid gap-4", hasViews && hasShares ? "grid-cols-2" : "grid-cols-1")}>
@@ -376,7 +376,7 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                                     {hasPopularity && (
                                         <div className="mt-6">
                                             <div className="flex items-center justify-between text-small text-muted-foreground">
-                                                <span>Popularity Score</span>
+                                                <span>Popularity score</span>
                                                 <span className="font-semibold text-vibe-link">{metrics!.popularityScore}/100</span>
                                             </div>
                                             <div className="mt-2 h-2 w-full overflow-hidden bg-background">

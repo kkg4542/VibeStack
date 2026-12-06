@@ -35,7 +35,7 @@ const TRACKS: Track[] = [
   {
     id: "submit",
     icon: Rocket,
-    badge: "For Tool Builders",
+    badge: "For tool builders",
     title: "Submit your AI tool",
     subtitle:
       "Get listed in front of developers, designers, and operators actively shopping for AI tools.",
@@ -58,7 +58,7 @@ const TRACKS: Track[] = [
   {
     id: "sponsor",
     icon: Megaphone,
-    badge: "For Sponsors",
+    badge: "For sponsors",
     title: "Sponsor VibeStack",
     subtitle:
       "Get persistent placement in front of our audience: sidebar ads or homepage spotlight.",
@@ -68,7 +68,7 @@ const TRACKS: Track[] = [
         price: "Custom",
         description: "Great for indie hackers and bootstrapped startups.",
         features: [
-          "Featured in 'All Tools' list",
+          "Featured in 'All tools' list",
           "Do-follow backlink (SEO)",
           "Permanent listing while active",
         ],
@@ -79,7 +79,7 @@ const TRACKS: Track[] = [
         price: "Custom",
         description: "Maximum visibility for serious brands.",
         features: [
-          "Homepage 'Essential Tools' spot",
+          "Homepage 'Essential tools' spot",
           "Newsletter mention",
           "Social media shoutout",
           "Priority support",

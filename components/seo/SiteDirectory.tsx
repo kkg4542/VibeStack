@@ -44,7 +44,7 @@ export async function SiteDirectory() {
 
             {/* All tools */}
             <section className="mb-12">
-                <h3 className="text-sm font-semibold text-foreground mb-4">All AI Tools</h3>
+                <h3 className="text-sm font-semibold text-foreground mb-4">All AI tools</h3>
                 <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-0 md:gap-y-2 text-sm text-muted-foreground">
                     {sortedTools.map((tool: ToolData) => (
                         <li key={tool.slug}>
@@ -59,7 +59,7 @@ export async function SiteDirectory() {
             {/* Best-of guides + categories */}
             <section className="mb-12 grid gap-10 md:grid-cols-2">
                 <div>
-                    <h3 className="text-sm font-semibold text-foreground mb-4">Best AI Tools by Use Case</h3>
+                    <h3 className="text-sm font-semibold text-foreground mb-4">Best AI tools by use case</h3>
                     <ul className="space-y-0 md:space-y-2 text-sm text-muted-foreground">
                         {BEST_CATEGORIES.map((c) => (
                             <li key={c.slug}>
@@ -87,7 +87,7 @@ export async function SiteDirectory() {
             {/* Comparisons */}
             {comparisons.length > 0 && (
                 <section className="mb-12">
-                    <h3 className="text-sm font-semibold text-foreground mb-4">Popular Comparisons</h3>
+                    <h3 className="text-sm font-semibold text-foreground mb-4">Popular comparisons</h3>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-0 md:gap-y-2 text-sm text-muted-foreground">
                         {comparisons.map((c) => (
                             <li key={c.slug}>
@@ -103,7 +103,7 @@ export async function SiteDirectory() {
             {/* Curated stacks */}
             {stacks.length > 0 && (
                 <section className="mb-12">
-                    <h3 className="text-sm font-semibold text-foreground mb-4">Curated Stacks</h3>
+                    <h3 className="text-sm font-semibold text-foreground mb-4">Curated stacks</h3>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-0 md:gap-y-2 text-sm text-muted-foreground">
                         {stacks.map((stack) => (
                             <li key={stack.id}>
@@ -119,7 +119,7 @@ export async function SiteDirectory() {
             {/* Latest articles */}
             {blogPosts.length > 0 && (
                 <section>
-                    <h3 className="text-sm font-semibold text-foreground mb-4">From the Blog</h3>
+                    <h3 className="text-sm font-semibold text-foreground mb-4">From the blog</h3>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-0 md:gap-y-2 text-sm text-muted-foreground">
                         {blogPosts.map((post) => (
                             <li key={post.slug}>

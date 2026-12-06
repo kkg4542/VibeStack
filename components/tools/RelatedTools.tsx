@@ -15,7 +15,7 @@ interface Props {
  * one tone step down, in text-foreground; per-tool colour data is not used.
  * Hover or focus turns the whole card into an orange field with dark text.
  */
-export function RelatedTools({ currentSlug, category, pricing, tools, title = "Related Tools" }: Props) {
+export function RelatedTools({ currentSlug, category, pricing, tools, title = "Related tools" }: Props) {
     // Smart algorithm: prioritize same category, then similar pricing
     const relatedTools = tools
         .filter((t) => t.slug !== currentSlug)

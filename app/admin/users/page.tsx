@@ -17,7 +17,7 @@ export default function AdminUsersPage() {
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Users</CardTitle>
+            <CardTitle className="text-sm font-medium">Total users</CardTitle>
             <Users className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -43,7 +43,7 @@ export default function AdminUsersPage() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Newsletter Subscribers</CardTitle>
+            <CardTitle className="text-sm font-medium">Newsletter subscribers</CardTitle>
             <Mail className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -61,7 +61,7 @@ export default function AdminUsersPage() {
         <p className="text-muted-foreground max-w-md mx-auto mb-4">
           User authentication and management will be available after setting up NextAuth.js.
         </p>
-        <Badge variant="outline">Coming Soon</Badge>
+        <Badge variant="outline">Coming soon</Badge>
       </div>
     </div>
   );

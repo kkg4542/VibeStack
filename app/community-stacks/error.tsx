@@ -21,7 +21,7 @@ export default function CommunityStacksError({
             <div className="max-w-md w-full text-center space-y-8">
                 <ServerCrash aria-hidden="true" className="mx-auto h-14 w-14 text-vibe-link" />
                 <div className="space-y-3">
-                    <h2 className="font-display text-balance text-[clamp(32px,4vw,48px)] text-foreground">Community Stacks Unavailable</h2>
+                    <h2 className="font-display text-balance text-[clamp(32px,4vw,48px)] text-foreground">Community stacks unavailable</h2>
                     <p className="text-lead text-muted-foreground">
                         We&apos;re having trouble loading the community stacks database right now.
                     </p>

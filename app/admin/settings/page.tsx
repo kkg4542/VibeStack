@@ -19,7 +19,7 @@ export default function AdminSettingsPage() {
           <CardHeader>
             <div className="flex items-center gap-2">
               <Settings className="h-5 w-5" />
-              <CardTitle>General Settings</CardTitle>
+              <CardTitle>General settings</CardTitle>
             </div>
             <CardDescription>
               Basic site configuration
@@ -27,11 +27,11 @@ export default function AdminSettingsPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid gap-2">
-              <label htmlFor="site-name" className="text-sm font-medium">Site Name</label>
+              <label htmlFor="site-name" className="text-sm font-medium">Site name</label>
               <Input id="site-name" defaultValue="VibeStack" readOnly />
             </div>
             <div className="grid gap-2">
-              <label htmlFor="site-description" className="text-sm font-medium">Site Description</label>
+              <label htmlFor="site-description" className="text-sm font-medium">Site description</label>
               <Input 
                 id="site-description" 
                 defaultValue="Curated AI tools for developers"
@@ -55,7 +55,7 @@ export default function AdminSettingsPage() {
           <CardContent>
             <div className="flex items-center justify-between">
               <div>
-                <p className="font-medium">Connection Status</p>
+                <p className="font-medium">Connection status</p>
                 <p className="text-sm text-muted-foreground">Supabase PostgreSQL</p>
               </div>
               <Badge className="rounded-none bg-secondary text-caption font-semibold text-success">Connected</Badge>
@@ -68,7 +68,7 @@ export default function AdminSettingsPage() {
           <CardHeader>
             <div className="flex items-center gap-2">
               <Globe className="h-5 w-5" />
-              <CardTitle>SEO Settings</CardTitle>
+              <CardTitle>SEO settings</CardTitle>
             </div>
             <CardDescription>
               Search engine optimization
@@ -77,21 +77,21 @@ export default function AdminSettingsPage() {
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <span className="text-sm font-medium">Enable Sitemap</span>
+                <span className="text-sm font-medium">Enable sitemap</span>
                 <p className="text-sm text-muted-foreground">
                   Automatically generate sitemap.xml
                 </p>
               </div>
-              <input type="checkbox" defaultChecked disabled aria-label="Enable Sitemap" className="h-4 w-4" />
+              <input type="checkbox" defaultChecked disabled aria-label="Enable sitemap" className="h-4 w-4" />
             </div>
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <span className="text-sm font-medium">Enable RSS Feed</span>
+                <span className="text-sm font-medium">Enable RSS feed</span>
                 <p className="text-sm text-muted-foreground">
                   Generate RSS feed for blog posts
                 </p>
               </div>
-              <input type="checkbox" defaultChecked disabled aria-label="Enable RSS Feed" className="h-4 w-4" />
+              <input type="checkbox" defaultChecked disabled aria-label="Enable RSS feed" className="h-4 w-4" />
             </div>
           </CardContent>
         </Card>
@@ -110,30 +110,30 @@ export default function AdminSettingsPage() {
           <CardContent className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <span className="text-sm font-medium">New Tool Submissions</span>
+                <span className="text-sm font-medium">New tool submissions</span>
                 <p className="text-sm text-muted-foreground">
                   Get notified when users submit new tools
                 </p>
               </div>
-              <input type="checkbox" disabled aria-label="New Tool Submissions" className="h-4 w-4" />
+              <input type="checkbox" disabled aria-label="New tool submissions" className="h-4 w-4" />
             </div>
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <span className="text-sm font-medium">Webhook Failures</span>
+                <span className="text-sm font-medium">Webhook failures</span>
                 <p className="text-sm text-muted-foreground">
                   Notify when Stripe webhook processing fails
                 </p>
               </div>
-              <input type="checkbox" disabled aria-label="Webhook Failures" className="h-4 w-4" />
+              <input type="checkbox" disabled aria-label="Webhook failures" className="h-4 w-4" />
             </div>
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <span className="text-sm font-medium">Weekly Reports</span>
+                <span className="text-sm font-medium">Weekly reports</span>
                 <p className="text-sm text-muted-foreground">
                   Receive weekly analytics reports
                 </p>
               </div>
-              <input type="checkbox" disabled aria-label="Weekly Reports" className="h-4 w-4" />
+              <input type="checkbox" disabled aria-label="Weekly reports" className="h-4 w-4" />
             </div>
           </CardContent>
         </Card>

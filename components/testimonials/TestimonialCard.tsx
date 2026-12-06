@@ -60,7 +60,7 @@ export function TestimonialCard({ testimonial }: TestimonialCardProps) {
                             <div className="font-semibold text-foreground flex items-center gap-2">
                                 {testimonial.user.name}
                                 {testimonial.user.verified && (
-                                    <CheckCircle2 className="w-3.5 h-3.5 text-vibe-link" aria-label="Verified User" />
+                                    <CheckCircle2 className="w-3.5 h-3.5 text-vibe-link" aria-label="Verified user" />
                                 )}
                             </div>
                             <div className="text-sm text-muted-foreground flex items-center gap-1.5 flex-wrap">

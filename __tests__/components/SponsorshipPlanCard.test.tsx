@@ -47,7 +47,7 @@ describe("SponsorshipPlanCard Component", () => {
     );
 
     // Act
-    const cardElement = screen.getByText("Select Plan").parentElement;
+    const cardElement = screen.getByText("Select plan").parentElement;
     if (cardElement) fireEvent.click(cardElement);
 
     // Assert

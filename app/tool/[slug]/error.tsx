@@ -30,7 +30,7 @@ export default function ToolError({
                     {/* Error details are only shown in development to avoid leaking stack traces to end users in production. */}
                     {process.env.NODE_ENV === 'development' && (
                         <div className="mt-4 p-4 bg-card text-foreground text-small text-left overflow-auto">
-                            <p className="font-bold">Error Details:</p>
+                            <p className="font-bold">Error details:</p>
                             <pre>{error.message}</pre>
                             {error.stack && <pre className="mt-2 text-caption text-muted-foreground">{error.stack}</pre>}
                         </div>

@@ -132,13 +132,13 @@ export default function SubmitStackPage() {
                 <Container size="xs" className="pt-32">
                     <div className="bg-card p-8 sm:p-12">
                         <CheckCircle2 aria-hidden="true" className="mb-6 h-12 w-12 text-vibe-link" />
-                        <h1 className="mb-4 font-display text-balance text-[clamp(40px,6vw,72px)] text-foreground">Stack Published!</h1>
+                        <h1 className="mb-4 font-display text-balance text-[clamp(40px,6vw,72px)] text-foreground">Stack published!</h1>
                         <p className="mb-8 text-lead leading-normal text-muted-foreground">
                             Your stack is saved and public. The Community Stacks list is cached for a few minutes, so it may take a moment to show up there.
                         </p>
                         <div className="flex flex-wrap gap-3">
                             <Button asChild className="h-11 rounded-none px-6 text-body font-semibold">
-                                <Link href="/community-stacks">View Community Stacks</Link>
+                                <Link href="/community-stacks">View community stacks</Link>
                             </Button>
                             <Button
                                 onClick={() => setIsSuccess(false)}
@@ -158,8 +158,8 @@ export default function SubmitStackPage() {
         <PageBackground {...BackgroundPresets.content}>
             <Container size="xs" className="pt-32 pb-20">
                 <header className="mb-12">
-                    <p className="mb-5 text-body font-semibold text-vibe-link">Community Contributions</p>
-                    <h1 className="mb-5 font-display text-balance text-[clamp(40px,6vw,88px)] text-foreground">Submit Your Stack</h1>
+                    <p className="mb-5 text-body font-semibold text-vibe-link">Community contributions</p>
+                    <h1 className="mb-5 font-display text-balance text-[clamp(40px,6vw,88px)] text-foreground">Submit your stack</h1>
                     <p className="text-lead leading-normal text-muted-foreground">
                         Share your workflow with other developers.
                     </p>
@@ -186,7 +186,7 @@ export default function SubmitStackPage() {
 
                         {/* Stack name */}
                         <div className="space-y-2">
-                            <Label htmlFor="name" className="text-body font-semibold">Stack Name</Label>
+                            <Label htmlFor="name" className="text-body font-semibold">Stack name</Label>
                             <Input
                                 id="name"
                                 placeholder="e.g., The Ultimate React Polish Stack"
@@ -214,7 +214,7 @@ export default function SubmitStackPage() {
 
                         {/* Tools selector */}
                         <div className="space-y-4">
-                            <Label className="text-body font-semibold">Tools Used (Max 5)</Label>
+                            <Label className="text-body font-semibold">Tools used (max 5)</Label>
 
                             {/* Selected tools */}
                             <div className="mb-2 flex flex-wrap gap-2">

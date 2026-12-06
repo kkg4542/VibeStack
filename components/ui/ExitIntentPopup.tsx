@@ -136,7 +136,7 @@ export function ExitIntentPopup({ toolSlug, toolName }: ExitIntentPopupProps) {
             <div className="mb-6 text-center">
               <Newspaper className="mx-auto mb-4 h-8 w-8 text-vibe-link" aria-hidden="true" />
               <DialogTitle className="mb-3 font-display text-4xl">
-                Before You Go
+                Before you go
               </DialogTitle>
               <DialogDescription className="text-base text-muted-foreground">
                 Get the weekly VibeStack newsletter with new AI tools.

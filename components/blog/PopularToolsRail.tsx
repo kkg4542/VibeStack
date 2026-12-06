@@ -80,7 +80,7 @@ export function PopularToolsRail() {
             <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                     <h2 id="popular-tools-heading" className="mb-3 font-display text-balance display-section text-foreground">
-                        Explore the AI Tool Directory
+                        Explore the AI tool directory
                     </h2>
                     <p className="max-w-[60ch] text-body leading-normal text-muted-foreground">
                         Every workflow we write about here also has a hands-on breakdown in the directory:

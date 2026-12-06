@@ -81,7 +81,7 @@ export function SponsorshipPlanCard({ plan, selectedPlan, setSelectedPlan }: Spo
                     ? "bg-vibe-electric text-vibe-deep"
                     : "bg-background text-muted-foreground"
             )}>
-                {isSelected ? "Selected" : "Select Plan"}
+                {isSelected ? "Selected" : "Select plan"}
             </div>
         </div>
     );

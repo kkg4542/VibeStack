@@ -37,8 +37,8 @@ describe("ReviewForm", () => {
 
     it("renders correctly", () => {
         render(<ReviewForm toolSlug="test-tool" />);
-        expect(screen.getByText("Write a Review")).toBeInTheDocument();
-        expect(screen.getByText("Post Review")).toBeInTheDocument();
+        expect(screen.getByText("Write a review")).toBeInTheDocument();
+        expect(screen.getByText("Post review")).toBeInTheDocument();
     });
 
     it("shows warning if rating is not selected", () => {
@@ -63,7 +63,7 @@ describe("ReviewForm", () => {
         const stars = screen.getAllByRole("button");
         fireEvent.click(stars[4]);
 
-        const submitButton = screen.getByText("Post Review");
+        const submitButton = screen.getByText("Post review");
         fireEvent.click(submitButton);
 
         await waitFor(() => expect(screen.getByTestId("auth-dialog")).toBeInTheDocument());
@@ -86,7 +86,7 @@ describe("ReviewForm", () => {
         fireEvent.change(textarea, { target: { value: "Great tool!" } });
 
         // Submit
-        const submitButton = screen.getByText("Post Review");
+        const submitButton = screen.getByText("Post review");
         fireEvent.click(submitButton);
 
         await waitFor(() => {
@@ -117,7 +117,7 @@ describe("ReviewForm", () => {
         const textarea = screen.getByPlaceholderText("Share your experience with this tool...");
         fireEvent.change(textarea, { target: { value: "Great tool!" } });
 
-        const submitButton = screen.getByText("Post Review");
+        const submitButton = screen.getByText("Post review");
         fireEvent.click(submitButton);
 
         await waitFor(() => {

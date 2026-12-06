@@ -38,9 +38,9 @@ const AB_VARIANTS = ["A", "B", "C"] as const;
 type AbVariant = (typeof AB_VARIANTS)[number];
 
 const AB_COPY: Record<AbVariant, string> = {
-  A: "Visit Website",
-  B: "Try Free",
-  C: "Get Started",
+  A: "Visit website",
+  B: "Try free",
+  C: "Get started",
 };
 
 /**
@@ -68,7 +68,7 @@ export function AffiliateLink({
   pricing,
 }: AffiliateLinkProps) {
   let abVariant: AbVariant = abTestVariant ?? variantForSlug(toolSlug);
-  // "Try Free" must never be attached to a paid tool.
+  // "Try free" must never be attached to a paid tool.
   if (abVariant === "B" && pricing && pricing !== "Free" && pricing !== "Freemium") {
     abVariant = "A";
   }

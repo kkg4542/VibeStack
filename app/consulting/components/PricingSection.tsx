@@ -52,7 +52,7 @@ export function PricingSection({ handleCheckout, loading }: PricingSectionProps)
         <Section spacing="large" containerSize="default">
             <div className="mb-12">
                 <h2 className="mb-4 font-display text-balance display-section text-foreground">
-                    Transparent Pricing
+                    Transparent pricing
                 </h2>
                 <p className="max-w-[60ch] text-lead leading-normal text-muted-foreground">
                     Simple, straightforward rates with no hidden fees. All packages include detailed analytics and performance tracking.

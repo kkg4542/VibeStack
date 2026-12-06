@@ -40,12 +40,12 @@ const faqCategories = [
         ]
     },
     {
-        title: "Stacks & Recommendations",
+        title: "Stacks & recommendations",
         icon: HelpCircle,
         questions: [
             {
-                question: "What is a Stack?",
-                answer: "A Stack is a curated collection of AI tools that work well together for a specific workflow or use case. For example, a 'Developer Stack' might include an AI code assistant, a documentation tool, and a testing assistant."
+                question: "What is a stack?",
+                answer: "A stack is a curated collection of AI tools that work well together for a specific workflow or use case. For example, a 'developer stack' might include an AI code assistant, a documentation tool, and a testing assistant."
             },
             {
                 question: "How does the Stack Finder work?",
@@ -62,7 +62,7 @@ const faqCategories = [
         ]
     },
     {
-        title: "Reviews & Ratings",
+        title: "Reviews & ratings",
         icon: MessageCircle,
         questions: [
             {
@@ -151,7 +151,7 @@ export default function FAQPage() {
                     <p className="mb-5 text-body font-semibold text-vibe-link">FAQ</p>
 
                     <h1 className="mb-6 max-w-[14ch] font-display text-balance display-page text-foreground">
-                        Frequently Asked Questions
+                        Frequently asked questions
                     </h1>
 
                     <p className="mb-10 max-w-[60ch] text-lead leading-normal text-muted-foreground">
@@ -214,7 +214,7 @@ export default function FAQPage() {
                         Can&apos;t find the answer you&apos;re looking for? Please reach out to our team.
                     </p>
                     <Button asChild className="h-12 rounded-none px-7 text-body font-semibold">
-                        <Link href="/about">Contact Us</Link>
+                        <Link href="/about">Contact us</Link>
                     </Button>
                 </div>
             </Container>

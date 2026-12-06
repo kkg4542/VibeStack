@@ -37,11 +37,11 @@ export const STEPS = [
     question: "What is your primary goal?",
     description: "Choose what you want to accomplish with AI tools",
     options: [
-      { id: "ui", label: "Design UI / Frontend", icon: Paintbrush, description: "Crafting interfaces", color: "bg-secondary" },
-      { id: "logic", label: "Write Code / Logic", icon: Code2, description: "Backend & Systems", color: "bg-secondary" },
-      { id: "fullstack", label: "Full-Stack Development", icon: Layers, description: "End-to-end", color: "bg-secondary" },
-      { id: "partner", label: "AI Pair Programming", icon: Brain, description: "Collaborative coding", color: "bg-secondary" },
-      { id: "research", label: "Research & Writing", icon: BookOpen, description: "Content creation", color: "bg-secondary" },
+      { id: "ui", label: "Design UI / frontend", icon: Paintbrush, description: "Crafting interfaces", color: "bg-secondary" },
+      { id: "logic", label: "Write code / logic", icon: Code2, description: "Backend & systems", color: "bg-secondary" },
+      { id: "fullstack", label: "Full-stack development", icon: Layers, description: "End-to-end", color: "bg-secondary" },
+      { id: "partner", label: "AI pair programming", icon: Brain, description: "Collaborative coding", color: "bg-secondary" },
+      { id: "research", label: "Research & writing", icon: BookOpen, description: "Content creation", color: "bg-secondary" },
     ],
   },
   {
@@ -49,9 +49,9 @@ export const STEPS = [
     question: "What's your experience level?",
     description: "This helps us recommend the right complexity",
     options: [
-      { id: "beginner", label: "Beginner / No-Code", icon: GraduationCap, description: "Just getting started", color: "bg-secondary" },
+      { id: "beginner", label: "Beginner / no-code", icon: GraduationCap, description: "Just getting started", color: "bg-secondary" },
       { id: "intermediate", label: "Intermediate", icon: Code2, description: "Some experience", color: "bg-secondary" },
-      { id: "pro", label: "Pro / Senior Dev", icon: Zap, description: "Expert level", color: "bg-secondary" },
+      { id: "pro", label: "Pro / senior dev", icon: Zap, description: "Expert level", color: "bg-secondary" },
     ],
   },
   {
@@ -62,7 +62,7 @@ export const STEPS = [
       { id: "vscode", label: "VS Code", icon: Monitor, description: "Most popular", color: "bg-secondary" },
       { id: "jetbrains", label: "JetBrains", icon: FileCode, description: "IDEs like IntelliJ", color: "bg-secondary" },
       { id: "vim", label: "Vim / Neovim", icon: Code2, description: "Terminal-based", color: "bg-secondary" },
-      { id: "other", label: "Other / Cloud", icon: Monitor, description: "Replit, Codespaces", color: "bg-secondary" },
+      { id: "other", label: "Other / cloud", icon: Monitor, description: "Replit, Codespaces", color: "bg-secondary" },
     ],
   },
   {
@@ -70,9 +70,9 @@ export const STEPS = [
     question: "What's your team size?",
     description: "Collaboration needs vary by team size",
     options: [
-      { id: "solo", label: "Solo / Freelance", icon: Users, description: "Just me", color: "bg-secondary" },
-      { id: "small", label: "Small Team (2-10)", icon: Users, description: "Startup vibes", color: "bg-secondary" },
-      { id: "large", label: "Large Team (10+)", icon: Users, description: "Enterprise", color: "bg-secondary" },
+      { id: "solo", label: "Solo / freelance", icon: Users, description: "Just me", color: "bg-secondary" },
+      { id: "small", label: "Small team (2-10)", icon: Users, description: "Startup vibes", color: "bg-secondary" },
+      { id: "large", label: "Large team (10+)", icon: Users, description: "Enterprise", color: "bg-secondary" },
     ],
   },
   {
@@ -90,10 +90,10 @@ export const STEPS = [
     question: "What matters most to you?",
     description: "Prioritize what you value in AI tools",
     options: [
-      { id: "speed", label: "Speed & Efficiency", icon: Zap, description: "Ship faster", color: "bg-secondary" },
+      { id: "speed", label: "Speed & efficiency", icon: Zap, description: "Ship faster", color: "bg-secondary" },
       { id: "quality", label: "Code quality", icon: CheckCircle2, description: "Fewer bugs", color: "bg-secondary" },
       { id: "learning", label: "Learning", icon: GraduationCap, description: "Improve skills", color: "bg-secondary" },
-      { id: "autonomy", label: "AI Autonomy", icon: Brain, description: "Let AI work", color: "bg-secondary" },
+      { id: "autonomy", label: "AI autonomy", icon: Brain, description: "Let AI work", color: "bg-secondary" },
     ],
   },
 ];
@@ -272,7 +272,7 @@ export function QuizInterface({ onRestart }: QuizInterfaceProps) {
         <p className="mb-6 text-body font-semibold text-vibe-link">Stack Finder</p>
 
         <h1 className="font-display mb-8 display-page text-balance text-foreground">
-          Find Your Vibe Stack
+          Find your vibe stack
         </h1>
 
         {!isFinished && (
@@ -404,7 +404,7 @@ function StackRecommendationResult({
       {/* Stack Reveal */}
       <div className="mb-8 bg-card p-8 md:p-12">
         <div className="mb-10">
-          <p className="mb-4 text-body font-semibold text-vibe-link">Recommended Stack</p>
+          <p className="mb-4 text-body font-semibold text-vibe-link">Recommended stack</p>
 
           <h2 className="font-display mb-4 display-section text-balance text-foreground">
             {stack.name}
@@ -444,7 +444,7 @@ function StackRecommendationResult({
         <div className="mb-8 bg-background p-6">
           <h3 className="mb-4 flex items-center gap-2 text-lead font-semibold text-foreground">
             <Lightbulb className="h-5 w-5 text-vibe-link" aria-hidden="true" />
-            Why This Stack?
+            Why this stack?
           </h3>
           <p className="mb-4 text-body text-foreground">{stack.whyThisStack}</p>
           <ul className="flex flex-wrap gap-2">
@@ -489,11 +489,11 @@ function StackRecommendationResult({
         {/* Action Buttons */}
         <div className="flex flex-wrap gap-3">
           <button type="button" onClick={onRestart} className={cn(squareButton, "bg-secondary text-foreground hover:bg-muted")}>
-            <RotateCcw className="h-4 w-4" /> Start Over
+            <RotateCcw className="h-4 w-4" /> Start over
           </button>
           <button type="button" onClick={onShare} className={cn(squareButton, "bg-secondary text-foreground hover:bg-muted")}>
             {copied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
-            {copied ? "Copied!" : "Share Stack"}
+            {copied ? "Copied!" : "Share stack"}
           </button>
           <Link href="/tools" className={cn(squareButton, "group bg-vibe-electric text-vibe-deep hover:bg-vibe-electric-hover")}>
             Browse all tools

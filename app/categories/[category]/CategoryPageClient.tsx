@@ -100,7 +100,7 @@ export function CategoryPageClient({ category, tools: categoryTools }: CategoryP
                             <dd className="font-display display-section text-foreground">{categoryTools.length}</dd>
                         </div>
                         <div className="flex flex-col-reverse bg-card px-4 py-4 sm:px-6">
-                            <dt className="mt-2 text-body text-muted-foreground">Free Options</dt>
+                            <dt className="mt-2 text-body text-muted-foreground">Free options</dt>
                             <dd className="font-display display-section text-foreground">{freeCount}</dd>
                         </div>
                     </dl>
@@ -123,7 +123,7 @@ export function CategoryPageClient({ category, tools: categoryTools }: CategoryP
                 {/* Tools Grid */}
                 <div>
                     <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-                        <h2 className="font-display display-section text-foreground">Available Tools</h2>
+                        <h2 className="font-display display-section text-foreground">Available tools</h2>
                         <span className="text-body font-semibold text-muted-foreground">{categoryTools.length} tools</span>
                     </div>
 
@@ -169,7 +169,7 @@ export function CategoryPageClient({ category, tools: categoryTools }: CategoryP
 
                 {/* Related Categories */}
                 <div className="mt-16 bg-foreground p-8 text-background md:p-12">
-                    <h3 className="mb-2 text-heading font-semibold">Explore Other Categories</h3>
+                    <h3 className="mb-2 text-heading font-semibold">Explore other categories</h3>
                     <p className="mb-6 text-body text-background/80">
                         Discover more AI tools across different categories
                     </p>

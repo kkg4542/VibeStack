@@ -140,7 +140,7 @@ export function Footer() {
                                 <li><Link href="/newsletter" className={LINK}>Newsletter</Link></li>
                                 <li><Link href="/submit-tool" className={LINK}>Submit a tool</Link></li>
                                 <li><Link href="/pricing" className={LINK}>Pricing</Link></li>
-                                <li><Link href="/sponsor" className={LINK}>Sponsor / Advertise</Link></li>
+                                <li><Link href="/sponsor" className={LINK}>Sponsor / advertise</Link></li>
                                 <li><Link href="/about" className={LINK}>About</Link></li>
                             </ul>
                         </div>

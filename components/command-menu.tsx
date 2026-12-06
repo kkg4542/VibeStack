@@ -102,7 +102,7 @@ export function CommandMenu({ ...props }: DialogProps) {
                             }}
                         >
                             <Laptop className="mr-2 h-4 w-4" />
-                            <span>Go to Homepage</span>
+                            <span>Go to homepage</span>
                         </CommandItem>
                         <CommandItem
                             onSelect={() => {
@@ -118,7 +118,7 @@ export function CommandMenu({ ...props }: DialogProps) {
                             }}
                         >
                             <FileText className="mr-2 h-4 w-4" />
-                            <span>Read Lab Blog</span>
+                            <span>Read the blog</span>
                         </CommandItem>
                         <CommandItem
                             onSelect={() => {
@@ -126,7 +126,7 @@ export function CommandMenu({ ...props }: DialogProps) {
                             }}
                         >
                             <Wand2 className="mr-2 h-4 w-4" />
-                            <span>Find Your Stack</span>
+                            <span>Find your stack</span>
                         </CommandItem>
                     </CommandGroup>
                     <CommandSeparator />

@@ -25,9 +25,9 @@ export function SponsorshipModal({ trigger }: SponsorshipModalProps = {}) {
             price: "Custom",
             description: "Great for indie hackers & startups.",
             features: [
-                "Featured in 'All Tools' List",
-                "Do-Follow Backlink (SEO)",
-                "Permanent Listing",
+                "Featured in the 'All tools' list",
+                "Do-follow backlink (SEO)",
+                "Permanent listing",
             ],
             placement: SponsorshipPlacements.sidebarAd,
             color: "blue",
@@ -38,10 +38,10 @@ export function SponsorshipModal({ trigger }: SponsorshipModalProps = {}) {
             price: "Custom",
             description: "Maximum visibility for serious brands.",
             features: [
-                "Homepage 'Essential Tools' Spot",
+                "Homepage 'Essential tools' spot",
                 "Newsletter mention",
-                "Social Media Shoutout",
-                "Priority Support",
+                "Social media shoutout",
+                "Priority support",
             ],
             placement: SponsorshipPlacements.featuredSpotlight,
             color: "indigo",
@@ -81,7 +81,7 @@ export function SponsorshipModal({ trigger }: SponsorshipModalProps = {}) {
                 <DialogHeader className="p-6 pb-2 text-center">
                     <DialogTitle className="flex items-center justify-center gap-2 font-display text-3xl">
                         <Sparkles aria-hidden="true" className="h-6 w-6 text-vibe-link" />
-                        Get Featured on VibeStack
+                        Get featured on VibeStack
                     </DialogTitle>
                     <p className="text-muted-foreground mt-2">
                         Choose the perfect plan to boost your visibility.

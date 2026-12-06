@@ -51,7 +51,7 @@ const placements = [
     highlight: false,
     blurb: "Great for indie hackers & early-stage startups.",
     features: [
-      "Featured in the 'All Tools' list",
+      "Featured in the 'All tools' list",
       "Do-follow backlink (SEO juice)",
       "Persistent placement while active",
       "Logo + one-line pitch",

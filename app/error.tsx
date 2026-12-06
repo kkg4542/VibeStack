@@ -28,7 +28,7 @@ export default function Error({
                 </div>
 
                 <h1 className="font-display text-[clamp(40px,6vw,72px)] mb-6 text-foreground text-balance">
-                    Something Went Wrong
+                    Something went wrong
                 </h1>
 
                 <p className="text-base text-muted-foreground mb-2">

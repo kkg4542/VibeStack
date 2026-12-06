@@ -24,7 +24,7 @@ export default async function EditToolPage({ params }: { params: Promise<{ slug:
           </Link>
         </Button>
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Edit Tool</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Edit tool</h1>
           <p className="text-muted-foreground">
             Update information for {tool.title}.
           </p>

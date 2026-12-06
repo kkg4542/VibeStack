@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 // The root layout's title template appends " | VibeStack"; do not repeat it.
 export const metadata: Metadata = {
-  title: "Admin Dashboard",
+  title: "Admin dashboard",
   description: "VibeStack admin dashboard",
 };
 

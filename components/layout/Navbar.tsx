@@ -24,7 +24,7 @@ export function Navbar() {
                 <Container className="flex h-16 items-center justify-between">
                     {/* Logo area */}
                     <div className="flex min-w-0 items-center gap-2">
-                        <Link id="navbar-logo" href="/" className="flex items-center gap-2 transition-opacity hover:opacity-80" aria-label="VibeStack Home">
+                        <Link id="navbar-logo" href="/" className="flex items-center gap-2 transition-opacity hover:opacity-80" aria-label="VibeStack home">
                             <span className="font-display text-3xl text-foreground">
                                 VibeStack
                             </span>
@@ -105,7 +105,7 @@ export function Navbar() {
                                         </Button>
                                     </TooltipTrigger>
                                     <TooltipContent>
-                                        <p>Your Favorites</p>
+                                        <p>Your favorites</p>
                                     </TooltipContent>
                                 </Tooltip>
                             </TooltipProvider>
