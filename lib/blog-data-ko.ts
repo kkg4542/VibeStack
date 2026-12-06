@@ -8,6 +8,80 @@ import { BlogPost } from "./blog-types";
  */
 export const postsKo: BlogPost[] = [
   {
+    slug: "github-top-5-ai-skills-dec-5",
+    lang: "ko",
+    title: "GitHub 별 가장 많이 받은 AI 스킬 TOP 5 (12월 5일 기준)",
+    excerpt:
+      "릴스에서 말씀드린 AI 스킬 TOP 5 정리본. GitHub 별점 순서대로 각 스킬이 무엇을 해 주는지, 쓰기 전에 확인할 점을 각 저장소 README 기준으로 적었어요.",
+    date: "Dec 6, 2026",
+    author: "David Kim",
+    category: "Guide",
+    readTime: "4 min read",
+    image: "/images/blog/github-top-5-ai-skills-dec-5.png",
+    tags: [],
+    reel: { url: "https://www.instagram.com/vibestack.ai/reel/Dgms0_Os_o4/" },
+    content: `
+      <p>릴스에서 말씀드린 정리본이에요. <strong>스킬</strong>은 AI에게 주는 업무 설명서예요. 폴더나 파일 한 장에 "이럴 땐 이렇게 일해"를 적어 두면 AI가 그대로 따라 일해요. 아래 다섯 개는 2026년 12월 5일에 GitHub 공식 API로 확인한 별점이 가장 높은 순서예요.</p>
+
+      <h2>5위. blader/humanizer (★ 77,342)</h2>
+      <p>AI가 쓴 티 나는 글을 뜻은 그대로 두고 사람이 쓴 것처럼 고쳐 줘요. README에 따르면 위키백과 편집자들이 AI 글을 가려낼 때 쓰는 "Signs of AI writing" 안내를 바탕으로 만들었어요. 사람 독자를 위한 편집 도구라서 AI 감지기를 통과하려는 게 아니고, 감지기가 결과물 대부분을 여전히 AI 글로 표시한다고 README가 밝혀요.</p>
+      <ul>
+        <li>이런 분께: AI로 초안을 쓰고 말투만 다듬고 싶은 분</li>
+        <li>라이선스: MIT</li>
+      </ul>
+
+      <h2>4위. anthropics/skills (★ 204,736)</h2>
+      <p>앤트로픽이 Claude용 스킬을 모아 둔 저장소예요. 예술·음악·디자인, 웹앱 테스트, MCP 서버 만들기, 커뮤니케이션·브랜딩 같은 예시가 들어 있고, Claude의 문서 기능에 쓰이는 워드(docx), 엑셀(xlsx), 파워포인트(pptx), PDF 스킬 폴더도 있어요.</p>
+      <ul>
+        <li>이런 분께: 문서 작업을 AI에게 맡기거나, 스킬을 직접 만들 때 참고할 예시가 필요한 분</li>
+        <li>라이선스: GitHub 라이선스 칸은 비어 있고, README에는 오픈소스(Apache 2.0)라고 적혀 있어요. 쓰기 전에 폴더별 안내를 확인해 보세요.</li>
+      </ul>
+
+      <h2>3위. multica-ai/andrej-karpathy-skills (★ 238,768)</h2>
+      <p>AI 코딩에서 자주 생기는 실수를 줄이는 <code>CLAUDE.md</code> 파일 한 장이에요. <strong>카파시 본인이 만든 것은 아니고</strong>, 그가 올린 글에서 짚은 문제를 바탕으로 다른 곳에서 만들었다고 README에 적혀 있어요. 원칙은 네 가지예요.</p>
+      <ul>
+        <li>코딩 전에 먼저 생각하기 (멋대로 짐작하지 않기)</li>
+        <li>단순함 우선 (필요 이상으로 복잡하게 만들지 않기)</li>
+        <li>필요한 곳만 고치기</li>
+        <li>목표 중심으로 실행하기 (테스트 먼저, 성공 기준을 확인 가능하게)</li>
+      </ul>
+      <p>라이선스: GitHub에 표시된 라이선스가 없어요. 가져다 쓰기 전에 확인이 필요해요.</p>
+
+      <h2>2위. obra/superpowers (★ 333,281)</h2>
+      <p>코딩 에이전트를 위한 개발 방법 전체를 스킬 묶음으로 만든 거예요. README에 따르면 무엇을 만들려는지 먼저 질문으로 묻고, 설계를 읽기 좋은 크기로 나눠 보여 주고, 승인하면 구현 계획을 세운 뒤 테스트를 먼저 쓰는 방식(TDD)으로 진행해요. Claude Code, Codex, Cursor, Gemini CLI 등 여러 도구용 설치 방법이 적혀 있어요.</p>
+      <ul>
+        <li>이런 분께: AI가 바로 코드부터 쓰는 게 불안한 분</li>
+        <li>라이선스: MIT</li>
+      </ul>
+
+      <h2>1위. mattpocock/skills (★ 340,414)</h2>
+      <p>만든 사람이 매일 실제 개발에 쓰는 작은 스킬 모음이에요. 일을 대신 끌고 가는 큰 틀이 아니라, 작고 바꿔 쓰기 쉬운 조각으로 만들었다고 README가 설명해요. 어떤 모델에서든 쓸 수 있고, 내 방식대로 고쳐 쓰라고 권해요.</p>
+      <ul>
+        <li>이런 분께: 스킬을 내 작업 방식에 맞게 손보고 싶은 분</li>
+        <li>라이선스: MIT</li>
+      </ul>
+
+      <h2>알아 둘 점</h2>
+      <ul>
+        <li>별점은 인기의 지표이고, 나에게 맞는지나 안전한지를 보장하지 않아요. 설치 전에 각 저장소의 README와 라이선스를 먼저 읽어 보세요.</li>
+        <li>별점은 2026년 12월 5일 GitHub 기준이라 이후에 바뀔 수 있어요.</li>
+        <li>저희가 직접 설치해 써 본 결과가 아니라 각 저장소의 설명 기준이에요.</li>
+        <li>릴스 속 사람은 AI로 만든 아바타예요.</li>
+      </ul>
+      <p>AI 쓰는 친구에게 이 글을 보내 주세요.</p>
+
+      <h2>출처</h2>
+      <ul>
+        <li><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">mattpocock/skills</a></li>
+        <li><a href="https://github.com/obra/superpowers" target="_blank" rel="noopener noreferrer">obra/superpowers</a></li>
+        <li><a href="https://github.com/multica-ai/andrej-karpathy-skills" target="_blank" rel="noopener noreferrer">multica-ai/andrej-karpathy-skills</a></li>
+        <li><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener noreferrer">anthropics/skills</a></li>
+        <li><a href="https://github.com/blader/humanizer" target="_blank" rel="noopener noreferrer">blader/humanizer</a></li>
+      </ul>
+      <p>별점·설명·라이선스는 2026년 12월 5일 GitHub API와 각 README에서 확인했어요.</p>
+    `,
+  },
+  {
     slug: "custom-gpt-retire-dec-11",
     lang: "ko",
     title: "맞춤 GPT 12월 11일 종료: 내가 할 일 3가지 정리",
