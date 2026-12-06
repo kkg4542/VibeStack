@@ -64,7 +64,7 @@ export function FeaturedGuides() {
                     <h2 className="font-display text-[clamp(40px,5.5vw,84px)] text-foreground">
                         Guides and comparisons
                     </h2>
-                    <p className="mt-6 max-w-[60ch] text-[18px] leading-normal text-foreground">
+                    <p className="mt-6 max-w-[60ch] text-lead leading-normal text-foreground">
                         Deep dives on the tools builders actually ship with: which editor to pick, which
                         assistant to pay for, and how the whole stack fits together.
                     </p>
@@ -80,22 +80,22 @@ export function FeaturedGuides() {
                                 <h3 className="font-display text-balance text-[clamp(32px,3.6vw,56px)] text-background decoration-vibe-electric decoration-4 underline-offset-[0.12em] group-hover:underline group-focus-visible:underline">
                                     {featured.title}
                                 </h3>
-                                <p className="mt-5 max-w-[60ch] text-[17px] leading-normal text-background">
+                                <p className="mt-5 max-w-[60ch] text-lead leading-normal text-background">
                                     {featured.excerpt}
                                 </p>
 
                                 {highlights.length > 0 && (
                                     <div className="mt-8">
-                                        <p className="text-[16px] font-semibold text-background">
+                                        <p className="text-body font-semibold text-background">
                                             What&rsquo;s inside
                                         </p>
-                                        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[16px] leading-normal text-background">
+                                        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-body leading-normal text-background">
                                             {highlights.map((heading) => (
                                                 <li key={heading}>{heading}</li>
                                             ))}
                                         </ul>
                                         {moreSections > 0 && (
-                                            <p className="mt-3 text-[14px] text-background/75">
+                                            <p className="mt-3 text-small text-background/75">
                                                 and {moreSections} more sections
                                             </p>
                                         )}
@@ -103,13 +103,13 @@ export function FeaturedGuides() {
                                 )}
 
                                 {topics.length > 0 && (
-                                    <p className="mt-6 text-[16px] leading-normal text-background">
+                                    <p className="mt-6 text-body leading-normal text-background">
                                         <span className="font-semibold">Covers </span>
                                         {topics.join(", ")}
                                     </p>
                                 )}
 
-                                <div className="mt-auto flex items-center gap-3 pt-8 text-[14px] text-background/75">
+                                <div className="mt-auto flex items-center gap-3 pt-8 text-small text-background/75">
                                     <span>{featured.readTime}</span>
                                     <span aria-hidden="true">&middot;</span>
                                     <span>Updated {featured.updated ?? featured.date}</span>
@@ -132,11 +132,11 @@ export function FeaturedGuides() {
                                     href={`/blog/${post.slug}`}
                                     className="group flex h-full flex-col justify-center bg-card p-5 hover:bg-accent focus-visible:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link sm:p-6"
                                 >
-                                    <span className="text-[14px] text-muted-foreground">{post.category}</span>
-                                    <span className="mt-1 text-[20px] font-semibold leading-snug text-foreground decoration-vibe-electric decoration-2 underline-offset-4 group-hover:underline group-focus-visible:underline">
+                                    <span className="text-small text-muted-foreground">{post.category}</span>
+                                    <span className="mt-1 text-title font-semibold leading-snug text-foreground decoration-vibe-electric decoration-2 underline-offset-4 group-hover:underline group-focus-visible:underline">
                                         {post.title}
                                     </span>
-                                    <span className="mt-2 text-[14px] text-muted-foreground">{post.readTime}</span>
+                                    <span className="mt-2 text-small text-muted-foreground">{post.readTime}</span>
                                 </Link>
                             </li>
                         ))}
@@ -146,7 +146,7 @@ export function FeaturedGuides() {
                 <div className="mt-10">
                     <Link
                         href="/blog"
-                        className="group inline-flex items-center gap-1.5 text-[18px] font-semibold text-vibe-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vibe-link"
+                        className="group inline-flex items-center gap-1.5 text-lead font-semibold text-vibe-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vibe-link"
                     >
                         View all guides
                         <ArrowRight

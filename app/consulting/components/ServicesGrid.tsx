@@ -31,10 +31,10 @@ export function ServicesGrid() {
     return (
         <Section spacing="default" containerSize="default">
             <div className="mb-12">
-                <h2 className="font-display text-balance text-[clamp(32px,4vw,56px)] uppercase leading-[0.9] tracking-[-0.005em] text-foreground">
+                <h2 className="font-display text-balance display-section text-foreground">
                     Advertising Solutions
                 </h2>
-                <p className="mt-4 text-[18px] text-muted-foreground">High-impact placements to drive growth.</p>
+                <p className="mt-4 text-lead text-muted-foreground">High-impact placements to drive growth.</p>
             </div>
 
             <div className="grid gap-3 md:grid-cols-3 md:gap-6">
@@ -43,11 +43,11 @@ export function ServicesGrid() {
                     return (
                         <div key={service.title} className="bg-card p-8">
                             <Icon aria-hidden="true" className="mb-6 h-7 w-7 text-vibe-link" />
-                            <h3 className="mb-3 text-[24px] font-semibold text-foreground">{service.title}</h3>
-                            <p className="mb-6 text-[16px] leading-normal text-muted-foreground">{service.description}</p>
+                            <h3 className="mb-3 text-heading font-semibold text-foreground">{service.title}</h3>
+                            <p className="mb-6 text-body leading-normal text-muted-foreground">{service.description}</p>
                             <ul className="space-y-3">
                                 {service.features.map((feature) => (
-                                    <li key={feature} className="flex items-start text-[15px] text-foreground">
+                                    <li key={feature} className="flex items-start text-body text-foreground">
                                         <Check aria-hidden="true" className="mr-3 mt-0.5 h-4 w-4 shrink-0 text-vibe-link" />
                                         {feature}
                                     </li>

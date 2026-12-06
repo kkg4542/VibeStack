@@ -14,10 +14,10 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
   return (
     <Section spacing="large">
       <div className="mb-12 max-w-3xl md:mb-16">
-        <h2 className="font-display mb-4 text-[clamp(40px,5vw,72px)] font-extrabold uppercase leading-[0.88] tracking-[-0.005em]">
+        <h2 className="font-display mb-4 text-[clamp(40px,5vw,72px)]">
           What builders say
         </h2>
-        <p className="text-[18px] text-foreground">
+        <p className="text-lead text-foreground">
           Verified stories from people building with AI.
         </p>
       </div>
@@ -25,7 +25,7 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {testimonials.map((testimonial) => (
           <figure key={testimonial.id} className="flex h-full flex-col bg-card p-6 md:p-8">
-            <div className="mb-5 flex items-center justify-between gap-3 text-[14px] text-muted-foreground">
+            <div className="mb-5 flex items-center justify-between gap-3 text-small text-muted-foreground">
               <span>Rated {testimonial.rating} out of 5</span>
               {testimonial.user.verified && (
                 <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
@@ -35,7 +35,7 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
               )}
             </div>
 
-            <blockquote className="mb-6 grow text-[20px] leading-snug text-foreground md:text-[22px]">
+            <blockquote className="mb-6 grow text-title leading-snug text-foreground md:text-[22px]">
               &quot;{testimonial.content}&quot;
             </blockquote>
 
@@ -43,24 +43,24 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
               <dl className="mb-6 grid grid-cols-3 gap-4">
                 {testimonial.metrics.productivityGain && (
                   <div>
-                    <dt className="text-[14px] text-muted-foreground">Productivity</dt>
-                    <dd className="text-[18px] font-semibold text-foreground">
+                    <dt className="text-small text-muted-foreground">Productivity</dt>
+                    <dd className="text-lead font-semibold text-foreground">
                       {testimonial.metrics.productivityGain}
                     </dd>
                   </div>
                 )}
                 {testimonial.metrics.timeSaved && (
                   <div>
-                    <dt className="text-[14px] text-muted-foreground">Time saved</dt>
-                    <dd className="text-[18px] font-semibold text-foreground">
+                    <dt className="text-small text-muted-foreground">Time saved</dt>
+                    <dd className="text-lead font-semibold text-foreground">
                       {testimonial.metrics.timeSaved}
                     </dd>
                   </div>
                 )}
                 {testimonial.metrics.roi && (
                   <div>
-                    <dt className="text-[14px] text-muted-foreground">ROI</dt>
-                    <dd className="text-[18px] font-semibold text-foreground">
+                    <dt className="text-small text-muted-foreground">ROI</dt>
+                    <dd className="text-lead font-semibold text-foreground">
                       {testimonial.metrics.roi}
                     </dd>
                   </div>
@@ -79,19 +79,19 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
                 <div className="truncate font-semibold text-foreground">
                   {testimonial.user.name}
                 </div>
-                <div className="truncate text-[14px] text-muted-foreground">
+                <div className="truncate text-small text-muted-foreground">
                   {testimonial.user.role} at {testimonial.user.company}
                 </div>
-                <div className="text-[14px] text-muted-foreground">{testimonial.user.handle}</div>
+                <div className="text-small text-muted-foreground">{testimonial.user.handle}</div>
               </div>
             </figcaption>
 
             {testimonial.stackName && (
-              <p className="mt-4 text-[14px] text-foreground">Using: {testimonial.stackName}</p>
+              <p className="mt-4 text-small text-foreground">Using: {testimonial.stackName}</p>
             )}
 
             {testimonial.socialProof && (
-              <div className="mt-4 flex items-center gap-4 text-[14px] text-muted-foreground">
+              <div className="mt-4 flex items-center gap-4 text-small text-muted-foreground">
                 <span className="flex items-center gap-1.5">
                   <Heart className="h-4 w-4" aria-hidden="true" />
                   {testimonial.socialProof.likes}

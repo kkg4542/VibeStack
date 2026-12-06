@@ -19,7 +19,7 @@ import Link from "next/link";
  */
 export function CTASection() {
   const button =
-    "inline-flex h-14 w-[72%] items-center justify-center px-6 text-[18px] font-semibold transition-transform duration-150 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-deep motion-reduce:transition-none motion-reduce:active:translate-y-0 md:w-[200px]";
+    "inline-flex h-14 w-[72%] items-center justify-center px-6 text-lead font-semibold transition-transform duration-150 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-deep motion-reduce:transition-none motion-reduce:active:scale-100 md:w-[200px]";
 
   return (
     <section
@@ -29,7 +29,7 @@ export function CTASection() {
       <div className="relative mx-auto flex min-h-[60svh] w-full max-w-[1600px] px-4 sm:px-6 md:min-h-[80svh] lg:px-8">
         <h2
           id="cta-heading"
-          className="font-display flex w-full flex-col items-center justify-between py-8 text-center text-[13.5vw] font-extrabold uppercase leading-[0.88] tracking-[-0.005em] md:py-12 md:text-[clamp(64px,11vw,168px)]"
+          className="font-display flex w-full flex-col items-center justify-between py-8 text-center text-[13.5vw] md:py-12 md:text-[clamp(64px,11vw,168px)]"
         >
           <span className="block">Not sure where</span>
           <span aria-hidden="true" className="block min-h-[190px] md:min-h-[80px]" />
@@ -37,11 +37,11 @@ export function CTASection() {
         </h2>
 
         <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 flex-col items-center gap-3 md:flex-row md:justify-center md:gap-0">
-          <Link href="/build" className={`${button} bg-vibe-deep text-white`}>
+          <Link href="/build" className={`${button} bg-vibe-deep text-vibe-paper`}>
             Find your stack
           </Link>
-          <span className="text-[18px] md:w-[240px] md:text-center">or</span>
-          <Link href="/tools" className={`${button} bg-[#eff0f1] text-vibe-deep`}>
+          <span className="text-lead md:w-[240px] md:text-center">or</span>
+          <Link href="/tools" className={`${button} bg-vibe-paper text-vibe-deep`}>
             Browse all tools
           </Link>
         </div>

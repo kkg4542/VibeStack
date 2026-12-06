@@ -17,12 +17,12 @@ export function GoalPickerSection({ stacks }: GoalPickerSectionProps) {
   return (
     <section
       aria-labelledby="goal-picker-heading"
-      className="bg-vibe-deep font-sans text-[#eff0f1]"
+      className="dark bg-vibe-deep font-sans text-foreground"
     >
       <div className="mx-auto w-full max-w-[1600px] px-4 pb-16 pt-12 sm:px-6 md:pb-20 md:pt-16 lg:px-10">
         <h2
           id="goal-picker-heading"
-          className="font-display text-[clamp(2.25rem,6vw,4rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.005em] text-[#eff0f1]"
+          className="font-display text-[clamp(2.25rem,6vw,4rem)] text-foreground"
         >
           Your goal, your stack.
         </h2>

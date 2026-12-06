@@ -15,6 +15,7 @@ import { ToolData } from "@/lib/tool-types";
 import { Container } from "@/components/primitives/Container";
 import { AuthDialog } from "@/components/auth/AuthDialog";
 import { useCsrfFetch } from "@/hooks/useCsrfFetch";
+import { smoothScrollTo } from "@/lib/smooth-scroll";
 
 // The tools API returns full database rows, so each tool carries the database
 // id that POST /api/community-stacks expects in `toolIds` (ToolData omits it).
@@ -88,7 +89,7 @@ export default function SubmitStackPage() {
             if (res.ok) {
                 resetForm();
                 setIsSuccess(true);
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                smoothScrollTo(0);
                 return;
             }
 
@@ -131,20 +132,20 @@ export default function SubmitStackPage() {
                 <Container size="xs" className="pt-32">
                     <div className="bg-card p-8 sm:p-12">
                         <CheckCircle2 aria-hidden="true" className="mb-6 h-12 w-12 text-vibe-link" />
-                        <h1 className="mb-4 font-display text-balance text-[clamp(40px,6vw,72px)] uppercase leading-[0.88] tracking-[-0.005em] text-foreground">Stack Published!</h1>
-                        <p className="mb-8 text-[18px] leading-normal text-muted-foreground">
+                        <h1 className="mb-4 font-display text-balance text-[clamp(40px,6vw,72px)] text-foreground">Stack Published!</h1>
+                        <p className="mb-8 text-lead leading-normal text-muted-foreground">
                             Your stack is saved and public. The Community Stacks list is cached for a few minutes, so it may take a moment to show up there.
                         </p>
                         <div className="flex flex-wrap gap-3">
-                            <Button asChild className="h-11 rounded-none px-6 text-[16px] font-semibold">
+                            <Button asChild className="h-11 rounded-none px-6 text-body font-semibold">
                                 <Link href="/community-stacks">View Community Stacks</Link>
                             </Button>
                             <Button
                                 onClick={() => setIsSuccess(false)}
                                 variant="secondary"
-                                className="h-11 rounded-none bg-background px-6 text-[16px] font-semibold hover:bg-accent"
+                                className="h-11 rounded-none bg-background px-6 text-body font-semibold hover:bg-accent"
                             >
-                                Submit Another Stack
+                                Submit another stack
                             </Button>
                         </div>
                     </div>
@@ -157,9 +158,9 @@ export default function SubmitStackPage() {
         <PageBackground {...BackgroundPresets.content}>
             <Container size="xs" className="pt-32 pb-20">
                 <header className="mb-12">
-                    <p className="mb-5 text-[16px] font-semibold text-vibe-link">Community Contributions</p>
-                    <h1 className="mb-5 font-display text-balance text-[clamp(40px,6vw,88px)] uppercase leading-[0.88] tracking-[-0.005em] text-foreground">Submit Your Stack</h1>
-                    <p className="text-[18px] leading-normal text-muted-foreground">
+                    <p className="mb-5 text-body font-semibold text-vibe-link">Community Contributions</p>
+                    <h1 className="mb-5 font-display text-balance text-[clamp(40px,6vw,88px)] text-foreground">Submit Your Stack</h1>
+                    <p className="text-lead leading-normal text-muted-foreground">
                         Share your workflow with other developers.
                     </p>
                 </header>
@@ -167,14 +168,14 @@ export default function SubmitStackPage() {
                 {status === "unauthenticated" ? (
                     <div className="bg-card p-6 sm:p-8">
                         <h2 className="mb-3 text-[26px] font-semibold">Sign in to submit your stack</h2>
-                        <p className="mb-6 text-[17px] leading-normal text-muted-foreground">
+                        <p className="mb-6 text-lead leading-normal text-muted-foreground">
                             Stacks are published under your account, so you need to be signed in to share one.
                         </p>
                         <Button
                             type="button"
                             onClick={() => setAuthOpen(true)}
                             size="lg"
-                            className="h-12 rounded-none px-8 text-[16px] font-semibold"
+                            className="h-12 rounded-none px-8 text-body font-semibold"
                         >
                             Sign in
                         </Button>
@@ -185,7 +186,7 @@ export default function SubmitStackPage() {
 
                         {/* Stack name */}
                         <div className="space-y-2">
-                            <Label htmlFor="name" className="text-[15px] font-semibold">Stack Name</Label>
+                            <Label htmlFor="name" className="text-body font-semibold">Stack Name</Label>
                             <Input
                                 id="name"
                                 placeholder="e.g., The Ultimate React Polish Stack"
@@ -199,7 +200,7 @@ export default function SubmitStackPage() {
 
                         {/* Description */}
                         <div className="space-y-2">
-                            <Label htmlFor="description" className="text-[15px] font-semibold">Why does this stack work?</Label>
+                            <Label htmlFor="description" className="text-body font-semibold">Why does this stack work?</Label>
                             <Textarea
                                 id="description"
                                 placeholder="Describe your workflow and why you chose these tools..."
@@ -213,7 +214,7 @@ export default function SubmitStackPage() {
 
                         {/* Tools selector */}
                         <div className="space-y-4">
-                            <Label className="text-[15px] font-semibold">Tools Used (Max 5)</Label>
+                            <Label className="text-body font-semibold">Tools Used (Max 5)</Label>
 
                             {/* Selected tools */}
                             <div className="mb-2 flex flex-wrap gap-2">
@@ -221,7 +222,7 @@ export default function SubmitStackPage() {
                                     const tool = allTools.find((t: ToolData) => t.slug === slug);
                                     if (!tool) return null;
                                     return (
-                                        <span key={slug} className="inline-flex items-center gap-1 bg-vibe-electric py-1 pl-3 pr-1 text-[15px] font-semibold text-vibe-deep">
+                                        <span key={slug} className="inline-flex items-center gap-1 bg-vibe-electric py-1 pl-3 pr-1 text-body font-semibold text-vibe-deep">
                                             {tool.title}
                                             <button
                                                 type="button"
@@ -263,19 +264,19 @@ export default function SubmitStackPage() {
                                                             return <Icon aria-hidden="true" className="h-4 w-4 text-foreground" />;
                                                         })()}
                                                     </div>
-                                                    <span className="text-[16px] font-semibold">{tool.title}</span>
+                                                    <span className="text-body font-semibold">{tool.title}</span>
                                                     <Plus aria-hidden="true" className="ml-auto h-4 w-4 text-muted-foreground" />
                                                 </button>
                                             ))
                                         ) : (
-                                            <div className="p-4 text-center text-[15px] text-muted-foreground">
+                                            <div className="p-4 text-center text-body text-muted-foreground">
                                                 No tools found.
                                             </div>
                                         )}
                                     </div>
                                 )}
                             </div>
-                            <p className="text-[14px] text-muted-foreground">
+                            <p className="text-small text-muted-foreground">
                                 Can&apos;t find a tool? Mention it in the description.
                             </p>
                         </div>
@@ -283,7 +284,7 @@ export default function SubmitStackPage() {
                         <Button
                             type="submit"
                             size="lg"
-                            className="h-12 w-full rounded-none text-[16px] font-semibold"
+                            className="h-12 w-full rounded-none text-body font-semibold"
                             disabled={isSubmitting || status === "loading" || !stackName.trim() || !description.trim() || selectedTools.length === 0}
                         >
                             {isSubmitting ? (
@@ -295,7 +296,7 @@ export default function SubmitStackPage() {
                             )}
                         </Button>
 
-                        <p className="text-[14px] text-muted-foreground">
+                        <p className="text-small text-muted-foreground">
                             Your stack is published to Community Stacks under your account name as soon as you submit it.
                         </p>
 
@@ -305,7 +306,7 @@ export default function SubmitStackPage() {
 
                 <div aria-live="assertive" className="mt-4">
                     {errorMessage && (
-                        <p className="bg-card p-4 text-[15px] font-semibold text-destructive">{errorMessage}</p>
+                        <p className="bg-card p-4 text-body font-semibold text-destructive">{errorMessage}</p>
                     )}
                 </div>
             </Container>

@@ -27,7 +27,7 @@ export default function Error({
                     <AlertTriangle className="h-12 w-12 text-vibe-link" aria-hidden="true" />
                 </div>
 
-                <h1 className="font-display uppercase leading-[0.9] text-[clamp(40px,6vw,72px)] mb-6 text-foreground text-balance">
+                <h1 className="font-display text-[clamp(40px,6vw,72px)] mb-6 text-foreground text-balance">
                     Something Went Wrong
                 </h1>
 
@@ -36,7 +36,7 @@ export default function Error({
                 </p>
 
                 {process.env.NODE_ENV === "development" && error.message && (
-                    <p className="text-[15px] text-foreground mb-8 font-mono bg-secondary p-3 rounded-none text-left break-all" /* taste-skill-ignore */>
+                    <p className="text-body text-foreground mb-8 font-mono bg-secondary p-3 rounded-none text-left break-all" /* taste-skill-ignore */>
                         {error.message}
                     </p>
                 )}
@@ -55,13 +55,13 @@ export default function Error({
                         className="rounded-none"
                     >
                         <RefreshCw className="mr-2 h-4 w-4" />
-                        Try Again
+                        Try again
                     </Button>
 
                     <Button asChild variant="secondary" size="lg" className="rounded-none">
                         <Link href="/">
                             <Home className="mr-2 h-4 w-4" />
-                            Go Home
+                            Go home
                         </Link>
                     </Button>
                 </div>
@@ -72,9 +72,9 @@ export default function Error({
                         <details className="text-left">
                             <summary className="text-base text-muted-foreground cursor-pointer hover:text-foreground flex items-center gap-2">
                                 <Bug className="h-4 w-4" />
-                                Debug Information
+                                Debug information
                             </summary>
-                            <div className="mt-4 space-y-2 text-[13px] font-mono text-foreground bg-secondary p-3" /* taste-skill-ignore */>
+                            <div className="mt-4 space-y-2 text-caption font-mono text-foreground bg-secondary p-3" /* taste-skill-ignore */>
                                 <p>
                                     <span className="font-semibold">Digest:</span> {error.digest}
                                 </p>
@@ -100,7 +100,7 @@ export default function Error({
                         href="mailto:hello@usevibestack.com"
                         className="text-base font-semibold text-vibe-link underline-offset-4 hover:underline"
                     >
-                        Contact Support
+                        Contact support
                     </Link>
                 </div>
             </div>

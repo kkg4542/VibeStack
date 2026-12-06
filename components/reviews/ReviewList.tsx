@@ -68,7 +68,7 @@ export function ReviewList({ toolSlug }: { toolSlug: string }) {
                     type="button"
                     variant="secondary"
                     onClick={retry}
-                    className="h-11 rounded-none px-6 text-[16px] font-semibold"
+                    className="h-11 rounded-none px-6 text-body font-semibold"
                 >
                     Try again
                 </Button>

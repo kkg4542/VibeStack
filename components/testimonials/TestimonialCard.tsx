@@ -1,10 +1,9 @@
 "use client";
 
-import { m } from "framer-motion";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Quote, Briefcase, BarChart, CheckCircle2, Star } from "lucide-react";
+import { Briefcase, BarChart, CheckCircle2, Star } from "lucide-react";
 // Import Testimonial type from Prisma if possible, but for client component using a defined interface might be safer/cleaner
 // or duplicate the type definition if simple.
 // Since we used `include` in the fetch, we need a compatible type.
@@ -41,21 +40,12 @@ interface TestimonialCardProps {
     index: number;
 }
 
-export function TestimonialCard({ testimonial, index }: TestimonialCardProps) {
+export function TestimonialCard({ testimonial }: TestimonialCardProps) {
     const metrics = testimonial.metrics;
 
     return (
-        <m.div
-            initial={{ opacity: 1, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="h-full"
-        >
-            <Card className="h-full hover:bg-accent transition-colors duration-200 relative overflow-hidden group">
-                <div className="absolute top-0 right-0 p-3 opacity-10 group-hover:opacity-20 transition-opacity">
-                    <Quote className="w-12 h-12 text-vibe-link rotate-180" />
-                </div>
+        <div className="h-full">
+            <Card className="h-full">
 
                 <CardContent className="p-6 flex flex-col h-full">
                     {/* Header: User Info */}
@@ -111,7 +101,7 @@ export function TestimonialCard({ testimonial, index }: TestimonialCardProps) {
                             </div>
                         )}
 
-                        <div className="pt-4 flex items-center justify-between text-[13px] text-muted-foreground">
+                        <div className="pt-4 flex items-center justify-between text-caption text-muted-foreground">
                             <div>
                                 {testimonial.toolName && (
                                     <span>Using <span className="font-medium text-foreground">{testimonial.toolName}</span></span>
@@ -134,6 +124,6 @@ export function TestimonialCard({ testimonial, index }: TestimonialCardProps) {
                     </div>
                 </CardContent>
             </Card>
-        </m.div>
+        </div>
     );
 }

@@ -55,12 +55,12 @@ export function NewsletterSection() {
         <div>
           <h2
             id="newsletter-heading"
-            className="font-display mb-6 text-[clamp(40px,5.5vw,84px)] font-extrabold uppercase leading-[0.88] tracking-[-0.005em]"
+            className="font-display mb-6 text-[clamp(40px,5.5vw,84px)]"
           >
             <span className="block">Weekly AI</span>
             <span className="block">tool updates</span>
           </h2>
-          <p className="max-w-[44ch] text-[18px] leading-normal">
+          <p className="max-w-[44ch] text-lead leading-normal">
             New AI tools and stack recommendations, straight to your inbox.
           </p>
         </div>
@@ -73,13 +73,13 @@ export function NewsletterSection() {
               aria-label="Email address"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="h-14 w-full min-w-0 flex-1 bg-background px-4 text-[18px] text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
+              className="h-14 w-full min-w-0 flex-1 bg-background px-4 text-lead text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
               required
             />
             <button
               type="submit"
               disabled={isSubmitting || isSuccess}
-              className="inline-flex h-14 shrink-0 items-center justify-center bg-vibe-electric px-6 text-[16px] font-semibold text-vibe-deep transition-transform duration-150 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background disabled:pointer-events-none motion-reduce:transition-none motion-reduce:active:translate-y-0"
+              className="inline-flex h-14 shrink-0 items-center justify-center bg-vibe-electric px-6 text-body font-semibold text-vibe-deep transition-transform duration-150 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background disabled:pointer-events-none motion-reduce:transition-none motion-reduce:active:scale-100"
             >
               {isSuccess ? (
                 <>
@@ -103,11 +103,11 @@ export function NewsletterSection() {
             </button>
           </div>
           {errorMessage && (
-            <p className="mt-3 text-[16px] font-semibold" role="alert">
+            <p className="mt-3 text-body font-semibold" role="alert">
               {errorMessage}
             </p>
           )}
-          <p className="mt-3 text-[16px]">No spam, ever. Unsubscribe anytime.</p>
+          <p className="mt-3 text-body">No spam, ever. Unsubscribe anytime.</p>
         </form>
       </Container>
     </section>

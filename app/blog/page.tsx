@@ -16,7 +16,7 @@ const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 
 /** Square filter chip; selected = orange fill with dark text. */
 function chipClass(selected: boolean) {
-    return `px-3 py-2 text-[14px] font-semibold transition-colors duration-150 ${FOCUS} ${selected
+    return `px-3 py-2 text-small font-semibold transition-colors duration-150 ${FOCUS} ${selected
         ? "bg-vibe-electric text-vibe-deep"
         : "bg-secondary text-muted-foreground hover:bg-accent hover:text-foreground"
         }`;
@@ -89,15 +89,15 @@ export default function BlogListingPage() {
             <Container>
                 {/* Hero */}
                 <header className="mb-16 pt-8">
-                    <p className="mb-5 text-[16px] font-semibold text-vibe-link">
+                    <p className="mb-5 text-body font-semibold text-vibe-link">
                         {blogPosts.length} articles published
                     </p>
 
-                    <h1 className="mb-6 font-display text-balance text-[clamp(32px,6vw,96px)] uppercase leading-[0.88] tracking-[-0.005em] text-foreground">
+                    <h1 className="mb-6 font-display text-balance text-[clamp(32px,6vw,96px)] text-foreground">
                         Insights on AI &amp; Development
                     </h1>
 
-                    <p className="mb-10 max-w-[60ch] text-[18px] leading-normal text-muted-foreground">
+                    <p className="mb-10 max-w-[60ch] text-lead leading-normal text-muted-foreground">
                         Deep dives into modern development workflows, AI tool comparisons, productivity hacks, and the future of coding.
                     </p>
 
@@ -111,7 +111,7 @@ export default function BlogListingPage() {
                                 placeholder="Search articles by title, category, or tags..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className={`w-full bg-background py-4 pl-12 pr-14 text-[16px] text-foreground placeholder:text-muted-foreground ${FOCUS}`}
+                                className={`w-full bg-background py-4 pl-12 pr-14 text-body text-foreground placeholder:text-muted-foreground ${FOCUS}`}
                             />
                             {(searchQuery || selectedCategory !== "All") && (
                                 <button
@@ -129,7 +129,7 @@ export default function BlogListingPage() {
                             <button
                                 onClick={() => setShowFilters(!showFilters)}
                                 aria-expanded={showFilters}
-                                className={`flex items-center gap-2 px-3 py-2 text-[15px] text-muted-foreground transition-colors hover:text-foreground ${FOCUS}`}
+                                className={`flex items-center gap-2 px-3 py-2 text-body text-muted-foreground transition-colors hover:text-foreground ${FOCUS}`}
                             >
                                 <Filter aria-hidden="true" className="h-4 w-4" />
                                 Filters
@@ -139,14 +139,14 @@ export default function BlogListingPage() {
                             {selectedCategory !== "All" && (
                                 <button
                                     onClick={() => setSelectedCategory("All")}
-                                    className={`inline-flex items-center gap-1.5 bg-secondary px-3 py-2 text-[14px] font-semibold text-foreground hover:bg-accent ${FOCUS}`}
+                                    className={`inline-flex items-center gap-1.5 bg-secondary px-3 py-2 text-small font-semibold text-foreground hover:bg-accent ${FOCUS}`}
                                 >
                                     {selectedCategory}
                                     <X aria-hidden="true" className="h-3.5 w-3.5" />
                                 </button>
                             )}
-                            <span className="px-3 py-2 text-[14px] text-muted-foreground">
-                                Sort: {sortBy === "newest" ? "Newest" : sortBy === "oldest" ? "Oldest" : "Read Time"}
+                            <span className="px-3 py-2 text-small text-muted-foreground">
+                                Sort: {sortBy === "newest" ? "Newest" : sortBy === "oldest" ? "Oldest" : "Read time"}
                             </span>
                         </div>
 
@@ -154,7 +154,7 @@ export default function BlogListingPage() {
                         {showFilters && (
                             <div className="mt-2 bg-background p-4">
                                 <div className="mb-5">
-                                    <span className="mb-2 block text-[14px] text-muted-foreground">Categories</span>
+                                    <span className="mb-2 block text-small text-muted-foreground">Categories</span>
                                     <div className="flex flex-wrap gap-2">
                                         {categories.map((cat) => (
                                             <button
@@ -170,12 +170,12 @@ export default function BlogListingPage() {
                                 </div>
 
                                 <div>
-                                    <span className="mb-2 block text-[14px] text-muted-foreground">Sort By</span>
+                                    <span className="mb-2 block text-small text-muted-foreground">Sort By</span>
                                     <div className="flex flex-wrap gap-2">
                                         {[
-                                            { value: "newest", label: "Newest First" },
-                                            { value: "oldest", label: "Oldest First" },
-                                            { value: "readTime", label: "Read Time" }
+                                            { value: "newest", label: "Newest first" },
+                                            { value: "oldest", label: "Oldest first" },
+                                            { value: "readTime", label: "Read time" }
                                         ].map((option) => (
                                             <button
                                                 key={option.value}
@@ -194,12 +194,12 @@ export default function BlogListingPage() {
 
                     {/* Popular tags */}
                     <div className="mt-6 flex flex-wrap items-center gap-2">
-                        <span className="mr-1 text-[15px] text-muted-foreground">Popular:</span>
+                        <span className="mr-1 text-body text-muted-foreground">Popular:</span>
                         {allTags.map((tag) => (
                             <button
                                 key={tag}
                                 onClick={() => setSearchQuery(tag)}
-                                className={`inline-flex min-h-10 items-center bg-secondary px-3 py-1.5 text-[14px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground ${FOCUS}`}
+                                className={`inline-flex min-h-10 items-center bg-secondary px-3 py-1.5 text-small text-muted-foreground transition-colors hover:bg-accent hover:text-foreground ${FOCUS}`}
                             >
                                 {tag}
                             </button>
@@ -213,7 +213,7 @@ export default function BlogListingPage() {
                         {/* Featured posts */}
                         {!searchQuery && selectedCategory === "All" && (
                             <section className="mb-20">
-                                <h2 className="mb-8 font-display text-[clamp(32px,4vw,56px)] uppercase leading-[0.9] tracking-[-0.005em] text-foreground">
+                                <h2 className="mb-8 font-display display-section text-foreground">
                                     Featured Articles
                                 </h2>
 
@@ -228,20 +228,20 @@ export default function BlogListingPage() {
                                                         fill
                                                         priority={index < 2}
                                                         sizes="(max-width: 768px) 100vw, 50vw"
-                                                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                                                        className="object-cover transition-transform duration-150 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                                                     />
                                                 </div>
                                                 <div className="flex flex-1 flex-col p-6">
-                                                    <span className="mb-3 self-start bg-vibe-electric px-2.5 py-1 text-[14px] font-semibold text-vibe-deep">
+                                                    <span className="mb-3 self-start bg-vibe-electric px-2.5 py-1 text-small font-semibold text-vibe-deep">
                                                         {post.category}
                                                     </span>
-                                                    <h3 className="mb-3 line-clamp-2 text-[24px] font-semibold leading-tight text-background decoration-vibe-electric decoration-2 underline-offset-4 group-hover:underline">
+                                                    <h3 className="mb-3 line-clamp-2 text-heading font-semibold leading-tight text-background decoration-vibe-electric decoration-2 underline-offset-4 group-hover:underline">
                                                         {post.title}
                                                     </h3>
-                                                    <p className="mb-6 line-clamp-2 text-[16px] leading-normal text-background/80">
+                                                    <p className="mb-6 line-clamp-2 text-body leading-normal text-background/80">
                                                         {post.excerpt}
                                                     </p>
-                                                    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 text-[14px] text-background/75">
+                                                    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 text-small text-background/75">
                                                         <div className="flex items-center gap-4">
                                                             <span className="flex items-center gap-1.5">
                                                                 <User className="h-3.5 w-3.5" aria-hidden="true" />
@@ -268,11 +268,11 @@ export default function BlogListingPage() {
                         {/* All posts */}
                         <section>
                             <div className="mb-8 flex items-baseline gap-3">
-                                <h2 className="font-display text-[clamp(32px,4vw,56px)] uppercase leading-[0.9] tracking-[-0.005em] text-foreground">
+                                <h2 className="font-display display-section text-foreground">
                                     {searchQuery || selectedCategory !== "All" ? "Search Results" : "Latest Articles"}
                                 </h2>
                                 {filteredPosts.length > 0 && (
-                                    <span className="text-[16px] text-muted-foreground">
+                                    <span className="text-body text-muted-foreground">
                                         ({filteredPosts.length})
                                     </span>
                                 )}
@@ -281,12 +281,12 @@ export default function BlogListingPage() {
                             {filteredPosts.length === 0 ? (
                                 <div className="bg-card px-6 py-16 text-center">
                                     <Search aria-hidden="true" className="mx-auto mb-4 h-8 w-8 text-muted-foreground" />
-                                    <p className="mb-6 text-[18px] text-muted-foreground">No articles found matching your search.</p>
+                                    <p className="mb-6 text-lead text-muted-foreground">No articles found matching your search.</p>
                                     <button
                                         onClick={clearFilters}
-                                        className={`inline-flex h-11 items-center bg-vibe-electric px-6 text-[16px] font-semibold text-vibe-deep transition-colors hover:bg-vibe-electric/90 ${FOCUS}`}
+                                        className={`inline-flex h-11 items-center bg-vibe-electric px-6 text-body font-semibold text-vibe-deep transition-colors hover:bg-vibe-electric/90 ${FOCUS}`}
                                     >
-                                        Clear All Filters
+                                        Clear all filters
                                     </button>
                                 </div>
                             ) : (
@@ -300,11 +300,11 @@ export default function BlogListingPage() {
                                                         alt={`Article thumbnail: ${post.title}`}
                                                         fill
                                                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                                                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                                                        className="object-cover transition-transform duration-150 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                                                     />
                                                 </div>
                                                 <div className="flex flex-1 flex-col p-6">
-                                                    <div className="mb-2 flex items-center gap-2 text-[14px] text-muted-foreground">
+                                                    <div className="mb-2 flex items-center gap-2 text-small text-muted-foreground">
                                                         <span className="font-semibold text-vibe-link">{post.category}</span>
                                                         <span aria-hidden="true">&middot;</span>
                                                         <span className="flex items-center">
@@ -315,10 +315,10 @@ export default function BlogListingPage() {
                                                     <h3 className="mb-2 line-clamp-2 text-[19px] font-semibold leading-snug text-foreground decoration-vibe-electric decoration-2 underline-offset-4 group-hover:underline">
                                                         {post.title}
                                                     </h3>
-                                                    <p className="mb-5 line-clamp-2 text-[16px] leading-normal text-muted-foreground">
+                                                    <p className="mb-5 line-clamp-2 text-body leading-normal text-muted-foreground">
                                                         {post.excerpt}
                                                     </p>
-                                                    <div className="mt-auto flex items-center gap-2 text-[14px] text-muted-foreground">
+                                                    <div className="mt-auto flex items-center gap-2 text-small text-muted-foreground">
                                                         <User className="h-3.5 w-3.5" aria-hidden="true" />
                                                         <span className="sr-only">Author: </span> {post.author}
                                                         <span className="ml-auto flex items-center">
@@ -339,13 +339,13 @@ export default function BlogListingPage() {
                     <aside className="space-y-3 lg:col-span-1 lg:mt-[88px]">
                         {/* Newsletter CTA: the accent field */}
                         <div className="bg-vibe-electric p-6 text-vibe-deep">
-                            <h3 className="mb-2 font-display text-[36px] uppercase leading-[0.9] tracking-[-0.005em]">Stay Updated</h3>
-                            <p className="mb-5 text-[16px] leading-normal">
+                            <h3 className="mb-2 font-display text-[36px]">Stay Updated</h3>
+                            <p className="mb-5 text-body leading-normal">
                                 Get weekly insights on AI tools and productivity tips.
                             </p>
                             <Link
                                 href="/newsletter"
-                                className="group inline-flex h-11 w-full items-center justify-center gap-2 bg-vibe-deep px-5 text-[16px] font-semibold text-[#eff0f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-deep"
+                                className="group inline-flex h-11 w-full items-center justify-center gap-2 bg-vibe-deep px-5 text-body font-semibold text-vibe-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-deep transition-transform duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
                             >
                                 Subscribe
                                 <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
@@ -354,7 +354,7 @@ export default function BlogListingPage() {
 
                         {/* Categories */}
                         <div className="bg-card p-6">
-                            <h3 className="mb-4 text-[18px] font-semibold">Categories</h3>
+                            <h3 className="mb-4 text-lead font-semibold">Categories</h3>
                             <div className="space-y-1">
                                 {categories.filter(cat => cat !== "All").map((cat) => {
                                     const count = blogPosts.filter(p => p.category === cat).length;
@@ -363,13 +363,13 @@ export default function BlogListingPage() {
                                             key={cat}
                                             onClick={() => setSelectedCategory(cat)}
                                             aria-pressed={selectedCategory === cat}
-                                            className={`flex w-full items-center justify-between px-3 py-2 text-[15px] transition-colors ${FOCUS} ${selectedCategory === cat
+                                            className={`flex w-full items-center justify-between px-3 py-2 text-body transition-colors ${FOCUS} ${selectedCategory === cat
                                                 ? "bg-vibe-electric font-semibold text-vibe-deep"
                                                 : "text-muted-foreground hover:bg-accent hover:text-foreground"
                                                 }`}
                                         >
                                             <span>{cat}</span>
-                                            <span className="text-[14px]">{count}</span>
+                                            <span className="text-small">{count}</span>
                                         </button>
                                     );
                                 })}

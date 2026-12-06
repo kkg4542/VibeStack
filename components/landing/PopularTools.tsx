@@ -51,7 +51,7 @@ export function PopularTools({ tools }: PopularToolsProps) {
     >
       <Container>
         <div
-          className="reveal font-display text-[clamp(2rem,9vw,3.25rem)] font-extrabold uppercase leading-[1.2] tracking-[-0.005em] md:text-[clamp(2.5rem,5.6vw,5.25rem)] md:leading-[1.05]"
+          className="reveal font-display text-[clamp(2rem,9vw,3.25rem)] leading-[1.2] md:text-[clamp(2.5rem,5.6vw,5.25rem)] md:leading-[1.05]"
         >
           <h2 id="popular-tools-heading" className="inline text-foreground">
             Popular tools
@@ -96,10 +96,10 @@ export function PopularTools({ tools }: PopularToolsProps) {
               id={`popular-tool-detail-${tool.slug}`}
               className={cn("[grid-area:1/1]", index === active ? "visible" : "invisible")}
             >
-              <p className="text-[16px] font-semibold text-foreground">
+              <p className="text-body font-semibold text-foreground">
                 {tool.category} &middot; {tool.pricing}
               </p>
-              <p className="mt-1 line-clamp-2 text-[18px] leading-normal text-muted-foreground">
+              <p className="mt-1 line-clamp-2 text-lead leading-normal text-muted-foreground">
                 {firstSentence(tool.description)}
               </p>
             </div>
@@ -108,7 +108,7 @@ export function PopularTools({ tools }: PopularToolsProps) {
 
         <Link
           href="/tools"
-          className="group mt-8 inline-flex min-h-11 items-center gap-2 text-[16px] font-semibold text-vibe-link underline decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vibe-link"
+          className="group mt-8 inline-flex min-h-11 items-center gap-2 text-body font-semibold text-vibe-link underline decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vibe-link"
         >
           View all tools
           <ArrowRight

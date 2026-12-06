@@ -65,7 +65,7 @@ export function AuthDialog({
             <DialogContent className="sm:max-w-[400px] bg-popover p-8">
                 <div className="absolute inset-x-0 top-0 h-1.5 bg-vibe-electric" aria-hidden="true" />
                 <DialogHeader className="mb-6 flex flex-col items-center text-center">
-                    <DialogTitle className="font-display uppercase text-4xl leading-[0.88] tracking-[-0.005em]">Welcome to VibeStack</DialogTitle>
+                    <DialogTitle className="font-display text-4xl">Welcome to VibeStack</DialogTitle>
                     <DialogDescription className="text-base mt-2">
                         Sign in to save your stacks, write reviews, and contribute to the community.
                     </DialogDescription>
@@ -107,7 +107,7 @@ export function AuthDialog({
                     </Button>
                 </div>
 
-                <p className="mt-6 text-center text-[13px] text-muted-foreground">
+                <p className="mt-6 text-center text-caption text-muted-foreground">
                     By clicking continue, you agree to our Terms of Service and Privacy Policy.
                 </p>
             </DialogContent>

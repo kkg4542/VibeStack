@@ -94,9 +94,9 @@ function PopularStackCard({ stack, tools }: PopularStackCardProps) {
           <Icon className="h-6 w-6" />
         </div>
       </div>
-      <h3 className="mb-2 text-[18px] font-semibold text-foreground group-hover:text-vibe-link">{stack.name}</h3>
-      <p className="mb-4 text-[16px] text-muted-foreground">{stack.description}</p>
-      <div className="flex items-center justify-between text-[14px] text-muted-foreground">
+      <h3 className="mb-2 text-lead font-semibold text-foreground group-hover:text-vibe-link">{stack.name}</h3>
+      <p className="mb-4 text-body text-muted-foreground">{stack.description}</p>
+      <div className="flex items-center justify-between text-small text-muted-foreground">
         <span className="flex items-center gap-1">
           <Layers className="h-4 w-4" aria-hidden="true" />
           {stack.tools.length} {stack.tools.length === 1 ? "tool" : "tools"}
@@ -114,10 +114,10 @@ export function PopularStacksGrid() {
   return (
     <section className="mb-24">
       <div className="mb-10">
-        <h2 className="font-display mb-4 text-[clamp(32px,4vw,56px)] leading-[0.88] text-balance text-foreground">
+        <h2 className="font-display mb-4 display-section text-balance text-foreground">
           Popular Stacks
         </h2>
-        <p className="text-[18px] text-muted-foreground">Editor&apos;s picks, hand-curated workflows</p>
+        <p className="text-lead text-muted-foreground">Editor&apos;s picks, hand-curated workflows</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">

@@ -80,8 +80,8 @@ export const STEPS = [
     question: "What is your budget?",
     description: "We have great options for every price point",
     options: [
-      { id: "free", label: "Free Tier Only", icon: DollarSign, description: "No budget", color: "bg-secondary" },
-      { id: "budget", label: "Budget Friendly", icon: DollarSign, description: "Low cost", color: "bg-secondary" },
+      { id: "free", label: "Free tier only", icon: DollarSign, description: "No budget", color: "bg-secondary" },
+      { id: "budget", label: "Budget friendly", icon: DollarSign, description: "Low cost", color: "bg-secondary" },
       { id: "paid", label: "Premium", icon: Zap, description: "Best performance", color: "bg-secondary" },
     ],
   },
@@ -91,7 +91,7 @@ export const STEPS = [
     description: "Prioritize what you value in AI tools",
     options: [
       { id: "speed", label: "Speed & Efficiency", icon: Zap, description: "Ship faster", color: "bg-secondary" },
-      { id: "quality", label: "Code Quality", icon: CheckCircle2, description: "Fewer bugs", color: "bg-secondary" },
+      { id: "quality", label: "Code quality", icon: CheckCircle2, description: "Fewer bugs", color: "bg-secondary" },
       { id: "learning", label: "Learning", icon: GraduationCap, description: "Improve skills", color: "bg-secondary" },
       { id: "autonomy", label: "AI Autonomy", icon: Brain, description: "Let AI work", color: "bg-secondary" },
     ],
@@ -128,7 +128,7 @@ export function useStackRecommendation(answers: Record<string, string>): StackRe
           name: "The Product Designer Stack",
           description: "Professional tools to convert designs directly into production code",
           tools: ["builder-io", "v0-by-vercel", "figma"],
-          whyThisStack: "Seamlessly bridge design and development with AI-powered conversion",
+          whyThisStack: "Turns Figma frames into React code you can edit.",
           compatibility: "Full Figma integration, exports clean code",
           bestFor: ["Design teams", "Production apps", "Design systems"],
           stackId: "product-designer"
@@ -214,7 +214,7 @@ interface QuizInterfaceProps {
 // to nothing under prefers-reduced-motion.
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link";
 const squareButton = cn(
-  "inline-flex h-12 items-center justify-center gap-2 rounded-none px-6 text-[16px] font-semibold transition-colors",
+  "inline-flex h-12 items-center justify-center gap-2 rounded-none px-6 text-body font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100",
   focusRing
 );
 
@@ -269,17 +269,17 @@ export function QuizInterface({ onRestart }: QuizInterfaceProps) {
     <Container size="md">
       {/* Header */}
       <div className="mb-12">
-        <p className="mb-6 text-[16px] font-semibold text-vibe-link">AI Stack Finder</p>
+        <p className="mb-6 text-body font-semibold text-vibe-link">Stack Finder</p>
 
-        <h1 className="font-display mb-8 text-[clamp(40px,6vw,96px)] leading-[0.88] text-balance text-foreground">
+        <h1 className="font-display mb-8 display-page text-balance text-foreground">
           Find Your Vibe Stack
         </h1>
 
         {!isFinished && (
           <div className="max-w-md">
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-[14px] text-muted-foreground">Question {stepIndex + 1} of {STEPS.length}</span>
-              <span className="text-[14px] tabular-nums text-muted-foreground">{Math.round(progress)}%</span>
+              <span className="text-small text-muted-foreground">Question {stepIndex + 1} of {STEPS.length}</span>
+              <span className="text-small text-muted-foreground">{Math.round(progress)}%</span>
             </div>
             <Progress value={progress} className="h-2 bg-card [&>div]:bg-vibe-electric" />
           </div>
@@ -301,7 +301,7 @@ export function QuizInterface({ onRestart }: QuizInterfaceProps) {
                 <h2 className="mb-2 text-[clamp(24px,3vw,32px)] font-semibold leading-tight text-foreground">
                   {currentStep.question}
                 </h2>
-                <p className="text-[16px] text-muted-foreground">
+                <p className="text-body text-muted-foreground">
                   {currentStep.description}
                 </p>
               </div>
@@ -336,8 +336,8 @@ export function QuizInterface({ onRestart }: QuizInterfaceProps) {
                       >
                         <Icon className="h-7 w-7" />
                       </div>
-                      <h3 className="mb-1 text-[18px] font-semibold">{option.label}</h3>
-                      <p className={cn("text-[16px]", isSelected ? "text-vibe-deep" : "text-muted-foreground")}>
+                      <h3 className="mb-1 text-lead font-semibold">{option.label}</h3>
+                      <p className={cn("text-body", isSelected ? "text-vibe-deep" : "text-muted-foreground")}>
                         {option.description}
                       </p>
                     </button>
@@ -404,23 +404,23 @@ function StackRecommendationResult({
       {/* Stack Reveal */}
       <div className="mb-8 bg-card p-8 md:p-12">
         <div className="mb-10">
-          <p className="mb-4 text-[16px] font-semibold text-vibe-link">Recommended Stack</p>
+          <p className="mb-4 text-body font-semibold text-vibe-link">Recommended Stack</p>
 
-          <h2 className="font-display mb-4 text-[clamp(32px,4vw,56px)] leading-[0.88] text-balance text-foreground">
+          <h2 className="font-display mb-4 display-section text-balance text-foreground">
             {stack.name}
           </h2>
 
-          <p className="mb-6 max-w-2xl text-[20px] leading-normal text-muted-foreground">
+          <p className="mb-6 max-w-2xl text-title leading-normal text-muted-foreground">
             {stack.description}
           </p>
 
-          <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[16px]">
+          <div className="mb-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-body">
             <div className="flex items-center gap-2 text-muted-foreground">
               <Layers className="h-5 w-5" aria-hidden="true" />
               {stack.tools.length} {stack.tools.length === 1 ? "tool" : "tools"}
             </div>
             {freeCount !== null && (
-              <span className="bg-secondary px-4 py-1 text-[16px] font-semibold text-foreground">
+              <span className="bg-secondary px-4 py-1 text-body font-semibold text-foreground">
                 {freePlanLabel(freeCount, stack.tools.length)}
               </span>
             )}
@@ -430,7 +430,7 @@ function StackRecommendationResult({
             <Link
               href={`/stack/${stack.stackId}`}
               className={cn(
-                "group inline-flex items-center gap-1.5 text-[16px] font-semibold text-vibe-link underline-offset-4 hover:underline",
+                "group inline-flex items-center gap-1.5 text-body font-semibold text-vibe-link underline-offset-4 hover:underline",
                 focusRing
               )}
             >
@@ -442,14 +442,14 @@ function StackRecommendationResult({
 
         {/* Why This Stack */}
         <div className="mb-8 bg-background p-6">
-          <h3 className="mb-4 flex items-center gap-2 text-[18px] font-semibold text-foreground">
+          <h3 className="mb-4 flex items-center gap-2 text-lead font-semibold text-foreground">
             <Lightbulb className="h-5 w-5 text-vibe-link" aria-hidden="true" />
             Why This Stack?
           </h3>
-          <p className="mb-4 text-[16px] text-foreground">{stack.whyThisStack}</p>
+          <p className="mb-4 text-body text-foreground">{stack.whyThisStack}</p>
           <ul className="flex flex-wrap gap-2">
             {stack.bestFor.map((item) => (
-              <li key={item} className="bg-secondary px-3 py-1 text-[14px] text-foreground">{item}</li>
+              <li key={item} className="bg-secondary px-3 py-1 text-small text-foreground">{item}</li>
             ))}
           </ul>
         </div>
@@ -478,9 +478,9 @@ function StackRecommendationResult({
                   </div>
                   <ArrowRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-vibe-link motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
                 </div>
-                <h3 className="mb-1 text-[18px] font-semibold text-foreground">{tool.title}</h3>
-                <p className="mb-2 text-[14px] text-muted-foreground">{tool.category}</p>
-                <p className="line-clamp-2 text-[16px] text-muted-foreground">{tool.description}</p>
+                <h3 className="mb-1 text-lead font-semibold text-foreground">{tool.title}</h3>
+                <p className="mb-2 text-small text-muted-foreground">{tool.category}</p>
+                <p className="line-clamp-2 text-body text-muted-foreground">{tool.description}</p>
               </Link>
             );
           })}
@@ -495,8 +495,8 @@ function StackRecommendationResult({
             {copied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
             {copied ? "Copied!" : "Share Stack"}
           </button>
-          <Link href="/tools" className={cn(squareButton, "group bg-vibe-electric text-vibe-deep hover:bg-[#e8401a]")}>
-            Browse All Tools
+          <Link href="/tools" className={cn(squareButton, "group bg-vibe-electric text-vibe-deep hover:bg-vibe-electric-hover")}>
+            Browse all tools
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
           </Link>
         </div>

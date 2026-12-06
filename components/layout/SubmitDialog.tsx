@@ -57,7 +57,7 @@ export function SubmitDialog() {
                     {/* Left: Standard */}
                     <div className="flex flex-col p-8 md:p-10 bg-secondary">
                         <DialogHeader>
-                            <DialogTitle className="font-display text-3xl font-extrabold uppercase text-foreground">Basic Listing</DialogTitle>
+                            <DialogTitle className="font-display text-3xl text-foreground">Basic Listing</DialogTitle>
                             <DialogDescription className="mt-2 text-sm text-muted-foreground leading-relaxed">
                                 Join the directory queue. Great for hobby projects and open source tools.
                             </DialogDescription>
@@ -65,7 +65,7 @@ export function SubmitDialog() {
 
                         <div className="my-8 space-y-4">
                             <div className="flex items-baseline gap-1">
-                                <span className="font-display text-5xl font-extrabold uppercase leading-none text-foreground">Custom</span>
+                                <span className="font-display text-5xl leading-none text-foreground">Custom</span>
                                 <span className="text-muted-foreground text-sm">pricing</span>
                             </div>
                             <ul className="space-y-3 pt-4">
@@ -87,7 +87,7 @@ export function SubmitDialog() {
                             >
                                 Contact us
                             </Button>
-                            <p className="mt-3 text-center text-[13px] text-muted-foreground">
+                            <p className="mt-3 text-center text-caption text-muted-foreground">
                                 We reply within 1 business day
                             </p>
                         </div>
@@ -97,7 +97,7 @@ export function SubmitDialog() {
                     <div className="relative flex flex-col p-8 md:p-10 bg-accent">
 
                         <DialogHeader className="relative z-10">
-                            <DialogTitle className="font-display text-3xl font-extrabold uppercase text-foreground">Featured Listing</DialogTitle>
+                            <DialogTitle className="font-display text-3xl text-foreground">Featured Listing</DialogTitle>
                             <DialogDescription className="mt-2 text-sm text-muted-foreground leading-relaxed">
                                 Premium placement across the homepage and tool listings.
                             </DialogDescription>
@@ -105,7 +105,7 @@ export function SubmitDialog() {
 
                         <div className="relative z-10 my-8 space-y-4">
                             <div className="flex items-baseline gap-1">
-                                <span className="font-display text-5xl font-extrabold uppercase leading-none text-foreground">Custom</span>
+                                <span className="font-display text-5xl leading-none text-foreground">Custom</span>
                                 <span className="text-muted-foreground text-sm font-medium">pricing</span>
                             </div>
                             <ul className="space-y-3 pt-4">
@@ -132,7 +132,7 @@ export function SubmitDialog() {
                             >
                                 Contact us to get featured
                             </Button>
-                            <p className="mt-3 text-center text-[13px] text-muted-foreground">
+                            <p className="mt-3 text-center text-caption text-muted-foreground">
                                 We reply within 1 business day
                             </p>
                         </div>
@@ -169,7 +169,7 @@ export function SubmitDialog() {
                             onChange={(e) => setToolSlug(e.target.value)}
                         />
                     </div>
-                    <p className="text-[13px] text-muted-foreground mt-3">
+                    <p className="text-caption text-muted-foreground mt-3">
                         Sponsorships are billed monthly. Cancel anytime.
                     </p>
                 </div>

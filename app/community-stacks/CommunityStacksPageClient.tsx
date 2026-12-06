@@ -64,7 +64,7 @@ export function CommunityStacksPageClient({ stacks: initialStacks, totalCount, f
     // Stats for the page
     const stats = [
         { label: 'Community Stacks', value: totalCount.toLocaleString(), icon: Users },
-        { label: 'Most Popular', value: 'This Week', icon: TrendingUp },
+        { label: 'Most popular', value: 'This Week', icon: TrendingUp },
         { label: 'Updated', value: 'Just Now', icon: Clock },
     ];
 
@@ -73,11 +73,11 @@ export function CommunityStacksPageClient({ stacks: initialStacks, totalCount, f
             <Container className="pt-24 pb-20">
                 {/* Header */}
                 <div className="mb-16">
-                    <p className="mb-5 text-[16px] font-semibold text-vibe-link">Community Curated</p>
-                    <h1 className="mb-6 font-display text-balance text-[clamp(40px,6vw,96px)] uppercase leading-[0.88] tracking-[-0.005em] text-foreground">
+                    <p className="mb-5 text-body font-semibold text-vibe-link">Community Curated</p>
+                    <h1 className="mb-6 font-display text-balance display-page text-foreground">
                         Community Stacks
                     </h1>
-                    <p className="max-w-[60ch] text-[18px] leading-normal text-muted-foreground">
+                    <p className="max-w-[60ch] text-lead leading-normal text-muted-foreground">
                         Discover AI tool workflows curated by developers like you.
                         Share your stack and help others build better workflows.
                     </p>
@@ -87,7 +87,7 @@ export function CommunityStacksPageClient({ stacks: initialStacks, totalCount, f
                         {stats.map((stat) => (
                             <div
                                 key={stat.label}
-                                className="flex items-center gap-2 text-[16px] text-muted-foreground"
+                                className="flex items-center gap-2 text-body text-muted-foreground"
                             >
                                 <stat.icon aria-hidden="true" className="h-4 w-4 text-vibe-link" />
                                 <span className="font-semibold text-foreground">{stat.value}</span>
@@ -100,12 +100,12 @@ export function CommunityStacksPageClient({ stacks: initialStacks, totalCount, f
                     <div className="mt-10">
                         <Button
                             size="lg"
-                            className="h-12 rounded-none px-8 text-[16px] font-semibold"
+                            className="h-12 rounded-none px-8 text-body font-semibold"
                             asChild
                         >
                             <Link href="/submit-stack">
                                 <Plus aria-hidden="true" className="mr-2 h-4 w-4" />
-                                Share Your Stack
+                                Share your stack
                             </Link>
                         </Button>
                     </div>
@@ -115,7 +115,7 @@ export function CommunityStacksPageClient({ stacks: initialStacks, totalCount, f
                 <CommunityStacksFilter initialFilters={filters} />
 
                 {/* Results count */}
-                <div className="mb-6 text-[15px] text-muted-foreground">
+                <div className="mb-6 text-body text-muted-foreground">
                     Showing {stacks.length} of {totalCount} community stacks
                 </div>
 
@@ -130,15 +130,15 @@ export function CommunityStacksPageClient({ stacks: initialStacks, totalCount, f
                                 {/* Name and featured tag */}
                                 <div className="mb-4 flex items-start justify-between gap-3">
                                     <div>
-                                        <h3 className="line-clamp-2 text-[20px] font-semibold text-foreground">
+                                        <h2 className="line-clamp-2 text-title font-semibold text-foreground">
                                             {stack.name}
-                                        </h3>
-                                        <p className="mt-1 text-[14px] text-muted-foreground">
+                                        </h2>
+                                        <p className="mt-1 text-small text-muted-foreground">
                                             Created {new Date(stack.createdAt).toLocaleDateString()}
                                         </p>
                                     </div>
                                     {stack.isFeatured && (
-                                        <span className="shrink-0 bg-vibe-electric px-2.5 py-1 text-[14px] font-semibold text-vibe-deep">
+                                        <span className="shrink-0 bg-vibe-electric px-2.5 py-1 text-small font-semibold text-vibe-deep">
                                             Featured
                                         </span>
                                     )}
@@ -146,7 +146,7 @@ export function CommunityStacksPageClient({ stacks: initialStacks, totalCount, f
 
                                 {/* Description */}
                                 {stack.description && (
-                                    <p className="mb-4 line-clamp-2 text-[16px] leading-normal text-muted-foreground">
+                                    <p className="mb-4 line-clamp-2 text-body leading-normal text-muted-foreground">
                                         {stack.description}
                                     </p>
                                 )}
@@ -155,18 +155,18 @@ export function CommunityStacksPageClient({ stacks: initialStacks, totalCount, f
                                 {stack.tools.length > 0 && (
                                     <ul className="mb-4 flex flex-wrap gap-2" aria-label="Tools in this stack">
                                         {stack.tools.slice(0, 5).map((tool) => (
-                                            <li key={tool.id} className="bg-background px-2.5 py-1 text-[14px] font-semibold text-foreground">
+                                            <li key={tool.id} className="bg-background px-2.5 py-1 text-small font-semibold text-foreground">
                                                 {tool.name}
                                             </li>
                                         ))}
                                         {stack.tools.length > 5 && (
-                                            <li className="px-1 py-1 text-[14px] text-muted-foreground">+{stack.tools.length - 5} more</li>
+                                            <li className="px-1 py-1 text-small text-muted-foreground">+{stack.tools.length - 5} more</li>
                                         )}
                                     </ul>
                                 )}
 
                                 {/* Metrics */}
-                                <div className="mb-6 flex items-center gap-4 text-[14px] text-muted-foreground">
+                                <div className="mb-6 flex items-center gap-4 text-small text-muted-foreground">
                                     <span className="flex items-center gap-1.5">
                                         <Eye aria-hidden="true" className="h-3.5 w-3.5" />
                                         {stack.viewCount.toLocaleString()}
@@ -192,16 +192,16 @@ export function CommunityStacksPageClient({ stacks: initialStacks, totalCount, f
                                             className="h-8 w-8 rounded-full object-cover"
                                         />
                                     ) : (
-                                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-[14px] font-semibold text-foreground">
+                                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-small font-semibold text-foreground">
                                             {stack.curator.name?.charAt(0) || '?'}
                                         </div>
                                     )}
                                     <div className="min-w-0 flex-1">
-                                        <p className="truncate text-[15px] font-semibold">
+                                        <p className="truncate text-body font-semibold">
                                             {stack.curator.name || 'Anonymous'}
                                         </p>
-                                        <p className="text-[14px] text-muted-foreground">
-                                            Community Curator
+                                        <p className="text-small text-muted-foreground">
+                                            Community curator
                                         </p>
                                     </div>
                                 </div>
@@ -212,7 +212,7 @@ export function CommunityStacksPageClient({ stacks: initialStacks, totalCount, f
                     <div className="bg-card px-6 py-20 text-center">
                         <Users aria-hidden="true" className="mx-auto mb-6 h-12 w-12 text-vibe-link" />
                         <h2 className="mb-2 text-[26px] font-semibold">No stacks found</h2>
-                        <p className="mb-6 text-[17px] text-muted-foreground">
+                        <p className="mb-6 text-lead text-muted-foreground">
                             {filters.search
                                 ? `No stacks match your search for "${filters.search}"`
                                 : "Be the first to share a stack with the community!"
@@ -220,12 +220,12 @@ export function CommunityStacksPageClient({ stacks: initialStacks, totalCount, f
                         </p>
                         <Button
                             size="lg"
-                            className="h-12 rounded-none px-8 text-[16px] font-semibold"
+                            className="h-12 rounded-none px-8 text-body font-semibold"
                             asChild
                         >
                             <Link href="/submit-stack">
                                 <Plus aria-hidden="true" className="mr-2 h-4 w-4" />
-                                Share Your Stack
+                                Share your stack
                             </Link>
                         </Button>
                     </div>
@@ -240,14 +240,14 @@ export function CommunityStacksPageClient({ stacks: initialStacks, totalCount, f
                             size="lg"
                             onClick={loadMore}
                             disabled={isLoadingMore}
-                            className="h-12 rounded-none px-8 text-[16px] font-semibold hover:bg-accent"
+                            className="h-12 rounded-none px-8 text-body font-semibold hover:bg-accent"
                         >
                             {isLoadingMore ? 'Loading...' : 'Load More Stacks'}
                         </Button>
                     </div>
                 )}
                 <div aria-live="polite" className="mt-4 text-center">
-                    {loadError && <p className="text-[15px] font-semibold text-destructive">{loadError}</p>}
+                    {loadError && <p className="text-body font-semibold text-destructive">{loadError}</p>}
                 </div>
             </Container>
         </PageBackground>

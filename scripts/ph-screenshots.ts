@@ -10,7 +10,6 @@
  * Output: marketing/ph-screenshots/<slug>.png  (1440x900, dark mode, 2x DPR)
  *
  * Notes:
- * - Hides CustomCursor and ScrollProgress (visual noise for marketing shots)
  * - Disables all CSS animations and framer-motion transitions
  * - Waits for fonts + network idle + a small settle delay
  * - 2x DPR means actual PNG is 2880x1800 → looks crisp when scaled down to
@@ -53,9 +52,6 @@ const PREP_CSS = `
         transition-duration: 0s !important;
         transition-delay: 0s !important;
     }
-    /* Hide the custom cursor and scroll-progress overlay */
-    [data-custom-cursor], .custom-cursor,
-    [data-scroll-progress], .scroll-progress { display: none !important; }
     /* Hide scrollbar (Chromium) */
     ::-webkit-scrollbar { display: none !important; }
     html { scrollbar-width: none !important; }

@@ -24,7 +24,7 @@ import { Container } from "@/components/primitives/Container";
  * 18px with 1.65 leading; code blocks and callouts are flat surface fields.
  */
 const PROSE_CLASSES = [
-    "prose prose-lg mx-auto max-w-none text-[18px] leading-[1.65]",
+    "prose prose-lg mx-auto max-w-none text-lead leading-[1.65]",
     "[--tw-prose-body:var(--color-foreground)] [--tw-prose-headings:var(--color-foreground)]",
     "[--tw-prose-lead:var(--color-muted-foreground)] [--tw-prose-links:var(--color-vibe-link)]",
     "[--tw-prose-bold:var(--color-foreground)] [--tw-prose-counters:var(--color-muted-foreground)]",
@@ -36,11 +36,11 @@ const PROSE_CLASSES = [
     "prose-p:leading-[1.65] prose-li:leading-[1.65]",
     "prose-headings:font-semibold prose-headings:tracking-tight prose-h2:text-[28px] prose-h2:leading-tight prose-h3:text-[22px] prose-h3:leading-snug",
     "prose-a:font-semibold prose-a:underline-offset-4 hover:prose-a:decoration-2",
-    "prose-pre:rounded-none prose-pre:bg-card prose-pre:text-[15px] prose-pre:leading-[1.6]",
+    "prose-pre:rounded-none prose-pre:bg-card prose-pre:text-body prose-pre:leading-[1.6]",
     "prose-code:before:content-none prose-code:after:content-none prose-code:font-normal",
     "prose-blockquote:border-l-4 prose-blockquote:bg-card prose-blockquote:px-6 prose-blockquote:py-1 prose-blockquote:font-normal prose-blockquote:not-italic",
     // Wide comparison tables scroll inside the column instead of widening the page on phones.
-    "prose-img:rounded-none prose-table:block prose-table:max-w-full prose-table:overflow-x-auto prose-table:text-[16px]",
+    "prose-img:rounded-none prose-table:block prose-table:max-w-full prose-table:overflow-x-auto prose-table:text-body",
 ].join(" ");
 
 interface Props {
@@ -139,15 +139,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <Container size="prose">
                 <Link
                     href="/blog"
-                    className="mb-10 inline-flex items-center text-[16px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vibe-link"
+                    className="mb-10 inline-flex items-center text-body text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vibe-link"
                 >
                     <ArrowLeft className="mr-2 h-4 w-4" />
-                    Back to Blog
+                    Back to blog
                 </Link>
 
                 <article lang={post.lang} className={post.lang === "ko" ? "break-keep" : undefined}>
                     <header className="mb-12">
-                        <div className="mb-6 flex flex-wrap items-center gap-3 text-[15px]">
+                        <div className="mb-6 flex flex-wrap items-center gap-3 text-body">
                             <span className="bg-secondary px-2.5 py-1 font-semibold text-foreground">
                                 {post.category}
                             </span>
@@ -157,11 +157,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                             </span>
                         </div>
 
-                        <h1 className={`mb-8 font-display text-balance text-[clamp(32px,5vw,64px)] uppercase leading-[0.9] tracking-[-0.005em] text-foreground${post.lang === "ko" ? " break-keep" : ""}`}>
+                        <h1 className={`mb-8 font-display text-balance text-[clamp(32px,5vw,64px)] text-foreground${post.lang === "ko" ? " break-keep" : ""}`}>
                             {post.title}
                         </h1>
 
-                        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] text-muted-foreground">
+                        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-body text-muted-foreground">
                             <div className="flex items-center gap-2">
                                 <User aria-hidden="true" className="h-4 w-4" />
                                 {post.author}

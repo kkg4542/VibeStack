@@ -155,8 +155,8 @@ export default function FavoritesPage() {
                 <div className="mb-10">
                     <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                         <div>
-                            <h1 className="mb-4 font-display text-[clamp(40px,6vw,96px)] text-foreground">My Favorites</h1>
-                            <p className="text-[16px] text-muted-foreground">
+                            <h1 className="mb-4 font-display display-page text-foreground">My Favorites</h1>
+                            <p className="text-body text-muted-foreground">
                                 {favorites.length} {favorites.length === 1 ? 'item' : 'items'} saved
                                 {session?.user && " (synced to your account)"}
                             </p>
@@ -188,10 +188,10 @@ export default function FavoritesPage() {
                                     variant="secondary"
                                     size="sm"
                                     onClick={() => setConfirmClearOpen(true)}
-                                    className="h-10 rounded-none text-[14px] font-semibold"
+                                    className="h-10 rounded-none text-small font-semibold"
                                 >
                                     <Trash2 aria-hidden="true" className="mr-2 h-4 w-4" />
-                                    Clear All
+                                    Clear all
                                 </Button>
                             )}
                         </div>
@@ -199,7 +199,7 @@ export default function FavoritesPage() {
                 </div>
 
                 {favoritesError && (
-                    <p role="alert" className="mb-6 bg-card px-4 py-3 text-[16px] text-foreground">
+                    <p role="alert" className="mb-6 bg-card px-4 py-3 text-body text-foreground">
                         {favoritesError}
                     </p>
                 )}
@@ -215,7 +215,7 @@ export default function FavoritesPage() {
                             aria-label="Search favorites"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="h-11 rounded-none border-0 bg-card pl-10 text-[16px] shadow-none focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link dark:bg-card"
+                            className="h-11 rounded-none border-0 bg-card pl-10 text-body shadow-none focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link dark:bg-card"
                         />
                         {searchQuery && (
                             <button
@@ -233,7 +233,7 @@ export default function FavoritesPage() {
                         value={selectedCategory}
                         onChange={(e) => setSelectedCategory(e.target.value)}
                         aria-label="Filter by category"
-                        className="h-11 rounded-none bg-card px-4 text-[16px] text-foreground hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
+                        className="h-11 rounded-none bg-card px-4 text-body text-foreground hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
                     >
                         <option value="all">All Categories</option>
                         {categories.filter(c => c !== 'all').map(cat => (
@@ -246,7 +246,7 @@ export default function FavoritesPage() {
                         value={sortBy}
                         onChange={(e) => setSortBy(e.target.value as SortOption)}
                         aria-label="Sort favorites"
-                        className="h-11 rounded-none bg-card px-4 text-[16px] text-foreground hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
+                        className="h-11 rounded-none bg-card px-4 text-body text-foreground hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
                     >
                         <option value="newest">Newest First</option>
                         <option value="oldest">Oldest First</option>
@@ -258,8 +258,8 @@ export default function FavoritesPage() {
                 {favorites.length === 0 && (
                     <div className="bg-card p-8 md:p-12">
                         <Heart aria-hidden="true" className="mb-6 h-10 w-10 text-foreground" />
-                        <h2 className="mb-3 font-display text-[clamp(32px,4vw,56px)] text-foreground">No favorites yet</h2>
-                        <p className="mb-8 max-w-md text-[16px] leading-normal text-muted-foreground">
+                        <h2 className="mb-3 font-display display-section text-foreground">No favorites yet</h2>
+                        <p className="mb-8 max-w-md text-body leading-normal text-muted-foreground">
                             Start saving your favorite tools and stacks to easily access them later.
                             {session?.user
                                 ? " Your favorites will be synced across all your devices."
@@ -267,11 +267,11 @@ export default function FavoritesPage() {
                             }
                         </p>
                         <div className="flex flex-wrap gap-1">
-                            <Button asChild className="h-11 rounded-none bg-vibe-electric px-6 text-[16px] font-semibold text-vibe-deep shadow-none hover:bg-vibe-electric/90">
+                            <Button asChild className="h-11 rounded-none bg-vibe-electric px-6 text-body font-semibold text-vibe-deep shadow-none hover:bg-vibe-electric/90">
                                 <Link href="/tools">Browse Tools</Link>
                             </Button>
-                            <Button asChild variant="secondary" className="h-11 rounded-none px-6 text-[16px] font-semibold">
-                                <Link href="/build">Find Stack</Link>
+                            <Button asChild variant="secondary" className="h-11 rounded-none px-6 text-body font-semibold">
+                                <Link href="/build">Find a stack</Link>
                             </Button>
                         </div>
                     </div>
@@ -283,7 +283,7 @@ export default function FavoritesPage() {
                         {/* Tools Section */}
                         {favoriteTools.length > 0 && (
                             <section>
-                                <h2 className="mb-6 font-display text-[clamp(32px,4vw,56px)] text-foreground">Tools ({favoriteTools.length})</h2>
+                                <h2 className="mb-6 font-display display-section text-foreground">Tools ({favoriteTools.length})</h2>
 
                                 <div className={viewMode === 'grid'
                                     ? "grid gap-1 md:grid-cols-2 lg:grid-cols-3"
@@ -309,14 +309,14 @@ export default function FavoritesPage() {
                                                                 })()}
                                                             </div>
                                                             <div className="min-w-0">
-                                                                <h3 className="truncate text-[16px] font-semibold transition-colors group-hover:text-vibe-link">
+                                                                <h3 className="truncate text-body font-semibold transition-colors group-hover:text-vibe-link">
                                                                     {tool.title}
                                                                 </h3>
-                                                                <p className="text-[14px] text-muted-foreground">{tool.category}</p>
+                                                                <p className="text-small text-muted-foreground">{tool.category}</p>
                                                             </div>
                                                         </Link>
                                                         <div className="flex items-center gap-2">
-                                                            <span className="shrink-0 text-[14px] font-semibold text-foreground">
+                                                            <span className="shrink-0 text-small font-semibold text-foreground">
                                                                 {tool.pricing}
                                                             </span>
                                                             <Button
@@ -341,7 +341,7 @@ export default function FavoritesPage() {
                         {/* Stacks Section */}
                         {favoriteStacks.length > 0 && (
                             <section>
-                                <h2 className="mb-6 font-display text-[clamp(32px,4vw,56px)] text-foreground">Stacks ({favoriteStacks.length})</h2>
+                                <h2 className="mb-6 font-display display-section text-foreground">Stacks ({favoriteStacks.length})</h2>
 
                                 <div className="grid gap-1 md:grid-cols-2">
                                     {favoriteStacks.map((item) => {
@@ -358,10 +358,10 @@ export default function FavoritesPage() {
                                                             {stack.name.charAt(0)}
                                                         </div>
                                                         <div className="min-w-0">
-                                                            <h3 className="truncate text-[16px] font-semibold transition-colors group-hover:text-vibe-link">
+                                                            <h3 className="truncate text-body font-semibold transition-colors group-hover:text-vibe-link">
                                                                 {stack.name}
                                                             </h3>
-                                                            <p className="mt-1 text-[14px] font-semibold text-muted-foreground">
+                                                            <p className="mt-1 text-small font-semibold text-muted-foreground">
                                                                 {freeCount === null
                                                                     ? `${stack.tools.length} tools`
                                                                     : freePlanLabel(freeCount, stack.tools.length)}
@@ -378,7 +378,7 @@ export default function FavoritesPage() {
                                                         <Trash2 aria-hidden="true" className="h-4 w-4" />
                                                     </Button>
                                                 </div>
-                                                <p className="mt-3 line-clamp-2 text-[16px] leading-normal text-muted-foreground">
+                                                <p className="mt-3 line-clamp-2 text-body leading-normal text-muted-foreground">
                                                     {stack.description}
                                                 </p>
                                             </div>
@@ -391,15 +391,15 @@ export default function FavoritesPage() {
                         {/* No Results */}
                         {favorites.length > 0 && filteredFavorites.length === 0 && (
                             <div className="bg-card p-8 md:p-12">
-                                <h3 className="mb-2 text-[24px] font-semibold">No matches found</h3>
-                                <p className="mb-6 text-[16px] text-muted-foreground">
+                                <h3 className="mb-2 text-heading font-semibold">No matches found</h3>
+                                <p className="mb-6 text-body text-muted-foreground">
                                     Try adjusting your search or filters
                                 </p>
                                 <Button variant="secondary" onClick={() => {
                                     setSearchQuery('');
                                     setSelectedCategory('all');
-                                }} className="h-11 rounded-none px-6 text-[16px] font-semibold">
-                                    Clear Filters
+                                }} className="h-11 rounded-none px-6 text-body font-semibold">
+                                    Clear filters
                                 </Button>
                             </div>
                         )}
@@ -422,10 +422,10 @@ export default function FavoritesPage() {
                     }}
                 >
                     <DialogHeader>
-                        <DialogTitle className="font-display text-3xl uppercase leading-[0.9] tracking-[-0.005em]">
+                        <DialogTitle className="font-display text-3xl">
                             Remove all favorites?
                         </DialogTitle>
-                        <DialogDescription className="text-[16px] leading-normal">
+                        <DialogDescription className="text-body leading-normal">
                             This removes {favorites.length} saved {favorites.length === 1 ? 'item' : 'items'} from your favorites.
                             {session?.user ? " Saved tools are also removed from your account." : ""} This cannot be undone.
                         </DialogDescription>
@@ -436,14 +436,14 @@ export default function FavoritesPage() {
                             variant="secondary"
                             onClick={() => setConfirmClearOpen(false)}
                             disabled={isClearing}
-                            className="h-11 rounded-none px-6 text-[16px] font-semibold"
+                            className="h-11 rounded-none px-6 text-body font-semibold"
                         >
                             Cancel
                         </Button>
                         <Button
                             onClick={confirmClearAll}
                             disabled={isClearing}
-                            className="h-11 rounded-none bg-vibe-electric px-6 text-[16px] font-semibold text-vibe-deep shadow-none hover:bg-vibe-electric/90"
+                            className="h-11 rounded-none bg-vibe-electric px-6 text-body font-semibold text-vibe-deep shadow-none hover:bg-vibe-electric/90"
                         >
                             {isClearing ? "Removing..." : `Remove ${favorites.length === 1 ? 'item' : `all ${favorites.length}`}`}
                         </Button>

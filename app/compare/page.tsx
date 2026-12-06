@@ -157,16 +157,16 @@ export default async function ComparePage() {
             <section className="relative pt-24">
                 <Container size="default">
                     <div className="max-w-4xl">
-                        <h1 className="mb-8 font-display text-[clamp(40px,6vw,96px)] text-balance text-foreground">
+                        <h1 className="mb-8 font-display display-page text-balance text-foreground">
                             Compare AI tools side by side
                         </h1>
-                        <p className="mb-5 text-[18px] leading-normal text-foreground sm:text-[20px]">
+                        <p className="mb-5 text-lead leading-normal text-foreground sm:text-title">
                             Every comparison here puts two tools from the same category next to
                             each other: what they do, what they cost, what they are bad at, and a
                             plain verdict on which one fits which kind of work.
                         </p>
                         {comparisons.length > 0 && (
-                            <p className="max-w-3xl text-[16px] leading-normal text-muted-foreground">
+                            <p className="max-w-3xl text-body leading-normal text-muted-foreground">
                                 There are {comparisons.length} published comparisons, drawn from the{" "}
                                 <Link href="/tools" className="font-semibold text-vibe-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link">
                                     {tools.length} tools in the directory
@@ -190,20 +190,20 @@ export default async function ComparePage() {
 
             <Container size="default">
                 <section className="pt-16">
-                    <h2 className="mb-4 font-display text-[clamp(32px,4vw,56px)] text-foreground">
+                    <h2 className="mb-4 font-display display-section text-foreground">
                         What every comparison covers
                     </h2>
-                    <p className="mb-8 max-w-3xl text-[16px] leading-normal text-muted-foreground">
+                    <p className="mb-8 max-w-3xl text-body leading-normal text-muted-foreground">
                         The pages follow the same structure, so you can skim two of them and know
                         you are looking at the same things in the same order.
                     </p>
                     <dl className="grid gap-1 sm:grid-cols-2">
                         {COMPARISON_SECTIONS.map((section) => (
                             <div key={section.title} className="bg-card p-5">
-                                <dt className="mb-1 text-[16px] font-semibold text-foreground">
+                                <dt className="mb-1 text-body font-semibold text-foreground">
                                     {section.title}
                                 </dt>
-                                <dd className="text-[16px] leading-normal text-muted-foreground">
+                                <dd className="text-body leading-normal text-muted-foreground">
                                     {section.body}
                                 </dd>
                             </div>
@@ -212,10 +212,10 @@ export default async function ComparePage() {
                 </section>
 
                 <section className="mt-16">
-                    <h2 className="mb-6 font-display text-[clamp(32px,4vw,56px)] text-foreground">
+                    <h2 className="mb-6 font-display display-section text-foreground">
                         How to read one of these
                     </h2>
-                    <div className="max-w-3xl space-y-4 text-[16px] leading-normal text-muted-foreground">
+                    <div className="max-w-3xl space-y-4 text-body leading-normal text-muted-foreground">
                         <p>
                             Start at the verdict. It names the situation each tool is the right
                             answer for, which is usually enough to rule one of them out in a
@@ -241,14 +241,14 @@ export default async function ComparePage() {
 
                 {faqs.length > 0 && (
                     <section className="mt-16">
-                        <h2 className="mb-8 font-display text-[clamp(32px,4vw,56px)] text-foreground">
+                        <h2 className="mb-8 font-display display-section text-foreground">
                             Questions about these comparisons
                         </h2>
                         <div className="grid max-w-5xl gap-1 sm:grid-cols-2">
                             {faqs.map((f) => (
                                 <div key={f.q} className="bg-card p-6">
-                                    <h3 className="mb-2 text-[18px] font-semibold text-foreground">{f.q}</h3>
-                                    <p className="text-[16px] leading-normal text-muted-foreground">{f.a}</p>
+                                    <h3 className="mb-2 text-lead font-semibold text-foreground">{f.q}</h3>
+                                    <p className="text-body leading-normal text-muted-foreground">{f.a}</p>
                                 </div>
                             ))}
                         </div>

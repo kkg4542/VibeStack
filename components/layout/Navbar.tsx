@@ -38,7 +38,7 @@ export function Navbar() {
                                 aria-current={pathname === '/build' ? 'page' : undefined}
                                 className="inline-flex h-8 items-center rounded-md bg-vibe-electric px-3 text-sm font-semibold text-vibe-deep transition-colors hover:bg-vibe-electric/90 motion-reduce:transition-none"
                             >
-                                Find Stack
+                                Find a stack
                             </Link>
                             <Link
                                 id="nav-link-tools"

@@ -108,7 +108,7 @@ export default async function ToolsPage() {
             <section className="relative pt-24">
                 <Container size="default">
                     <div>
-                        <p className="mb-6 text-[16px] font-semibold text-vibe-link">
+                        <p className="mb-6 text-body font-semibold text-vibe-link">
                             {tools.length} tools, vetted for real work
                         </p>
 
@@ -116,13 +116,13 @@ export default async function ToolsPage() {
                             The AI tools directory for people who ship
                         </h1>
 
-                        <p className="mb-6 max-w-3xl text-[18px] leading-normal text-foreground sm:text-[20px]">
+                        <p className="mb-6 max-w-3xl text-lead leading-normal text-foreground sm:text-title">
                             Skip the hype. We test, tag, and track AI products by real workflow
                             impact, not buzz — so you can compare by category, pricing, and
                             outcome and build a stack that actually saves time.
                         </p>
 
-                        <div className="mb-10 max-w-3xl space-y-4 text-[16px] leading-normal text-muted-foreground">
+                        <div className="mb-10 max-w-3xl space-y-4 text-body leading-normal text-muted-foreground">
                             <p>
                                 {tools.length} tools are listed across {categories.length}{" "}
                                 categories. Each one has its own page covering what it does, the
@@ -144,16 +144,16 @@ export default async function ToolsPage() {
                             </p>
                         </div>
 
-                        <p className="mb-3 text-[16px] font-semibold text-foreground">Browse by category</p>
+                        <p className="mb-3 text-body font-semibold text-foreground">Browse by category</p>
                         <ul className="mb-4 flex flex-wrap gap-1">
                             {categories.map((c) => (
                                 <li key={c.slug}>
                                     <Link
                                         href={`/categories/${c.slug}`}
-                                        className="group inline-flex items-baseline gap-2 rounded-none bg-card px-4 py-2.5 text-[16px] font-semibold text-foreground transition-colors duration-150 hover:bg-vibe-electric hover:text-vibe-deep focus-visible:bg-vibe-electric focus-visible:text-vibe-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none"
+                                        className="group inline-flex items-baseline gap-2 rounded-none bg-card px-4 py-2.5 text-body font-semibold text-foreground transition-colors duration-150 hover:bg-vibe-electric hover:text-vibe-deep focus-visible:bg-vibe-electric focus-visible:text-vibe-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none"
                                     >
                                         {c.category}
-                                        <span className="text-[14px] tabular-nums text-muted-foreground group-hover:text-vibe-deep group-focus-visible:text-vibe-deep">{c.count}</span>
+                                        <span className="text-small text-muted-foreground group-hover:text-vibe-deep group-focus-visible:text-vibe-deep">{c.count}</span>
                                     </Link>
                                 </li>
                             ))}

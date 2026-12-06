@@ -22,17 +22,26 @@ export function SponsorshipPlanCard({ plan, selectedPlan, setSelectedPlan }: Spo
 
     return (
         <div
+            role="radio"
+            aria-checked={isSelected}
+            tabIndex={0}
             onClick={() => setSelectedPlan(plan.name as "Standard" | "Premium")}
+            onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedPlan(plan.name as "Standard" | "Premium");
+                }
+            }}
             className={cn(
-                "relative flex flex-col p-6 cursor-pointer transition-colors duration-200",
+                "relative flex flex-col p-6 cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link",
                 isSelected
                     ? "bg-accent outline-2 -outline-offset-2 outline-vibe-electric"
                     : "bg-secondary hover:bg-accent"
             )}
         >
             {plan.isPremium && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-vibe-electric text-vibe-deep text-[13px] font-bold px-3 py-1 uppercase tracking-wider">
-                    Most Popular
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-vibe-electric text-vibe-deep text-caption font-bold px-3 py-1">
+                    Most popular
                 </div>
             )}
 
@@ -44,7 +53,7 @@ export function SponsorshipPlanCard({ plan, selectedPlan, setSelectedPlan }: Spo
             </div>
 
             <div className="mb-4">
-                <div className="font-display text-5xl font-extrabold uppercase leading-none text-foreground">
+                <div className="font-display text-5xl leading-none text-foreground">
                     {plan.price}
                     {plan.price !== "Custom" && (
                         <span className="font-sans text-sm font-normal normal-case text-muted-foreground ml-1">/mo</span>

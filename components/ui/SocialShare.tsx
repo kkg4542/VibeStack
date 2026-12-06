@@ -97,7 +97,7 @@ export function SocialShare({ toolSlug, toolName, url, label = "Share this tool"
           ) : (
             <>
               <Link2 className="h-4 w-4" />
-              Copy Link
+              Copy link
             </>
           )}
         </Button>

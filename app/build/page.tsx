@@ -8,18 +8,19 @@ import { WhyStacksMatter } from "./components/WhyStacksMatter";
 import { CTASection } from "./components/CTASection";
 import { QuizInterface } from "./components/QuizInterface";
 import { Container } from "@/components/primitives/Container";
+import { smoothScrollTo } from "@/lib/smooth-scroll";
 
 export default function BuildPage() {
   const [showQuiz, setShowQuiz] = useState(false);
 
   const startQuiz = () => {
     setShowQuiz(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    smoothScrollTo(0);
   };
 
   const handleRestart = () => {
     setShowQuiz(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    smoothScrollTo(0);
   };
 
   if (showQuiz) {

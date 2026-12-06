@@ -37,15 +37,15 @@ export function ToolHero({ tool }: { tool: any }) {
           {tool.review && (
             <p className="flex items-baseline gap-1.5">
               <Star aria-hidden="true" className="h-5 w-5 self-center fill-current text-vibe-link" />
-              <span className="font-display text-[40px] leading-[0.88] tabular-nums">{tool.review.rating}</span>
-              <span className="text-[15px] text-muted-foreground">/ 5</span>
+              <span className="font-display text-[40px]">{tool.review.rating}</span>
+              <span className="text-body text-muted-foreground">/ 5</span>
             </p>
           )}
         </div>
 
         <div className="w-full min-w-0 flex-1 self-stretch">
           {/* Tags: flat squares and plain text, no tinted pills */}
-          <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[15px]">
+          <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-body">
             <span className="bg-background px-3 py-1.5 font-semibold text-foreground">{tool.category}</span>
             <span className="bg-vibe-electric px-3 py-1.5 font-semibold text-vibe-deep">{tool.pricing}</span>
             <span className="inline-flex items-center gap-1.5 text-muted-foreground">
@@ -61,12 +61,12 @@ export function ToolHero({ tool }: { tool: any }) {
           </div>
 
           {/* Title */}
-          <h1 className="mb-6 font-display text-[clamp(40px,6vw,96px)] uppercase leading-[0.88] tracking-[-0.005em] text-foreground text-balance wrap-break-word">
+          <h1 className="mb-6 font-display display-page text-foreground text-balance wrap-break-word">
             {tool.title}
           </h1>
 
           {/* Description */}
-          <p className="mb-8 max-w-3xl text-[18px] leading-normal text-muted-foreground md:text-[20px]">
+          <p className="mb-8 max-w-3xl text-lead leading-normal text-muted-foreground md:text-title">
             {tool.description}
           </p>
 
@@ -74,8 +74,8 @@ export function ToolHero({ tool }: { tool: any }) {
           <dl className="mb-8 grid max-w-3xl grid-cols-1 gap-1 sm:grid-cols-3">
             {stats.map((stat) => (
               <div key={stat.label} className="flex min-w-0 flex-col-reverse gap-1 bg-background px-4 py-3">
-                <dt className="text-[14px] text-muted-foreground">{stat.label}</dt>
-                <dd className="truncate text-[18px] font-semibold text-foreground">{stat.value}</dd>
+                <dt className="text-small text-muted-foreground">{stat.label}</dt>
+                <dd className="truncate text-lead font-semibold text-foreground">{stat.value}</dd>
               </div>
             ))}
           </dl>
@@ -87,9 +87,9 @@ export function ToolHero({ tool }: { tool: any }) {
               toolSlug={tool.slug}
               toolName={tool.title}
               pricing={tool.pricing}
-              className="h-12 rounded-none px-8 text-[16px] font-semibold"
+              className="h-12 rounded-none px-8 text-body font-semibold"
             >
-              Visit Website
+              Visit website
             </AffiliateLink>
             <div className="flex flex-wrap gap-3">
               <SocialShare
@@ -100,7 +100,7 @@ export function ToolHero({ tool }: { tool: any }) {
               <SaveToolButton slug={tool.slug} title={tool.title} />
               <Button
                 variant="secondary"
-                className="h-12 rounded-none bg-background px-6 text-[16px] text-foreground hover:bg-accent"
+                className="h-12 rounded-none bg-background px-6 text-body text-foreground hover:bg-accent"
                 asChild
               >
                 <Link href={`/compare?tools=${tool.slug}`}>

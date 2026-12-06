@@ -10,7 +10,7 @@ interface BuildPageHeroProps {
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link";
 const squareButton = cn(
-  "inline-flex h-14 items-center justify-center gap-2 rounded-none px-8 text-[18px] font-semibold transition-colors",
+  "inline-flex h-14 items-center justify-center gap-2 rounded-none px-8 text-lead font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100",
   focusRing
 );
 
@@ -22,13 +22,13 @@ const squareButton = cn(
 export function BuildPageHero({ onStartQuiz }: BuildPageHeroProps) {
   return (
     <div className="py-16 md:py-24">
-      <p className="mb-6 text-[16px] font-semibold text-vibe-link">AI Stack Finder</p>
+      <p className="mb-6 text-body font-semibold text-vibe-link">Stack Finder</p>
 
-      <h1 className="font-display mb-6 max-w-4xl text-[clamp(40px,6vw,96px)] leading-[0.88] text-balance text-foreground">
+      <h1 className="font-display mb-6 max-w-4xl display-page text-balance text-foreground">
         Find Your Vibe Stack
       </h1>
 
-      <p className="mb-10 max-w-2xl text-[20px] leading-normal text-muted-foreground">
+      <p className="mb-10 max-w-2xl text-title leading-normal text-muted-foreground">
         Answer a few questions and get a personalized AI tool stack curated for your workflow,
         experience level, and budget.
       </p>
@@ -37,17 +37,17 @@ export function BuildPageHero({ onStartQuiz }: BuildPageHeroProps) {
         <button
           type="button"
           onClick={onStartQuiz}
-          className={cn(squareButton, "group bg-vibe-electric text-vibe-deep hover:bg-[#e8401a]")}
+          className={cn(squareButton, "group bg-vibe-electric text-vibe-deep hover:bg-vibe-electric-hover")}
         >
-          Start Quiz
+          Start quiz
           <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
         </button>
         <Link href="/tools" className={cn(squareButton, "bg-secondary text-foreground hover:bg-muted")}>
-          Browse All Tools
+          Browse all tools
         </Link>
       </div>
 
-      <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-[16px] text-muted-foreground">
+      <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-body text-muted-foreground">
         {["A few quick questions", "100% Free", "Personalized Results"].map((item) => (
           <li key={item} className="flex items-center gap-2">
             <Check className="h-4 w-4 text-vibe-link" aria-hidden="true" />

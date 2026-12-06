@@ -135,7 +135,7 @@ export function ExitIntentPopup({ toolSlug, toolName }: ExitIntentPopupProps) {
           <>
             <div className="mb-6 text-center">
               <Newspaper className="mx-auto mb-4 h-8 w-8 text-vibe-link" aria-hidden="true" />
-              <DialogTitle className="mb-3 font-display text-4xl uppercase leading-[0.88] tracking-[-0.005em]">
+              <DialogTitle className="mb-3 font-display text-4xl">
                 Before You Go
               </DialogTitle>
               <DialogDescription className="text-base text-muted-foreground">
@@ -167,10 +167,10 @@ export function ExitIntentPopup({ toolSlug, toolName }: ExitIntentPopupProps) {
               </Button>
               <div aria-live="assertive">
                 {errorMessage && (
-                  <p className="text-center text-[14px] font-semibold text-destructive">{errorMessage}</p>
+                  <p className="text-center text-small font-semibold text-destructive">{errorMessage}</p>
                 )}
               </div>
-              <p className="text-center text-[13px] text-muted-foreground">
+              <p className="text-center text-caption text-muted-foreground">
                 No spam. Unsubscribe anytime.
               </p>
             </form>
@@ -178,14 +178,14 @@ export function ExitIntentPopup({ toolSlug, toolName }: ExitIntentPopupProps) {
         ) : (
           <div className="py-4 text-center">
             <Check className="mx-auto mb-4 h-8 w-8 text-vibe-link" aria-hidden="true" />
-            <DialogTitle className="mb-3 font-display text-4xl uppercase leading-[0.88] tracking-[-0.005em]">
+            <DialogTitle className="mb-3 font-display text-4xl">
               {successMessage}
             </DialogTitle>
             <DialogDescription className="mb-4 text-base text-muted-foreground">
               You&apos;ll get the weekly VibeStack newsletter.
             </DialogDescription>
             <Button onClick={() => setIsVisible(false)} variant="outline" className="rounded-none">
-              Continue Browsing
+              Continue browsing
             </Button>
           </div>
         )}

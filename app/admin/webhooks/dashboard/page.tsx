@@ -182,7 +182,7 @@ export default function WebhookDashboard() {
                                     </p>
                                     {failure.error && (
                                         <Alert variant="destructive" className="mt-2">
-                                            <AlertDescription /* taste-skill-ignore: raw error payload */ className="text-[13px] font-mono">
+                                            <AlertDescription /* taste-skill-ignore: raw error payload */ className="text-caption font-mono">
                                                 {failure.error}
                                             </AlertDescription>
                                         </Alert>

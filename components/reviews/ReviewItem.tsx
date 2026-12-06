@@ -25,7 +25,7 @@ export function ReviewItem({ review }: ReviewItemProps) {
                     </Avatar>
                     <div>
                         <p className="text-base font-semibold text-foreground">{review.user.name || "Anonymous"}</p>
-                        <p className="text-[14px] text-muted-foreground">
+                        <p className="text-small text-muted-foreground">
                             {new Date(review.createdAt).toLocaleDateString()}
                         </p>
                     </div>

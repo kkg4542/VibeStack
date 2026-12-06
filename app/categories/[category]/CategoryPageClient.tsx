@@ -38,7 +38,7 @@ const categoryInfo: Record<string, {
     },
     Productivity: {
         icon: Zap,
-        description: "Boost your workflow with AI writing assistants, note-taking, and automation tools.",
+        description: "AI writing assistants, note-taking and automation tools.",
         features: ["Writing assistance", "Note organization", "Workflow automation", "Time management"]
     },
     Assistance: {
@@ -48,7 +48,7 @@ const categoryInfo: Record<string, {
     },
     Design: {
         icon: Palette,
-        description: "Create stunning visuals with AI-powered design, image generation, and creative tools.",
+        description: "AI image generation, UI design and video tools.",
         features: ["Image generation", "UI/UX design", "Video editing", "Brand creation"]
     },
     Other: {
@@ -71,37 +71,37 @@ export function CategoryPageClient({ category, tools: categoryTools }: CategoryP
                 <div className="mb-8">
                     <Link
                         href="/tools"
-                        className="inline-flex items-center gap-2 text-[16px] font-semibold text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none"
+                        className="inline-flex items-center gap-2 text-body font-semibold text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none"
                     >
                         <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-                        Back to All Tools
+                        Back to all tools
                     </Link>
                 </div>
 
                 {/* Hero Section */}
                 <div className="mb-16">
-                    <p className="mb-6 flex items-center gap-2 text-[16px] font-semibold text-vibe-link">
+                    <p className="mb-6 flex items-center gap-2 text-body font-semibold text-vibe-link">
                         <Icon aria-hidden="true" className="h-5 w-5" />
                         <span>{categoryTools.length} Tools Available</span>
                     </p>
 
-                    <h1 className="mb-8 font-display text-[clamp(40px,6vw,96px)] text-balance text-foreground">
+                    <h1 className="mb-8 font-display display-page text-balance text-foreground">
                         {category} AI Tools
                     </h1>
 
-                    <p className="mb-10 max-w-2xl text-[18px] leading-normal text-muted-foreground sm:text-[20px]">
+                    <p className="mb-10 max-w-2xl text-lead leading-normal text-muted-foreground sm:text-title">
                         {info.description}
                     </p>
 
                     {/* Stats */}
                     <dl className="grid max-w-xl grid-cols-2 gap-1">
                         <div className="flex flex-col-reverse bg-card px-4 py-4 sm:px-6">
-                            <dt className="mt-2 text-[16px] text-muted-foreground">Tools</dt>
-                            <dd className="font-display text-[clamp(32px,4vw,56px)] tabular-nums text-foreground">{categoryTools.length}</dd>
+                            <dt className="mt-2 text-body text-muted-foreground">Tools</dt>
+                            <dd className="font-display display-section text-foreground">{categoryTools.length}</dd>
                         </div>
                         <div className="flex flex-col-reverse bg-card px-4 py-4 sm:px-6">
-                            <dt className="mt-2 text-[16px] text-muted-foreground">Free Options</dt>
-                            <dd className="font-display text-[clamp(32px,4vw,56px)] tabular-nums text-foreground">{freeCount}</dd>
+                            <dt className="mt-2 text-body text-muted-foreground">Free Options</dt>
+                            <dd className="font-display display-section text-foreground">{freeCount}</dd>
                         </div>
                     </dl>
                 </div>
@@ -112,7 +112,7 @@ export function CategoryPageClient({ category, tools: categoryTools }: CategoryP
                         {info.features.map((feature) => (
                             <li
                                 key={feature}
-                                className="bg-secondary px-4 py-2 text-[16px] text-foreground"
+                                className="bg-secondary px-4 py-2 text-body text-foreground"
                             >
                                 {feature}
                             </li>
@@ -123,8 +123,8 @@ export function CategoryPageClient({ category, tools: categoryTools }: CategoryP
                 {/* Tools Grid */}
                 <div>
                     <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
-                        <h2 className="font-display text-[clamp(32px,4vw,56px)] text-foreground">Available Tools</h2>
-                        <span className="text-[16px] font-semibold tabular-nums text-muted-foreground">{categoryTools.length} tools</span>
+                        <h2 className="font-display display-section text-foreground">Available Tools</h2>
+                        <span className="text-body font-semibold text-muted-foreground">{categoryTools.length} tools</span>
                     </div>
 
                     <div className="grid grid-cols-1 gap-1 md:grid-cols-2 lg:grid-cols-3">
@@ -143,19 +143,19 @@ export function CategoryPageClient({ category, tools: categoryTools }: CategoryP
                                                     return <ToolIcon className="h-6 w-6" />;
                                                 })()}
                                             </div>
-                                            <span className="text-[14px] text-muted-foreground">
+                                            <span className="text-small text-muted-foreground">
                                                 {tool.category}
                                             </span>
                                         </div>
-                                        <h3 className="text-[20px] font-semibold text-foreground group-hover:text-vibe-link">
+                                        <h3 className="text-title font-semibold text-foreground group-hover:text-vibe-link">
                                             {tool.title}
                                         </h3>
-                                        <p className="mt-2 line-clamp-2 text-[16px] leading-normal text-muted-foreground">
+                                        <p className="mt-2 line-clamp-2 text-body leading-normal text-muted-foreground">
                                             {tool.description}
                                         </p>
 
                                         <div className="mt-auto flex items-center justify-between pt-6">
-                                            <span className="text-[14px] font-semibold text-foreground">
+                                            <span className="text-small font-semibold text-foreground">
                                                 {tool.pricing}
                                             </span>
                                             <CompareButton toolSlug={tool.slug} toolTitle={tool.title} />
@@ -169,8 +169,8 @@ export function CategoryPageClient({ category, tools: categoryTools }: CategoryP
 
                 {/* Related Categories */}
                 <div className="mt-16 bg-foreground p-8 text-background md:p-12">
-                    <h3 className="mb-2 text-[24px] font-semibold">Explore Other Categories</h3>
-                    <p className="mb-6 text-[16px] text-background/80">
+                    <h3 className="mb-2 text-heading font-semibold">Explore Other Categories</h3>
+                    <p className="mb-6 text-body text-background/80">
                         Discover more AI tools across different categories
                     </p>
                     <div className="flex flex-wrap gap-1">
@@ -182,7 +182,7 @@ export function CategoryPageClient({ category, tools: categoryTools }: CategoryP
                                     <Link
                                         key={cat}
                                         href={`/categories/${cat.toLowerCase()}`}
-                                        className="inline-flex items-center gap-2 bg-background px-4 py-2.5 text-[16px] font-semibold text-foreground transition-colors duration-150 hover:bg-vibe-electric hover:text-vibe-deep focus-visible:bg-vibe-electric focus-visible:text-vibe-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-electric motion-reduce:transition-none"
+                                        className="inline-flex items-center gap-2 bg-background px-4 py-2.5 text-body font-semibold text-foreground transition-colors duration-150 hover:bg-vibe-electric hover:text-vibe-deep focus-visible:bg-vibe-electric focus-visible:text-vibe-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-electric motion-reduce:transition-none"
                                     >
                                         <CatIcon aria-hidden="true" className="h-4 w-4" />
                                         {cat}

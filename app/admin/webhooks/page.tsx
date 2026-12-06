@@ -37,7 +37,7 @@ function RetryBanner({ retry, type }: { retry?: string; type?: string }) {
     return (
       <div
         role="status"
-        className="bg-card px-4 py-3 text-[15px] text-success"
+        className="bg-card px-4 py-3 text-body text-success"
       >
         <span className="font-medium">Replayed {label}.</span> The handler ran and
         the event is recorded as processed.
@@ -49,7 +49,7 @@ function RetryBanner({ retry, type }: { retry?: string; type?: string }) {
     return (
       <div
         role="status"
-        className="bg-card px-4 py-3 text-[15px] text-warning"
+        className="bg-card px-4 py-3 text-body text-warning"
       >
         <span className="font-medium">Nothing changed.</span> There is no handler
         for {label}, so the replay applied nothing. The event is recorded as

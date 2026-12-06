@@ -79,7 +79,7 @@ export function SponsorshipModal({ trigger }: SponsorshipModalProps = {}) {
             </DialogTrigger>
             <DialogContent className="sm:max-w-3xl bg-popover p-0 overflow-hidden gap-0">
                 <DialogHeader className="p-6 pb-2 text-center">
-                    <DialogTitle className="flex items-center justify-center gap-2 font-display text-3xl font-extrabold uppercase">
+                    <DialogTitle className="flex items-center justify-center gap-2 font-display text-3xl">
                         <Sparkles aria-hidden="true" className="h-6 w-6 text-vibe-link" />
                         Get Featured on VibeStack
                     </DialogTitle>
@@ -88,7 +88,7 @@ export function SponsorshipModal({ trigger }: SponsorshipModalProps = {}) {
                     </p>
                 </DialogHeader>
 
-                <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div role="radiogroup" aria-label="Sponsorship plan" className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
                     {plans.map((plan) => (
                         <SponsorshipPlanCard
                             key={plan.name}
@@ -137,7 +137,7 @@ export function SponsorshipModal({ trigger }: SponsorshipModalProps = {}) {
                     >
                         {`Contact us about ${currentPlan.name}`}
                     </Button>
-                    <p className="text-[13px] text-muted-foreground flex items-center justify-center gap-2">
+                    <p className="text-caption text-muted-foreground flex items-center justify-center gap-2">
                         <span className="flex h-1.5 w-1.5 bg-vibe-electric"></span>
                         We&apos;ll reply within 1 business day with availability &amp; next steps.
                     </p>

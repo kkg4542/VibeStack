@@ -22,7 +22,7 @@ export default function LinksPage() {
         <div lang="ko" className="min-h-svh break-keep bg-background pb-20 pt-28">
             <Container size="xs">
                 <h1 className="mb-3 text-[30px] font-extrabold leading-snug">vibestack.ai 정리본</h1>
-                <p className="mb-10 text-[17px] leading-relaxed text-muted-foreground">
+                <p className="mb-10 text-lead leading-relaxed text-muted-foreground">
                     릴스에서 말씀드린 내용을 글로 정리해 두었어요. 보신 릴스를 눌러 주세요.
                 </p>
                 <ul className="space-y-3">
@@ -44,15 +44,15 @@ export default function LinksPage() {
                                         />
                                     </div>
                                     <div className="min-w-0">
-                                        <p className="text-[17px] font-bold leading-snug text-foreground">{post.title}</p>
-                                        <p className="mt-1 text-[14px] text-muted-foreground">{post.date}</p>
+                                        <p className="text-lead font-bold leading-snug text-foreground">{post.title}</p>
+                                        <p className="mt-1 text-small text-muted-foreground">{post.date}</p>
                                     </div>
                                 </Link>
                             </li>
                         );
                     })}
                 </ul>
-                <p className="mt-10 text-[15px] text-muted-foreground">
+                <p className="mt-10 text-body text-muted-foreground">
                     <a
                         href="https://www.instagram.com/vibestack.ai/"
                         target="_blank"

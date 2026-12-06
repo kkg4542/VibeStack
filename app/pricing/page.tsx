@@ -91,7 +91,7 @@ const TRACKS: Track[] = [
   },
 ];
 
-const H2 = "font-display text-balance text-[clamp(32px,4vw,56px)] uppercase leading-[0.9] tracking-[-0.005em] text-foreground";
+const H2 = "font-display text-balance display-section text-foreground";
 
 export default function PricingPage() {
   return (
@@ -99,11 +99,11 @@ export default function PricingPage() {
       <Section spacing="default" containerSize="default">
         {/* Header */}
         <div className="mb-20">
-          <p className="mb-5 text-[16px] font-semibold text-vibe-link">Pricing</p>
-          <h1 className="mb-6 max-w-[14ch] font-display text-balance text-[clamp(40px,6vw,96px)] uppercase leading-[0.88] tracking-[-0.005em] text-foreground">
+          <p className="mb-5 text-body font-semibold text-vibe-link">Pricing</p>
+          <h1 className="mb-6 max-w-[14ch] font-display text-balance display-page text-foreground">
             Three ways to work with us
           </h1>
-          <p className="max-w-[60ch] text-[18px] leading-normal text-muted-foreground">
+          <p className="max-w-[60ch] text-lead leading-normal text-muted-foreground">
             Submit your tool, sponsor the directory, or hire us to build your AI
             workflow. Same team, different commitments.
           </p>
@@ -117,14 +117,14 @@ export default function PricingPage() {
               <section key={track.id} id={track.id}>
                 {/* Track header */}
                 <div className="mb-10">
-                  <p className="mb-3 flex items-center gap-2 text-[16px] font-semibold text-muted-foreground">
+                  <p className="mb-3 flex items-center gap-2 text-body font-semibold text-muted-foreground">
                     <Icon aria-hidden="true" className="h-5 w-5 text-vibe-link" />
                     {track.badge}
                   </p>
                   <h2 className={`${H2} mb-3`}>
                     {track.title}
                   </h2>
-                  <p className="max-w-[60ch] text-[17px] leading-normal text-muted-foreground">
+                  <p className="max-w-[60ch] text-lead leading-normal text-muted-foreground">
                     {track.subtitle}
                   </p>
                 </div>
@@ -149,27 +149,27 @@ export default function PricingPage() {
                       }`}
                     >
                       <div className="mb-6">
-                        <div className={`mb-3 text-[16px] font-semibold ${plan.highlight ? "text-background/75" : "text-muted-foreground"}`}>
+                        <div className={`mb-3 text-body font-semibold ${plan.highlight ? "text-background/75" : "text-muted-foreground"}`}>
                           {plan.name}
                         </div>
                         <div className="flex items-baseline gap-1">
-                          <span className="font-display text-[56px] uppercase leading-none">
+                          <span className="font-display text-[56px] leading-none">
                             {plan.price}
                           </span>
                           {plan.period && (
-                            <span className={`text-[15px] ${plan.highlight ? "text-background/75" : "text-muted-foreground"}`}>
+                            <span className={`text-body ${plan.highlight ? "text-background/75" : "text-muted-foreground"}`}>
                               {plan.period}
                             </span>
                           )}
                         </div>
-                        <p className={`mt-3 min-h-[40px] text-[16px] ${plan.highlight ? "text-background/80" : "text-muted-foreground"}`}>
+                        <p className={`mt-3 min-h-[40px] text-body ${plan.highlight ? "text-background/80" : "text-muted-foreground"}`}>
                           {plan.description}
                         </p>
                       </div>
 
                       <ul className="mb-8 flex-1 space-y-2.5">
                         {plan.features.map((f) => (
-                          <li key={f} className="flex items-start gap-2 text-[16px]">
+                          <li key={f} className="flex items-start gap-2 text-body">
                             <Check aria-hidden="true" className={`mt-1 h-4 w-4 shrink-0 ${plan.highlight ? "text-vibe-electric" : "text-vibe-link"}`} />
                             <span>{f}</span>
                           </li>
@@ -179,7 +179,7 @@ export default function PricingPage() {
                       <Button
                         asChild
                         variant={plan.highlight ? "default" : "secondary"}
-                        className={`h-11 w-full rounded-none text-[16px] font-semibold ${plan.highlight ? "" : "bg-background hover:bg-accent"}`}
+                        className={`h-11 w-full rounded-none text-body font-semibold ${plan.highlight ? "" : "bg-background hover:bg-accent"}`}
                       >
                         <Link href={plan.cta.href}>
                           {plan.cta.label}
@@ -196,16 +196,16 @@ export default function PricingPage() {
 
         {/* Footer CTA: the accent field */}
         <div className="mt-24 bg-vibe-electric p-8 text-vibe-deep sm:p-12">
-          <h2 className="mb-3 font-display text-balance text-[clamp(32px,4vw,56px)] uppercase leading-[0.9] tracking-[-0.005em]">
+          <h2 className="mb-3 font-display text-balance display-section">
             Not sure which fits?
           </h2>
-          <p className="mb-8 max-w-[60ch] text-[18px] leading-normal">
+          <p className="mb-8 max-w-[60ch] text-lead leading-normal">
             Drop us a line. We&apos;ll point you to the right one (or build
             something custom).
           </p>
           <Link
             href="mailto:hello@usevibestack.com"
-            className="group inline-flex h-12 items-center gap-2 bg-vibe-deep px-7 text-[16px] font-semibold text-[#eff0f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-deep"
+            className="group inline-flex h-12 items-center gap-2 bg-vibe-deep px-7 text-body font-semibold text-vibe-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-deep transition-transform duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
           >
             hello@usevibestack.com
             <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />

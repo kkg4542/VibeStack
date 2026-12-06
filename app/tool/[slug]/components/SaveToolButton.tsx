@@ -44,7 +44,7 @@ export function SaveToolButton({ slug, title }: { slug: string; title: string })
         aria-pressed={saved}
         disabled={isLoading || pending}
         className={cn(
-          "h-12 rounded-none px-6 text-[16px]",
+          "h-12 rounded-none px-6 text-body",
           saved
             ? "bg-vibe-electric text-vibe-deep hover:bg-vibe-electric/90"
             : "bg-background text-foreground hover:bg-accent"

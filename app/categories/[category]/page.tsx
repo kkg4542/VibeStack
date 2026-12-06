@@ -25,10 +25,10 @@ const categoryMap: Record<string, string> = {
 
 const descriptions: Record<string, string> = {
     Coding: "Discover the best AI coding assistants, code editors, and developer tools. Compare features, pricing, and reviews to find your perfect coding companion.",
-    Management: "Find AI-powered project management and team collaboration tools. Streamline your workflow with intelligent task automation.",
-    Productivity: "Boost your productivity with AI writing assistants, note-taking tools, and workflow automation. Get more done in less time.",
+    Management: "AI tools for project management and team task tracking, compared on pricing and features.",
+    Productivity: "AI writing assistants, note-taking and automation tools, compared on pricing and features.",
     Assistance: "Explore AI assistants and chatbots for everyday tasks. From research to creative writing, find the right AI companion.",
-    Design: "Create stunning visuals with AI design tools. From image generation to UI/UX design, discover tools that enhance your creative process.",
+    Design: "AI image generation and UI design tools, compared on pricing and features.",
     Other: "Explore specialized AI tools that don't fit traditional categories. Find unique solutions for your specific needs."
 };
 

@@ -11,6 +11,7 @@ import { m, AnimatePresence } from "framer-motion";
 import { CompareButton } from "@/components/tools/CompareButton";
 import { Scale, ArrowRight, Filter, ChevronDown } from "lucide-react";
 import { useEffect, useState, useMemo } from "react";
+import { smoothScrollTo } from "@/lib/smooth-scroll";
 
 function ToolCard({ tool }: { tool: ToolData }) {
     // tool.color is per-item colour data; in direction B it no longer renders.
@@ -28,12 +29,12 @@ function ToolCard({ tool }: { tool: ToolData }) {
                     <div className="flex h-12 w-12 items-center justify-center bg-secondary text-foreground group-hover:bg-background">
                         <ToolIconRenderer slug={tool.slug} className="h-6 w-6" aria-hidden="true" />
                     </div>
-                    <span className="text-[14px] text-muted-foreground">
+                    <span className="text-small text-muted-foreground">
                         {tool.category}
                     </span>
                 </div>
 
-                <h3 className="mb-2 text-[20px] font-semibold text-foreground">
+                <h3 className="mb-2 text-title font-semibold text-foreground">
                     <Link
                         id={`tool-card-${tool.slug}`}
                         href={`/tool/${tool.slug}`}
@@ -43,7 +44,7 @@ function ToolCard({ tool }: { tool: ToolData }) {
                     </Link>
                 </h3>
 
-                <p className="mb-4 line-clamp-2 flex-grow text-[16px] leading-normal text-muted-foreground">
+                <p className="mb-4 line-clamp-2 flex-grow text-body leading-normal text-muted-foreground">
                     {tool.description}
                 </p>
 
@@ -126,8 +127,8 @@ export function ToolsList({ tools, categories: categoryNames, pricingOptions, pa
                 <div className="flex flex-wrap items-center justify-between gap-4 w-full">
 
                     {/* Left Anchor: Tool Count */}
-                    <div className="hidden md:flex items-baseline gap-2 text-[16px] text-muted-foreground">
-                        <span className="font-semibold tabular-nums text-foreground">
+                    <div className="hidden md:flex items-baseline gap-2 text-body text-muted-foreground">
+                        <span className="font-semibold text-foreground">
                             {pagination?.total ?? tools.length}
                         </span>
                         <span>tools available</span>
@@ -142,7 +143,7 @@ export function ToolsList({ tools, categories: categoryNames, pricingOptions, pa
                                     key={p}
                                     onClick={() => setPricing(p)}
                                     aria-pressed={pricing === p}
-                                    className={`min-h-10 rounded-none px-3 py-2 text-[14px] font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none ${pricing === p
+                                    className={`min-h-10 rounded-none px-3 py-2 text-small font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none ${pricing === p
                                         ? "bg-vibe-electric text-vibe-deep"
                                         : "bg-card text-foreground hover:bg-secondary"
                                         }`}
@@ -158,7 +159,7 @@ export function ToolsList({ tools, categories: categoryNames, pricingOptions, pa
                                 value={sortBy}
                                 onChange={(e) => setSortBy(e.target.value)}
                                 aria-label="Sort tools"
-                                className="min-h-10 cursor-pointer appearance-none rounded-none bg-card py-2 pl-4 pr-10 text-[14px] font-semibold text-foreground transition-colors duration-150 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none"
+                                className="min-h-10 cursor-pointer appearance-none rounded-none bg-card py-2 pl-4 pr-10 text-small font-semibold text-foreground transition-colors duration-150 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none"
                             >
                                 <option value="default">Default</option>
                                 <option value="newest">Newest</option>
@@ -175,7 +176,7 @@ export function ToolsList({ tools, categories: categoryNames, pricingOptions, pa
                                 key={cat}
                                 onClick={() => setCategory(cat)}
                                 aria-pressed={category === cat}
-                                className={`min-h-10 rounded-none px-4 py-2.5 text-[16px] font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none ${category === cat
+                                className={`min-h-10 rounded-none px-4 py-2.5 text-body font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none ${category === cat
                                     ? "bg-vibe-electric text-vibe-deep"
                                     : "bg-card text-foreground hover:bg-secondary"
                                     }`}
@@ -188,7 +189,7 @@ export function ToolsList({ tools, categories: categoryNames, pricingOptions, pa
 
                 {/* Category Landing Pages Link */}
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-                    <p className="text-[16px] text-muted-foreground">
+                    <p className="text-body text-muted-foreground">
                         View detailed category pages:
                     </p>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -196,7 +197,7 @@ export function ToolsList({ tools, categories: categoryNames, pricingOptions, pa
                             <Link
                                 key={cat}
                                 href={`/categories/${cat.toLowerCase()}`}
-                                className="inline-flex min-h-10 items-center text-[16px] font-semibold text-vibe-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
+                                className="inline-flex min-h-10 items-center text-body font-semibold text-vibe-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
                             >
                                 {cat}
                             </Link>
@@ -211,25 +212,25 @@ export function ToolsList({ tools, categories: categoryNames, pricingOptions, pa
                     <div className="absolute inset-0 z-10 flex min-h-[400px] items-start justify-center bg-background/60 pt-24">
                         <div className="flex flex-col items-center gap-4">
                             <div className="h-10 w-10 animate-spin rounded-full border-4 border-vibe-electric border-t-transparent motion-reduce:animate-none" />
-                            <p className="text-[16px] font-semibold text-foreground">Refreshing tools...</p>
+                            <p className="text-body font-semibold text-foreground">Refreshing tools...</p>
                         </div>
                     </div>
                 )}
 
                 {/* Tools Grid */}
                 <m.div layout className={`grid grid-cols-1 gap-1 md:grid-cols-2 lg:grid-cols-3 transition-opacity duration-300 ${isLoading ? 'opacity-40' : 'opacity-100'}`} >
-                    <AnimatePresence mode="popLayout">
+                    <AnimatePresence mode="popLayout" initial={false}>
                         {tools.length > 0 ? (
                             tools.map((tool) => (
                                 <ToolCard key={tool.slug} tool={tool} />
                             ))
                         ) : !isLoading && (
                             <div className="col-span-full py-20 text-center">
-                                <p className="text-[16px] text-muted-foreground">No tools found matching your criteria.</p>
+                                <p className="text-body text-muted-foreground">No tools found matching your criteria.</p>
                                 <Button
                                     variant="link"
                                     onClick={clearAll}
-                                    className="mt-2 text-[16px] text-vibe-link"
+                                    className="mt-2 text-body text-vibe-link"
                                 >
                                     Clear all filters
                                 </Button>
@@ -248,7 +249,7 @@ export function ToolsList({ tools, categories: categoryNames, pricingOptions, pa
                         disabled={page <= 1 || isLoading}
                         onClick={() => {
                             setPage(page - 1);
-                            window.scrollTo({ top: 400, behavior: 'smooth' });
+                            smoothScrollTo(400);
                         }}
                         className="h-10 rounded-none px-4"
                     >
@@ -263,10 +264,10 @@ export function ToolsList({ tools, categories: categoryNames, pricingOptions, pa
                                     <button
                                         onClick={() => {
                                             setPage(p);
-                                            window.scrollTo({ top: 400, behavior: 'smooth' });
+                                            smoothScrollTo(400);
                                         }}
                                         disabled={isLoading}
-                                        className={`h-10 w-10 rounded-none text-[14px] font-semibold tabular-nums transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none ${page === p
+                                        className={`h-10 w-10 rounded-none text-small font-semibold transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none ${page === p
                                             ? "bg-vibe-electric text-vibe-deep"
                                             : "bg-card text-foreground hover:bg-secondary"
                                             }`}
@@ -282,7 +283,7 @@ export function ToolsList({ tools, categories: categoryNames, pricingOptions, pa
                         disabled={!pagination.hasMore || isLoading}
                         onClick={() => {
                             setPage(page + 1);
-                            window.scrollTo({ top: 400, behavior: 'smooth' });
+                            smoothScrollTo(400);
                         }}
                         className="h-10 rounded-none px-4"
                     >
@@ -305,13 +306,13 @@ export function ToolsList({ tools, categories: categoryNames, pricingOptions, pa
                                 <div className="flex items-center gap-3">
                                     <Scale aria-hidden="true" className="h-5 w-5" />
                                     <div>
-                                        <p className="text-[16px] font-semibold">{compareCount} Tool{compareCount > 1 ? 's' : ''} Selected</p>
-                                        <p className="text-[14px] text-vibe-deep">Compare features side-by-side</p>
+                                        <p className="text-body font-semibold">{compareCount} Tool{compareCount > 1 ? 's' : ''} Selected</p>
+                                        <p className="text-small text-vibe-deep">Compare features side-by-side</p>
                                     </div>
                                 </div>
-                                <Button asChild size="sm" className="group h-10 rounded-none bg-vibe-deep font-semibold text-[#eff0f1] hover:bg-vibe-deep/90">
+                                <Button asChild size="sm" className="group h-10 rounded-none bg-vibe-deep font-semibold text-vibe-paper hover:bg-vibe-deep/90">
                                     <Link href="/compare" className="flex items-center gap-2">
-                                        Compare Now
+                                        Compare now
                                         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                                     </Link>
                                 </Button>

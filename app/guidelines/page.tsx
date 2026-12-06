@@ -24,7 +24,7 @@ export default function ContentGuidelinesPage() {
                     <Button variant="ghost" asChild className="mb-4 pl-0 hover:bg-transparent">
                         <Link href="/submit-tool" className="flex items-center text-muted-foreground hover:text-foreground">
                             <ArrowLeft className="w-4 h-4 mr-2" />
-                            Back to Submission
+                            Back to submission
                         </Link>
                     </Button>
                     <h1 className={`${designSystem.typography.hero} mb-2`}>Content Quality Guidelines</h1>

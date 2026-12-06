@@ -65,7 +65,7 @@ export default function ComparePageClient() {
         return (
             <div className="relative overflow-hidden pb-16 pt-12">
                 <Container size="xs">
-                    <p className="flex items-center gap-3 text-[16px] text-muted-foreground">
+                    <p className="flex items-center gap-3 text-body text-muted-foreground">
                         <Scale aria-hidden="true" className="h-6 w-6 text-foreground" />
                         Loading comparison...
                     </p>
@@ -79,15 +79,15 @@ export default function ComparePageClient() {
             <PageBackground {...BackgroundPresets.content} className="min-h-0 pb-16 pt-12">
                 <Container size="default">
                     <div className="bg-card p-8 md:p-12">
-                        <h2 className="mb-4 font-display text-[clamp(32px,4vw,56px)] text-foreground">
+                        <h2 className="mb-4 font-display display-section text-foreground">
                             Build your own comparison
                         </h2>
-                        <p className="mb-8 max-w-2xl text-[18px] leading-normal text-muted-foreground">
+                        <p className="mb-8 max-w-2xl text-lead leading-normal text-muted-foreground">
                             Already narrowed it down? Pick up to 3 tools from the directory with
                             the Compare button and they will line up here side-by-side — features,
                             pricing, pros and cons in one view.
                         </p>
-                        <Button asChild className="h-12 rounded-none bg-vibe-electric px-8 text-[16px] font-semibold text-vibe-deep shadow-none hover:bg-vibe-electric/90">
+                        <Button asChild className="h-12 rounded-none bg-vibe-electric px-8 text-body font-semibold text-vibe-deep shadow-none hover:bg-vibe-electric/90">
                             <Link href="/tools">Browse Tools Directory</Link>
                         </Button>
                     </div>
@@ -102,9 +102,9 @@ export default function ComparePageClient() {
                 {/* Header */}
                 <div className="mb-8 flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
                     <div className="flex items-center gap-4">
-                        <Link href="/tools" className="group inline-flex items-center text-[16px] font-semibold text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none">
+                        <Link href="/tools" className="group inline-flex items-center text-body font-semibold text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none">
                             <ArrowLeft aria-hidden="true" className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
-                            Back to Directory
+                            Back to directory
                         </Link>
                     </div>
 
@@ -113,7 +113,7 @@ export default function ComparePageClient() {
                             <Button variant="secondary" className="rounded-none" asChild>
                                 <Link href="/tools">
                                     <Plus aria-hidden="true" className="mr-2 h-4 w-4" />
-                                    Add More
+                                    Add more
                                 </Link>
                             </Button>
                         )}
@@ -130,8 +130,8 @@ export default function ComparePageClient() {
 
                 {/* Title */}
                 <div className="mb-12">
-                    <h2 className="mb-3 font-display text-[clamp(32px,4vw,56px)] text-foreground">Your comparison</h2>
-                    <p className="text-[16px] text-muted-foreground">
+                    <h2 className="mb-3 font-display display-section text-foreground">Your comparison</h2>
+                    <p className="text-body text-muted-foreground">
                         Comparing {selectedTools.length} tools side-by-side
                     </p>
                 </div>
@@ -151,8 +151,8 @@ export default function ComparePageClient() {
                                         })()}
                                     </div>
                                     <div>
-                                        <h2 className="text-[20px] font-semibold">{tool.title}</h2>
-                                        <p className="mt-1 text-[14px] text-muted-foreground">
+                                        <h2 className="text-title font-semibold">{tool.title}</h2>
+                                        <p className="mt-1 text-small text-muted-foreground">
                                             {tool.category}
                                         </p>
                                     </div>
@@ -175,24 +175,24 @@ export default function ComparePageClient() {
                                         ))}
                                     </div>
                                     <span className="font-semibold">{tool.review.rating}</span>
-                                    <span className="text-[14px] text-muted-foreground">/ 5.0</span>
+                                    <span className="text-small text-muted-foreground">/ 5.0</span>
                                 </div>
                             )}
 
                             {/* Pricing */}
                             <div className="mb-6">
-                                <h3 className="mb-2 text-[14px] font-semibold text-muted-foreground">Pricing</h3>
-                                <p className="text-[16px] font-semibold text-foreground">
+                                <h3 className="mb-2 text-small font-semibold text-muted-foreground">Pricing</h3>
+                                <p className="text-body font-semibold text-foreground">
                                     {tool.pricing}
                                 </p>
                             </div>
 
                             {/* Features */}
                             <div className="mb-6">
-                                <h3 className="mb-3 text-[14px] font-semibold text-muted-foreground">Key Features</h3>
+                                <h3 className="mb-3 text-small font-semibold text-muted-foreground">Key Features</h3>
                                 <ul className="space-y-2">
                                     {tool.features?.slice(0, 4).map((feature) => (
-                                        <li key={feature} className="flex items-start gap-2 text-[16px]">
+                                        <li key={feature} className="flex items-start gap-2 text-body">
                                             <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-foreground" />
                                             <span className="text-muted-foreground">{feature}</span>
                                         </li>
@@ -202,34 +202,34 @@ export default function ComparePageClient() {
 
                             {/* Pros */}
                             <div className="mb-6">
-                                <h3 className="mb-3 text-[14px] font-semibold text-foreground">Pros</h3>
+                                <h3 className="mb-3 text-small font-semibold text-foreground">Pros</h3>
                                 <ul className="space-y-2">
                                     {tool.pros?.slice(0, 3).map((pro) => (
-                                        <li key={pro} className="flex items-start gap-2 text-[16px] text-muted-foreground">
+                                        <li key={pro} className="flex items-start gap-2 text-body text-muted-foreground">
                                             <Plus aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-foreground" />
                                             {pro}
                                         </li>
-                                    )) || <p className="text-[16px] text-muted-foreground">No pros listed</p>}
+                                    )) || <p className="text-body text-muted-foreground">No pros listed</p>}
                                 </ul>
                             </div>
 
                             {/* Cons */}
                             <div className="mb-6">
-                                <h3 className="mb-3 text-[14px] font-semibold text-foreground">Cons</h3>
+                                <h3 className="mb-3 text-small font-semibold text-foreground">Cons</h3>
                                 <ul className="space-y-2">
                                     {tool.cons?.slice(0, 3).map((con) => (
-                                        <li key={con} className="flex items-start gap-2 text-[16px] text-muted-foreground">
+                                        <li key={con} className="flex items-start gap-2 text-body text-muted-foreground">
                                             <Minus aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-foreground" />
                                             {con}
                                         </li>
-                                    )) || <p className="text-[16px] text-muted-foreground">No cons listed</p>}
+                                    )) || <p className="text-body text-muted-foreground">No cons listed</p>}
                                 </ul>
                             </div>
 
                             {/* CTA */}
                             <Button className="w-full rounded-none" variant="secondary" asChild>
                                 <Link href={`/tool/${tool.slug}`}>
-                                    View Details
+                                    View details
                                     <ExternalLink aria-hidden="true" className="ml-2 h-4 w-4" />
                                 </Link>
                             </Button>
@@ -240,9 +240,9 @@ export default function ComparePageClient() {
                 {/* Comparison Table */}
                 {selectedTools.length > 1 && (
                     <div className="mt-12">
-                        <h2 className="mb-6 font-display text-[clamp(32px,4vw,56px)] text-foreground">Feature Comparison</h2>
+                        <h2 className="mb-6 font-display display-section text-foreground">Feature Comparison</h2>
                         <div className="overflow-x-auto">
-                            <table className="w-full border-separate border-spacing-y-1 text-[16px]">
+                            <table className="w-full border-separate border-spacing-y-1 text-body">
                                 <thead>
                                     <tr className="bg-secondary">
                                         <th scope="col" className="px-4 py-4 text-left font-semibold text-muted-foreground">Feature</th>
@@ -302,7 +302,7 @@ export default function ComparePageClient() {
                                         {selectedTools.map(tool => (
                                             <td key={tool.slug} className="px-4 py-4">
                                                 <span className="font-semibold">{tool.features?.length || 0}</span>
-                                                <span className="ml-1 text-[14px] text-muted-foreground">listed</span>
+                                                <span className="ml-1 text-small text-muted-foreground">listed</span>
                                             </td>
                                         ))}
                                     </tr>

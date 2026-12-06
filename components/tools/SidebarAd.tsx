@@ -20,7 +20,7 @@ export function SidebarAd({ tool }: SidebarAdProps) {
     return (
         <div className="group mb-8 bg-card p-6">
             <div className="space-y-4">
-                <p className="text-[14px] text-muted-foreground">
+                <p className="text-small text-muted-foreground">
                     {sponsoredTool ? "Current sponsor" : "Promoted"}
                 </p>
 
@@ -29,7 +29,7 @@ export function SidebarAd({ tool }: SidebarAdProps) {
                         <ToolIconRenderer slug={activeTool.slug} className="h-6 w-6" />
                     </div>
                     <div className="min-w-0">
-                        <h4 className="text-[18px] font-semibold text-foreground transition-colors group-hover:text-vibe-link">
+                        <h4 className="text-lead font-semibold text-foreground transition-colors group-hover:text-vibe-link">
                             {activeTool.title}
                         </h4>
                         <p className="mt-1 line-clamp-2 text-base text-muted-foreground">
@@ -40,10 +40,10 @@ export function SidebarAd({ tool }: SidebarAdProps) {
 
                 <Button
                     asChild
-                    className="h-11 w-full rounded-none bg-vibe-electric text-[16px] font-semibold text-vibe-deep hover:bg-vibe-electric/90"
+                    className="h-11 w-full rounded-none bg-vibe-electric text-body font-semibold text-vibe-deep hover:bg-vibe-electric/90"
                 >
                     <Link href={`/tool/${activeTool.slug}`}>
-                        Learn More
+                        Learn more
                         <ExternalLink aria-hidden="true" className="ml-2 h-4 w-4" />
                     </Link>
                 </Button>

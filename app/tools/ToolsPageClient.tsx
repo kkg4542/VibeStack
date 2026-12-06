@@ -160,45 +160,45 @@ export default function ToolsPage({ categories, pricingOptions, stats }: ToolsPa
                     {/* Quick Stats */}
                     <dl className="mb-12 grid grid-cols-3 gap-1">
                         <div className="flex flex-col-reverse bg-card px-4 py-4 sm:px-6">
-                            <dt className="mt-2 text-[14px] text-muted-foreground sm:text-[16px]">Tools listed</dt>
-                            <dd className="font-display text-[clamp(32px,4vw,56px)] tabular-nums text-foreground">{totalTools}</dd>
+                            <dt className="mt-2 text-small text-muted-foreground sm:text-body">Tools listed</dt>
+                            <dd className="font-display display-section text-foreground">{totalTools}</dd>
                         </div>
                         <div className="flex flex-col-reverse bg-card px-4 py-4 sm:px-6">
-                            <dt className="mt-2 text-[14px] text-muted-foreground sm:text-[16px]">Categories</dt>
-                            <dd className="font-display text-[clamp(32px,4vw,56px)] tabular-nums text-foreground">{categoriesCount}</dd>
+                            <dt className="mt-2 text-small text-muted-foreground sm:text-body">Categories</dt>
+                            <dd className="font-display display-section text-foreground">{categoriesCount}</dd>
                         </div>
                         <div className="flex flex-col-reverse bg-card px-4 py-4 sm:px-6">
-                            <dt className="mt-2 text-[14px] text-muted-foreground sm:text-[16px]">Free tools</dt>
-                            <dd className="font-display text-[clamp(32px,4vw,56px)] tabular-nums text-foreground">{freeToolsCount}</dd>
+                            <dt className="mt-2 text-small text-muted-foreground sm:text-body">Free tools</dt>
+                            <dd className="font-display display-section text-foreground">{freeToolsCount}</dd>
                         </div>
                     </dl>
 
                     {/* Trust Signals */}
                     <div className="mb-12 grid gap-1 md:grid-cols-3">
                         <div className="bg-secondary p-6">
-                            <div className="mb-3 flex items-center gap-2 text-[16px] font-semibold text-foreground">
+                            <div className="mb-3 flex items-center gap-2 text-body font-semibold text-foreground">
                                 <ShieldCheck aria-hidden="true" className="h-5 w-5" />
                                 Real-use validation
                             </div>
-                            <p className="text-[16px] leading-normal text-muted-foreground">
+                            <p className="text-body leading-normal text-muted-foreground">
                                 We prioritize tools with clear workflows, stable UX, and measurable time-savings.
                             </p>
                         </div>
                         <div className="bg-secondary p-6">
-                            <div className="mb-3 flex items-center gap-2 text-[16px] font-semibold text-foreground">
+                            <div className="mb-3 flex items-center gap-2 text-body font-semibold text-foreground">
                                 <RefreshCw aria-hidden="true" className="h-5 w-5" />
                                 Monthly rechecks
                             </div>
-                            <p className="text-[16px] leading-normal text-muted-foreground">
+                            <p className="text-body leading-normal text-muted-foreground">
                                 Pricing, policies, and features are reviewed on a monthly cadence.
                             </p>
                         </div>
                         <div className="bg-secondary p-6">
-                            <div className="mb-3 flex items-center gap-2 text-[16px] font-semibold text-foreground">
+                            <div className="mb-3 flex items-center gap-2 text-body font-semibold text-foreground">
                                 <Layers aria-hidden="true" className="h-5 w-5" />
                                 Stack compatibility
                             </div>
-                            <p className="text-[16px] leading-normal text-muted-foreground">
+                            <p className="text-body leading-normal text-muted-foreground">
                                 We evaluate how tools work together, not just in isolation.
                             </p>
                         </div>
@@ -216,10 +216,10 @@ export default function ToolsPage({ categories, pricingOptions, stats }: ToolsPa
                                     setPage(1); // Reset to first page on search
                                 }}
                                 aria-label="Search AI tools"
-                                className="h-14 rounded-none border-0 bg-card py-0 text-[18px] focus:ring-0 focus:border-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
+                                className="h-14 rounded-none border-0 bg-card py-0 text-lead focus:ring-0 focus:border-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
                             />
                         </div>
-                        <p className="mt-3 text-[14px] text-muted-foreground">
+                        <p className="mt-3 text-small text-muted-foreground">
                             Try searching &quot;coding&quot;, &quot;free&quot;, or &quot;design&quot;
                         </p>
                     </div>
@@ -229,8 +229,8 @@ export default function ToolsPage({ categories, pricingOptions, stats }: ToolsPa
                 {featuredStacks.length > 0 && (
                 <section className="mb-16">
                     <div className="mb-8">
-                        <h2 className="font-display text-[clamp(32px,4vw,56px)] text-foreground">Starter stacks</h2>
-                        <p className="mt-3 text-[16px] text-muted-foreground">
+                        <h2 className="font-display display-section text-foreground">Starter stacks</h2>
+                        <p className="mt-3 text-body text-muted-foreground">
                             Proven combinations you can adopt immediately.
                         </p>
                     </div>
@@ -243,10 +243,10 @@ export default function ToolsPage({ categories, pricingOptions, stats }: ToolsPa
                                 >
                                     <div className="flex h-full flex-col p-6">
                                         <div className="mb-6">
-                                            <h3 className="mb-1 text-[20px] font-semibold">
+                                            <h3 className="mb-1 text-title font-semibold">
                                                 {stack.name}
                                             </h3>
-                                            <p className="line-clamp-2 text-[16px] leading-normal text-muted-foreground group-hover:text-vibe-deep group-focus-visible:text-vibe-deep">
+                                            <p className="line-clamp-2 text-body leading-normal text-muted-foreground group-hover:text-vibe-deep group-focus-visible:text-vibe-deep">
                                                 {stack.description}
                                             </p>
                                         </div>
@@ -259,7 +259,7 @@ export default function ToolsPage({ categories, pricingOptions, stats }: ToolsPa
                                                         return (
                                                             <div
                                                                 key={i}
-                                                                className="flex h-8 w-8 items-center justify-center bg-secondary text-[13px] font-semibold text-foreground"
+                                                                className="flex h-8 w-8 items-center justify-center bg-secondary text-caption font-semibold text-foreground"
                                                                 title={name}
                                                             >
                                                                 {name.charAt(0)}
@@ -267,13 +267,13 @@ export default function ToolsPage({ categories, pricingOptions, stats }: ToolsPa
                                                         );
                                                     })}
                                                     {stack.tools.length > 4 && (
-                                                        <div className="flex h-8 w-8 items-center justify-center bg-secondary text-[13px] font-semibold text-foreground">
+                                                        <div className="flex h-8 w-8 items-center justify-center bg-secondary text-caption font-semibold text-foreground">
                                                             +{stack.tools.length - 4}
                                                         </div>
                                                     )}
                                                 </div>
-                                                <div className="flex items-center gap-1 text-[16px] font-semibold text-vibe-link group-hover:text-vibe-deep group-focus-visible:text-vibe-deep">
-                                                    View Stack
+                                                <div className="flex items-center gap-1 text-body font-semibold text-vibe-link group-hover:text-vibe-deep group-focus-visible:text-vibe-deep">
+                                                    View stack
                                                     <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
                                                 </div>
                                             </div>

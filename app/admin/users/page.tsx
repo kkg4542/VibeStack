@@ -57,7 +57,7 @@ export default function AdminUsersPage() {
 
       <div className="rounded-md border p-8 text-center">
         <Users className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
-        <h3 className="text-lg font-medium mb-2">User Management</h3>
+        <h2 className="text-lg font-medium mb-2">User management</h2>
         <p className="text-muted-foreground max-w-md mx-auto mb-4">
           User authentication and management will be available after setting up NextAuth.js.
         </p>

@@ -66,7 +66,7 @@ export function ReviewForm({ toolSlug }: { toolSlug: string }) {
 
     return (
         <div className="bg-card p-6">
-            <h3 className="mb-4 text-[20px] font-semibold text-foreground">Write a Review</h3>
+            <h3 className="mb-4 text-title font-semibold text-foreground">Write a Review</h3>
 
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="flex gap-1" role="radiogroup" aria-label="Rating">
@@ -90,7 +90,7 @@ export function ReviewForm({ toolSlug }: { toolSlug: string }) {
                             />
                         </button>
                     ))}
-                    <span className="ml-2 self-center text-[15px] text-muted-foreground" aria-live="polite">
+                    <span className="ml-2 self-center text-body text-muted-foreground" aria-live="polite">
                         {rating > 0 ? `${rating} stars` : "Select rating"}
                     </span>
                 </div>
@@ -105,7 +105,7 @@ export function ReviewForm({ toolSlug }: { toolSlug: string }) {
                 />
 
                 <div className="flex justify-end">
-                    <Button type="submit" disabled={isSubmitting || rating === 0} className="h-11 rounded-none px-6 text-[16px] font-semibold">
+                    <Button type="submit" disabled={isSubmitting || rating === 0} className="h-11 rounded-none px-6 text-body font-semibold">
                         {isSubmitting ? (
                             <>
                                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />

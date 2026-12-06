@@ -184,7 +184,7 @@ function DropdownMenuShortcut({
     <span
       data-slot="dropdown-menu-shortcut"
       className={cn(
-        "text-muted-foreground ml-auto text-[13px]",
+        "text-muted-foreground ml-auto text-caption",
         className
       )}
       {...props}

@@ -272,8 +272,8 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     // Section titles in the display face; card titles stay Public Sans.
     const sectionField = "reveal bg-card p-6 md:p-10";
     const sectionTitle =
-        "font-display text-[clamp(32px,4vw,56px)] uppercase leading-[0.9] tracking-[-0.005em] text-foreground text-balance";
-    const cardTitle = "text-[20px] font-semibold leading-tight text-foreground";
+        "font-display display-section text-foreground text-balance";
+    const cardTitle = "text-title font-semibold leading-tight text-foreground";
 
     return (
         <PageBackground {...BackgroundPresets.content}>
@@ -295,13 +295,13 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 {/* Back Link */}
                 <Link
                     href="/tools"
-                    className="group mb-8 inline-flex items-center text-[16px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vibe-link"
+                    className="group mb-8 inline-flex items-center text-body text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vibe-link"
                 >
                     <ArrowLeft
                         aria-hidden="true"
                         className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
                     />
-                    Back to Tools
+                    Back to tools
                 </Link>
 
                 {/* Hero */}
@@ -310,7 +310,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                 {/* Last-revised date — plain server-rendered HTML so crawlers
                     and AI surfaces that don't run client JS still see it. */}
                 {lastRevisedIso && lastRevisedHuman && (
-                    <p className="-mt-12 mb-12 text-[14px] text-muted-foreground">
+                    <p className="-mt-12 mb-12 text-small text-muted-foreground">
                         Last updated <time dateTime={lastRevisedIso}>{lastRevisedHuman}</time>
                     </p>
                 )}
@@ -329,7 +329,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                                             className="flex items-start gap-4 bg-background px-5 py-4"
                                         >
                                             <Check aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-vibe-link" />
-                                            <span className="text-[18px] text-foreground">{feature}</span>
+                                            <span className="text-lead text-foreground">{feature}</span>
                                         </li>
                                     )) || <p className="text-muted-foreground">No features listed.</p>}
                                 </ul>
@@ -356,7 +356,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                         {/* Pros & Cons Section - Desktop */}
                         <div className="hidden gap-1 sm:grid-cols-2 md:grid">
                             <section className="reveal bg-card p-8">
-                                <h3 className={`${cardTitle} mb-6 text-[24px]`}>Pros</h3>
+                                <h3 className={`${cardTitle} mb-6 text-heading`}>Pros</h3>
                                 <ul className="space-y-3">
                                     {tool.pros?.map((pro) => (
                                         <li key={pro} className="flex items-start gap-3 text-base text-foreground">
@@ -367,7 +367,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                                 </ul>
                             </section>
                             <section className="reveal reveal-delay-1 bg-card p-8">
-                                <h3 className={`${cardTitle} mb-6 text-[24px]`}>Cons</h3>
+                                <h3 className={`${cardTitle} mb-6 text-heading`}>Cons</h3>
                                 <ul className="space-y-3">
                                     {tool.cons?.map((con) => (
                                         <li key={con} className="flex items-start gap-3 text-base text-foreground">
@@ -423,7 +423,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                                         <div className="grid gap-1 sm:grid-cols-2">
                                             {extended.useCases.map((uc) => (
                                                 <div key={uc.title} className="bg-background p-5">
-                                                    <h3 className="mb-2 text-[18px] font-semibold text-foreground">
+                                                    <h3 className="mb-2 text-lead font-semibold text-foreground">
                                                         {uc.title}
                                                     </h3>
                                                     <p className="text-base leading-normal text-muted-foreground">
@@ -438,7 +438,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                                 {extended.pricingDetail && (
                                     <div>
                                         <h2 className={`${sectionTitle} mb-4`}>Pricing Detail</h2>
-                                        <p className="text-base leading-normal text-muted-foreground md:text-[18px]">
+                                        <p className="text-base leading-normal text-muted-foreground md:text-lead">
                                             {extended.pricingDetail}
                                         </p>
                                     </div>
@@ -450,7 +450,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                                         <div className="grid gap-1">
                                             {extended.faq.map((item) => (
                                                 <div key={item.q} className="bg-background p-5">
-                                                    <h3 className="mb-2 text-[18px] font-semibold text-foreground">
+                                                    <h3 className="mb-2 text-lead font-semibold text-foreground">
                                                         {item.q}
                                                     </h3>
                                                     <p className="text-base leading-normal text-muted-foreground">
@@ -484,14 +484,14 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                                             ))}
                                         </div>
                                         <div className="flex items-baseline gap-2">
-                                            <span className="font-display text-[48px] leading-[0.88] tabular-nums text-foreground">
+                                            <span className="font-display text-[48px] text-foreground">
                                                 {tool.review.rating}
                                             </span>
                                             <span className="text-base text-muted-foreground">/ 5.0</span>
                                         </div>
                                     </div>
                                     <div className="prose prose-zinc max-w-none dark:prose-invert">
-                                        <p className="text-[18px] leading-normal text-muted-foreground">
+                                        <p className="text-lead leading-normal text-muted-foreground">
                                             {tool.review.content}
                                         </p>
                                     </div>
@@ -556,7 +556,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                                 </div>
                                 <div className="flex items-center justify-between gap-4 bg-background px-4 py-3">
                                     <dt className="text-muted-foreground">Features</dt>
-                                    <dd className="font-semibold tabular-nums text-foreground">{tool.features?.length || 0}</dd>
+                                    <dd className="font-semibold text-foreground">{tool.features?.length || 0}</dd>
                                 </div>
                                 <div className="bg-background px-4 py-3">
                                     <dt className="mb-1 text-muted-foreground">Website</dt>

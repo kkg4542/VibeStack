@@ -14,7 +14,7 @@ const roadmapItems = [
     {
         quarter: "Q1 2026",
         status: "completed",
-        title: "Platform Foundation",
+        title: "Platform foundation",
         description: "Core platform features",
         items: [
             { text: "Launched with a curated directory of AI tools", completed: true },
@@ -40,7 +40,7 @@ const roadmapItems = [
     {
         quarter: "Q3 2026",
         status: "in-progress",
-        title: "Enhanced Discovery",
+        title: "Enhanced discovery",
         description: "Currently in development",
         items: [
             { text: "AI-powered tool recommendations", completed: false },
@@ -53,7 +53,7 @@ const roadmapItems = [
     {
         quarter: "Q4 2026",
         status: "planned",
-        title: "Pro Features",
+        title: "Pro features",
         description: "Premium experiences",
         items: [
             { text: "VibeStack Pro subscription", completed: false },
@@ -66,7 +66,7 @@ const roadmapItems = [
     {
         quarter: "2027",
         status: "planned",
-        title: "The Future",
+        title: "The future",
         description: "Long-term vision",
         items: [
             { text: "Mobile app (iOS & Android)", completed: false },
@@ -139,7 +139,7 @@ function StatusBadge({ status }: { status: string }) {
     const Icon = icons[status as keyof typeof icons];
 
     return (
-        <span className={`inline-flex items-center px-2.5 py-1 text-[14px] font-semibold ${styles[status as keyof typeof styles]}`}>
+        <span className={`inline-flex items-center px-2.5 py-1 text-small font-semibold ${styles[status as keyof typeof styles]}`}>
             <Icon aria-hidden="true" className="mr-1.5 h-3.5 w-3.5" />
             {status === "in-progress" ? "In Progress" : status.charAt(0).toUpperCase() + status.slice(1)}
         </span>
@@ -154,13 +154,13 @@ function ChangeTypeBadge({ type }: { type: string }) {
     };
 
     return (
-        <span className={`w-28 shrink-0 text-[14px] font-semibold ${styles[type as keyof typeof styles]}`}>
+        <span className={`w-28 shrink-0 text-small font-semibold ${styles[type as keyof typeof styles]}`}>
             {type.charAt(0).toUpperCase() + type.slice(1)}
         </span>
     );
 }
 
-const H2 = "font-display text-balance text-[clamp(32px,4vw,56px)] uppercase leading-[0.9] tracking-[-0.005em] text-foreground";
+const H2 = "font-display text-balance display-section text-foreground";
 
 export default function RoadmapPage() {
     return (
@@ -168,9 +168,9 @@ export default function RoadmapPage() {
             <Container size="md">
                 {/* Hero */}
                 <header className="mb-20 pt-8">
-                    <p className="mb-5 text-[16px] font-semibold text-vibe-link">Roadmap &amp; Updates</p>
+                    <p className="mb-5 text-body font-semibold text-vibe-link">Roadmap &amp; Updates</p>
 
-                    <h1 className="mb-6 max-w-[14ch] font-display text-balance text-[clamp(40px,6vw,96px)] uppercase leading-[0.88] tracking-[-0.005em] text-foreground">
+                    <h1 className="mb-6 max-w-[14ch] font-display text-balance display-page text-foreground">
                         Our Journey &amp; Roadmap
                     </h1>
 
@@ -191,16 +191,16 @@ export default function RoadmapPage() {
                                 className={`grid gap-6 p-6 sm:p-8 md:grid-cols-[200px_1fr] ${item.status === "in-progress" ? "bg-foreground text-background" : "bg-card"}`}
                             >
                                 <div>
-                                    <p className="mb-3 font-display text-[44px] uppercase leading-none">{item.quarter}</p>
+                                    <p className="mb-3 font-display text-[44px] leading-none">{item.quarter}</p>
                                     <StatusBadge status={item.status} />
                                 </div>
                                 <div>
                                     <h3 className="mb-1 text-[22px] font-semibold">{item.title}</h3>
-                                    <p className={`mb-5 text-[16px] ${item.status === "in-progress" ? "text-background/75" : "text-muted-foreground"}`}>{item.description}</p>
+                                    <p className={`mb-5 text-body ${item.status === "in-progress" ? "text-background/75" : "text-muted-foreground"}`}>{item.description}</p>
 
                                     <ul className="grid gap-2 sm:grid-cols-2">
                                         {item.items.map((listItem, i) => (
-                                            <li key={i} className="flex items-start gap-2 text-[16px]">
+                                            <li key={i} className="flex items-start gap-2 text-body">
                                                 {listItem.completed ? (
                                                     <CheckCircle2 aria-hidden="true" className={`mt-0.5 h-4 w-4 shrink-0 ${item.status === "in-progress" ? "text-vibe-electric" : "text-vibe-link"}`} />
                                                 ) : (
@@ -228,10 +228,10 @@ export default function RoadmapPage() {
                                 <div className="mb-5 flex items-start justify-between gap-4">
                                     <div>
                                         <h3 className="text-[22px] font-semibold">{release.version}</h3>
-                                        <p className="text-[15px] text-muted-foreground">{release.date}</p>
+                                        <p className="text-body text-muted-foreground">{release.date}</p>
                                     </div>
                                     {index === 0 && (
-                                        <span className="bg-vibe-electric px-2.5 py-1 text-[14px] font-semibold text-vibe-deep">
+                                        <span className="bg-vibe-electric px-2.5 py-1 text-small font-semibold text-vibe-deep">
                                             Latest
                                         </span>
                                     )}
@@ -241,7 +241,7 @@ export default function RoadmapPage() {
                                     {release.changes.map((change, i) => (
                                         <li key={i} className="flex items-start gap-3">
                                             <ChangeTypeBadge type={change.type} />
-                                            <span className="text-[16px] text-foreground">{change.text}</span>
+                                            <span className="text-body text-foreground">{change.text}</span>
                                         </li>
                                     ))}
                                 </ul>
@@ -252,15 +252,15 @@ export default function RoadmapPage() {
 
                 {/* Feature request CTA: the accent field */}
                 <div className="bg-vibe-electric p-8 text-vibe-deep sm:p-10">
-                    <h3 className="mb-3 font-display text-[clamp(32px,4vw,48px)] uppercase leading-[0.9] tracking-[-0.005em]">Have a feature idea?</h3>
-                    <p className="mb-6 max-w-[56ch] text-[17px] leading-normal">
+                    <h3 className="mb-3 font-display text-[clamp(32px,4vw,48px)]">Have a feature idea?</h3>
+                    <p className="mb-6 max-w-[56ch] text-lead leading-normal">
                         We&apos;re building VibeStack for you. Share your ideas and help shape the future of the platform.
                     </p>
                     <Link
                         href="/about"
-                        className="group inline-flex h-12 items-center gap-2 bg-vibe-deep px-7 text-[16px] font-semibold text-[#eff0f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-deep"
+                        className="group inline-flex h-12 items-center gap-2 bg-vibe-deep px-7 text-body font-semibold text-vibe-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-deep transition-transform duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
                     >
-                        Submit Feedback
+                        Submit feedback
                         <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
                     </Link>
                 </div>

@@ -11,7 +11,7 @@ interface BlogRelatedLinksProps {
 // Direction B: flat surface chips, orange fill with dark text on hover/focus,
 // matching the "Related comparisons" links on /compare/[slug].
 const linkClass =
-    "inline-flex items-center bg-card px-4 py-2.5 text-[16px] font-semibold text-foreground transition-colors duration-150 hover:bg-vibe-electric hover:text-vibe-deep focus-visible:bg-vibe-electric focus-visible:text-vibe-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none";
+    "inline-flex items-center bg-card px-4 py-2.5 text-body font-semibold text-foreground transition-colors duration-150 hover:bg-vibe-electric hover:text-vibe-deep focus-visible:bg-vibe-electric focus-visible:text-vibe-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none";
 
 /**
  * Server-rendered cross-links from a blog post to the tool, guide, comparison
@@ -45,7 +45,7 @@ export function BlogRelatedLinks({ post, tools }: BlogRelatedLinksProps) {
             aria-label="Related reading"
             className="mt-20"
         >
-            <h2 className="mb-4 text-[20px] font-semibold text-foreground">Related on VibeStack</h2>
+            <h2 className="mb-4 text-title font-semibold text-foreground">Related on VibeStack</h2>
             <ul className="flex flex-wrap gap-1">
                 {related.tools.map((tool) => (
                     <li key={`tool-${tool.slug}`}>{link(`/tool/${tool.slug}`, "tool", `${tool.title} review`)}</li>

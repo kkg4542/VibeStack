@@ -48,7 +48,7 @@ export function ConfirmDeleteButton({
             type="button"
             variant="ghost"
             size="icon"
-            className="text-red-700 dark:text-red-400 hover:bg-red-500/10 hover:text-red-700 dark:hover:text-red-400"
+            className="text-danger hover:bg-danger/10 hover:text-danger"
             aria-label={`Delete ${itemName}`}
           >
             <Trash2 className="h-4 w-4" />

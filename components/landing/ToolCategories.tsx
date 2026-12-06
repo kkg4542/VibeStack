@@ -21,7 +21,7 @@ const categories = [
   {
     id: "design",
     name: "AI Design",
-    description: "Create stunning visuals with generative AI",
+    description: "Image generation and UI design",
     tools: ["Midjourney", "v0", "Framer", "Runway"],
   },
   {
@@ -103,7 +103,7 @@ export function ToolCategories({ counts }: ToolCategoriesProps = {}) {
       className="py-16 font-sans md:py-20 lg:py-24"
     >
       <Container>
-        <h2 className="reveal font-display text-[clamp(3rem,7vw,7rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.005em] text-foreground">
+        <h2 className="reveal font-display text-[clamp(3rem,7vw,7rem)] text-foreground">
           <span className="block whitespace-nowrap">Browse by</span>{" "}
           <span className="block whitespace-nowrap">category</span>
         </h2>
@@ -122,7 +122,7 @@ export function ToolCategories({ counts }: ToolCategoriesProps = {}) {
               aria-label="Filter categories"
               placeholder="Filter categories"
               autoComplete="off"
-              className="h-12 w-full bg-secondary px-4 text-[16px] text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
+              className="h-12 w-full bg-secondary px-4 text-body text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
             />
           </div>
 
@@ -144,17 +144,17 @@ export function ToolCategories({ counts }: ToolCategoriesProps = {}) {
                       <Link
                         href={`/categories/${category.id}`}
                         data-category-link
-                        className="font-display min-w-0 text-[clamp(2rem,4vw,3.5rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.005em] after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-vibe-deep"
+                        className="font-display min-w-0 text-[clamp(2rem,4vw,3.5rem)] after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-4 focus-visible:after:outline-vibe-deep"
                       >
                         {category.name}
                       </Link>
                       {count ? (
-                        <span className="shrink-0 text-[16px] font-semibold tabular-nums">
+                        <span className="shrink-0 text-body font-semibold">
                           {count} {count === 1 ? "tool" : "tools"}
                         </span>
                       ) : null}
                     </div>
-                    <p className="mt-2 text-[16px] leading-normal text-muted-foreground group-hover/row:text-vibe-deep group-focus-within/row:text-vibe-deep">
+                    <p className="mt-2 text-body leading-normal text-muted-foreground group-hover/row:text-vibe-deep group-focus-within/row:text-vibe-deep">
                       {category.tools.join(", ")}
                     </p>
                   </li>
@@ -163,7 +163,7 @@ export function ToolCategories({ counts }: ToolCategoriesProps = {}) {
             </ul>
 
             {visible.length === 0 ? (
-              <p className="bg-card px-4 py-4 text-[16px] text-foreground sm:px-5">
+              <p className="bg-card px-4 py-4 text-body text-foreground sm:px-5">
                 No category matches &ldquo;{query.trim()}&rdquo;.
               </p>
             ) : null}
@@ -171,7 +171,7 @@ export function ToolCategories({ counts }: ToolCategoriesProps = {}) {
 
           <p
             aria-live="polite"
-            className="reveal min-h-6 text-[16px] font-semibold tabular-nums text-muted-foreground md:col-span-4 md:col-start-1 md:row-start-2 md:-mt-5"
+            className="reveal min-h-6 text-body font-semibold text-muted-foreground md:col-span-4 md:col-start-1 md:row-start-2 md:-mt-5"
           >
             {needle
               ? `${visible.length} of ${categories.length} categories`

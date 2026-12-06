@@ -110,7 +110,7 @@ export default async function AdminStacksPage() {
                         {stack.name}
                       </Link>
                     </td>
-                    <td /* taste-skill-ignore: literal id */ className="px-4 py-3 font-mono text-[13px] text-muted-foreground">
+                    <td /* taste-skill-ignore: literal id */ className="px-4 py-3 font-mono text-caption text-muted-foreground">
                       {stack.id}
                     </td>
                     <td className="px-4 py-3">
@@ -156,7 +156,7 @@ export default async function AdminStacksPage() {
           <ul className="flex flex-wrap gap-2">
             {orphanRows.map((row) => (
               <li key={row.idField}>
-                <Badge /* taste-skill-ignore: literal id */ variant="secondary" className="rounded-none font-mono text-[13px]">
+                <Badge /* taste-skill-ignore: literal id */ variant="secondary" className="rounded-none font-mono text-caption">
                   {row.idField}
                   {row.stackMetrics ? ` · ${row.stackMetrics.views.toLocaleString()} views` : ""}
                 </Badge>

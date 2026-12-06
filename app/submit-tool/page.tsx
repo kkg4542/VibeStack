@@ -22,8 +22,8 @@ import { Section } from "@/components/primitives/Section";
 import { pricingPlans, criteria } from "./data";
 
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link";
-const H2 = "font-display text-balance text-[clamp(32px,4vw,56px)] uppercase leading-[0.9] tracking-[-0.005em] text-foreground";
-const SELECT = `h-11 w-full rounded-none border border-input bg-background px-3 text-[16px] ${FOCUS}`;
+const H2 = "font-display text-balance display-section text-foreground";
+const SELECT = `h-11 w-full rounded-none border border-input bg-background px-3 text-body ${FOCUS}`;
 
 // Turns the checkout route's error body into one readable line. Validation
 // failures arrive as { error: "Validation failed", details: ZodIssue[] }.
@@ -128,7 +128,7 @@ export default function SubmitToolPage() {
                     <div className="bg-card p-8 sm:p-12">
                         <CheckCircle2 aria-hidden="true" className="mb-6 h-12 w-12 text-vibe-link" />
                         <h2 className={`${H2} mb-4`}>Submission Received!</h2>
-                        <p className="mb-8 text-[17px] leading-normal text-muted-foreground">
+                        <p className="mb-8 text-lead leading-normal text-muted-foreground">
                             {submittedPaid ? (
                                 <>
                                     Thank you for submitting your tool. Your payment went through, and your listing is created once Stripe confirms it. We&apos;ll email{submittedEmail ? ` ${submittedEmail}` : " you"} when it&apos;s approved. It can take a little while to appear on the site.
@@ -140,10 +140,10 @@ export default function SubmitToolPage() {
                             )}
                         </p>
                         <div className="flex flex-wrap gap-3">
-                            <Button asChild variant="secondary" className="h-11 rounded-none bg-background px-6 text-[16px] font-semibold hover:bg-accent">
+                            <Button asChild variant="secondary" className="h-11 rounded-none bg-background px-6 text-body font-semibold hover:bg-accent">
                                 <Link href="/tools">Browse Tools</Link>
                             </Button>
-                            <Button asChild className="h-11 rounded-none px-6 text-[16px] font-semibold">
+                            <Button asChild className="h-11 rounded-none px-6 text-body font-semibold">
                                 <Link href="/">Back to Home</Link>
                             </Button>
                         </div>
@@ -157,16 +157,16 @@ export default function SubmitToolPage() {
         <PageBackground {...BackgroundPresets.content}>
             <Section spacing="small" containerSize="default">
                 {canceled && (
-                    <div role="status" className="mb-10 bg-card p-5 text-[16px] font-semibold text-foreground">
+                    <div role="status" className="mb-10 bg-card p-5 text-body font-semibold text-foreground">
                         Payment canceled, you were not charged. Your tool has not been published. You can submit again whenever you&apos;re ready.
                     </div>
                 )}
 
                 {/* Hero */}
                 <header className="mb-20">
-                    <p className="mb-5 text-[16px] font-semibold text-vibe-link">For Tool Creators</p>
+                    <p className="mb-5 text-body font-semibold text-vibe-link">For Tool Creators</p>
 
-                    <h1 className="mb-6 font-display text-balance text-[clamp(40px,6vw,96px)] uppercase leading-[0.88] tracking-[-0.005em] text-foreground">
+                    <h1 className="mb-6 font-display text-balance display-page text-foreground">
                         Submit Your AI Tool
                     </h1>
 
@@ -179,10 +179,10 @@ export default function SubmitToolPage() {
                 <section className="mb-20">
                     <div className="mb-10">
                         <h2 className={`${H2} mb-3`}>Choose Your Submission Tier</h2>
-                        <p className="text-[18px] text-muted-foreground">Select the option that best fits your promotion needs</p>
+                        <p className="text-lead text-muted-foreground">Select the option that best fits your promotion needs</p>
                     </div>
 
-                    <div className="grid gap-3 md:grid-cols-3 md:gap-6">
+                    <div role="group" aria-label="Submission tier" className="grid gap-3 md:grid-cols-3 md:gap-6">
                         {pricingPlans.map((plan) => {
                             const selected = selectedPlan === plan.id;
                             return (
@@ -195,35 +195,36 @@ export default function SubmitToolPage() {
                                     onClick={() => setSelectedPlan(plan.id)}
                                 >
                                     {plan.popular && (
-                                        <span className="absolute right-0 top-0 bg-vibe-electric px-3 py-1.5 text-[14px] font-semibold text-vibe-deep">
-                                            Most Popular
+                                        <span className="absolute right-0 top-0 bg-vibe-electric px-3 py-1.5 text-small font-semibold text-vibe-deep">
+                                            Most popular
                                         </span>
                                     )}
                                     <div className="mb-6">
-                                        <h3 className="mb-3 text-[20px] font-semibold">{plan.name}</h3>
+                                        <h3 className="mb-3 text-title font-semibold">{plan.name}</h3>
                                         <div className="flex items-baseline gap-2">
-                                            <span className="font-display text-[56px] uppercase leading-none">{plan.price}</span>
+                                            <span className="font-display text-[56px] leading-none">{plan.price}</span>
                                             {plan.id !== "free" && <span className={selected ? "text-background/75" : "text-muted-foreground"}>one-time</span>}
                                         </div>
-                                        <p className={`mt-3 text-[16px] ${selected ? "text-background/80" : "text-muted-foreground"}`}>{plan.description}</p>
+                                        <p className={`mt-3 text-body ${selected ? "text-background/80" : "text-muted-foreground"}`}>{plan.description}</p>
                                     </div>
                                     <ul className="mb-8 flex-1 space-y-3">
                                         {plan.features.map((feature) => (
                                             <li key={feature} className="flex items-start gap-2">
                                                 <Check aria-hidden="true" className={`mt-1 h-4 w-4 shrink-0 ${selected ? "text-vibe-electric" : "text-vibe-link"}`} />
-                                                <span className="text-[16px]">{feature}</span>
+                                                <span className="text-body">{feature}</span>
                                             </li>
                                         ))}
                                         {plan.notIncluded.map((item) => (
                                             <li key={item} className={`flex items-start gap-2 ${selected ? "text-background/60" : "text-muted-foreground"}`}>
                                                 <XCircle aria-hidden="true" className="mt-1 h-4 w-4 shrink-0" />
-                                                <span className="text-[16px] line-through">{item}</span>
+                                                <span className="text-body line-through">{item}</span>
                                             </li>
                                         ))}
                                     </ul>
                                     <Button
-                                        className={`mt-auto h-11 w-full rounded-none text-[16px] font-semibold ${selected ? "" : "bg-background hover:bg-background/80"}`}
+                                        className={`mt-auto h-11 w-full rounded-none text-body font-semibold ${selected ? "" : "bg-background hover:bg-background/80"}`}
                                         variant={selected ? "default" : "secondary"}
+                                        aria-pressed={selected}
                                         onClick={() => setSelectedPlan(plan.id)}
                                     >
                                         {selected ? (
@@ -244,24 +245,24 @@ export default function SubmitToolPage() {
                 {/* Submission form */}
                 <section className="max-w-2xl bg-card p-6 sm:p-10">
                     <h2 className="mb-2 text-[26px] font-semibold">Tool Information</h2>
-                    <p className="text-[16px] text-muted-foreground">
+                    <p className="text-body text-muted-foreground">
                         Tell us about your AI tool. Selected tier: <strong className="text-vibe-link">
                             {pricingPlans.find(p => p.id === selectedPlan)?.name}
                         </strong>
                     </p>
-                    <div className="mb-8 mt-5 flex items-start gap-2 bg-background p-4 text-[15px] text-foreground">
+                    <div className="mb-8 mt-5 flex items-start gap-2 bg-background p-4 text-body text-foreground">
                         <Sparkles aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-vibe-link" />
                         <div>
                             Want to get approved faster? Check our
                             <Link href="/guidelines" target="_blank" rel="noopener noreferrer" className="ml-1 font-semibold text-vibe-link underline underline-offset-4">
-                                Content Quality Guidelines
+                                Content quality guidelines
                             </Link> before submitting.
                         </div>
                     </div>
 
                     <form onSubmit={handleSubmit} className="space-y-6" aria-busy={isSubmitting}>
                         <div className="space-y-2">
-                            <label htmlFor="tool-name" className="text-[15px] font-semibold">Tool Name *</label>
+                            <label htmlFor="tool-name" className="text-body font-semibold">Tool Name *</label>
                             <Input
                                 id="tool-name"
                                 required
@@ -270,13 +271,13 @@ export default function SubmitToolPage() {
                                 onChange={(e) => setFormData({ ...formData, toolName: e.target.value })}
                                 className="bg-background"
                             />
-                            <p className="text-[14px] text-muted-foreground">
+                            <p className="text-small text-muted-foreground">
                                 Official product name only. No slogans or SEO keywords.
                             </p>
                         </div>
 
                         <div className="space-y-2">
-                            <label htmlFor="tool-description" className="text-[15px] font-semibold">Description *</label>
+                            <label htmlFor="tool-description" className="text-body font-semibold">Description *</label>
                             <Textarea
                                 id="tool-description"
                                 required
@@ -285,13 +286,13 @@ export default function SubmitToolPage() {
                                 value={formData.description}
                                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                             />
-                            <p className="text-[14px] text-muted-foreground">
+                            <p className="text-small text-muted-foreground">
                                 Focus on features and value. Avoid subjective terms like &quot;best&quot;.
                             </p>
                         </div>
 
                         <div className="space-y-2">
-                            <label htmlFor="tool-website-url" className="text-[15px] font-semibold">Website URL *</label>
+                            <label htmlFor="tool-website-url" className="text-body font-semibold">Website URL *</label>
                             <Input
                                 id="tool-website-url"
                                 required
@@ -301,14 +302,14 @@ export default function SubmitToolPage() {
                                 onChange={(e) => setFormData({ ...formData, websiteUrl: e.target.value })}
                                 className="bg-background"
                             />
-                            <p className="text-[14px] text-muted-foreground">
+                            <p className="text-small text-muted-foreground">
                                 Direct link to the homepage. No tracking parameters.
                             </p>
                         </div>
 
                         <div className="grid gap-4 md:grid-cols-2">
                             <div className="space-y-2">
-                                <label htmlFor="tool-category" className="text-[15px] font-semibold">Category *</label>
+                                <label htmlFor="tool-category" className="text-body font-semibold">Category *</label>
                                 <select
                                     id="tool-category"
                                     required
@@ -327,7 +328,7 @@ export default function SubmitToolPage() {
                             </div>
 
                             <div className="space-y-2">
-                                <label htmlFor="tool-pricing" className="text-[15px] font-semibold">Pricing Model *</label>
+                                <label htmlFor="tool-pricing" className="text-body font-semibold">Pricing Model *</label>
                                 <select
                                     id="tool-pricing"
                                     required
@@ -345,7 +346,7 @@ export default function SubmitToolPage() {
                         </div>
 
                         <div className="space-y-2">
-                            <label htmlFor="tool-email" className="text-[15px] font-semibold">Your Email *</label>
+                            <label htmlFor="tool-email" className="text-body font-semibold">Your Email *</label>
                             <Input
                                 id="tool-email"
                                 required
@@ -355,7 +356,7 @@ export default function SubmitToolPage() {
                                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                 className="bg-background"
                             />
-                            <p className="text-[14px] text-muted-foreground">
+                            <p className="text-small text-muted-foreground">
                                 We&apos;ll use this email to tell you when your submission is approved.
                             </p>
                         </div>
@@ -363,14 +364,14 @@ export default function SubmitToolPage() {
                         <Button
                             type="submit"
                             size="lg"
-                            className="h-12 w-full rounded-none text-[16px] font-semibold"
+                            className="h-12 w-full rounded-none text-body font-semibold"
                             disabled={isSubmitting}
                         >
                             {isSubmitting ? (
                                 "Submitting..."
                             ) : (
                                 <>
-                                    Submit Tool
+                                    Submit tool
                                     <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
                                 </>
                             )}
@@ -378,11 +379,11 @@ export default function SubmitToolPage() {
 
                         <div aria-live="assertive">
                             {errorMessage && (
-                                <p className="bg-background p-4 text-[15px] font-semibold text-destructive">{errorMessage}</p>
+                                <p className="bg-background p-4 text-body font-semibold text-destructive">{errorMessage}</p>
                             )}
                         </div>
 
-                        <p className="text-[14px] text-muted-foreground">
+                        <p className="text-small text-muted-foreground">
                             By submitting, you agree to our{" "}
                             <Link href="/terms" className="underline underline-offset-4">Terms</Link> and{" "}
                             <Link href="/privacy" className="underline underline-offset-4">Privacy Policy</Link>.
@@ -394,7 +395,7 @@ export default function SubmitToolPage() {
                 <section className="my-20">
                     <div className="mb-10">
                         <h2 className={`${H2} mb-3`}>Submission Criteria</h2>
-                        <p className="text-[18px] text-muted-foreground">What we look for in every submission</p>
+                        <p className="text-lead text-muted-foreground">What we look for in every submission</p>
                     </div>
 
                     <div className="grid gap-3 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
@@ -404,12 +405,12 @@ export default function SubmitToolPage() {
                                 <div key={item.title} className="h-full bg-card p-6">
                                     <Icon aria-hidden="true" className="mb-4 h-6 w-6 text-vibe-link" />
                                     <div className="mb-1 flex flex-wrap items-center gap-2">
-                                        <h3 className="text-[18px] font-semibold">{item.title}</h3>
+                                        <h3 className="text-lead font-semibold">{item.title}</h3>
                                         {item.required && (
-                                            <span className="bg-background px-2 py-0.5 text-[13px] font-semibold text-muted-foreground">Required</span>
+                                            <span className="bg-background px-2 py-0.5 text-caption font-semibold text-muted-foreground">Required</span>
                                         )}
                                     </div>
-                                    <p className="text-[16px] leading-normal text-muted-foreground">{item.description}</p>
+                                    <p className="text-body leading-normal text-muted-foreground">{item.description}</p>
                                 </div>
                             );
                         })}
@@ -421,18 +422,18 @@ export default function SubmitToolPage() {
                     <div className="flex items-start gap-4">
                         <AlertCircle aria-hidden="true" className="mt-1 h-6 w-6 shrink-0 text-vibe-link" />
                         <div>
-                            <h3 className="text-[20px] font-semibold">Have more questions?</h3>
-                            <p className="text-[16px] text-muted-foreground">Check our FAQ or contact us directly</p>
+                            <h3 className="text-title font-semibold">Have more questions?</h3>
+                            <p className="text-body text-muted-foreground">Check our FAQ or contact us directly</p>
                         </div>
                     </div>
                     <div className="flex flex-wrap gap-3">
-                        <Button variant="secondary" asChild className="h-11 rounded-none bg-background px-6 text-[16px] font-semibold hover:bg-accent">
+                        <Button variant="secondary" asChild className="h-11 rounded-none bg-background px-6 text-body font-semibold hover:bg-accent">
                             <Link href="/faq">View FAQ</Link>
                         </Button>
-                        <Button asChild className="h-11 rounded-none px-6 text-[16px] font-semibold">
+                        <Button asChild className="h-11 rounded-none px-6 text-body font-semibold">
                             <Link href="/about" className="flex items-center gap-2">
                                 <Mail aria-hidden="true" className="h-4 w-4" />
-                                Contact Us
+                                Contact us
                             </Link>
                         </Button>
                     </div>

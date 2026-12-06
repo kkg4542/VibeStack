@@ -36,7 +36,7 @@ export function RelatedTools({ currentSlug, category, pricing, tools, title = "R
 
     return (
         <section className="mt-24">
-            <h2 className="mb-8 font-display text-[clamp(32px,4vw,56px)] uppercase leading-[0.9] tracking-[-0.005em] text-foreground text-balance">
+            <h2 className="mb-8 font-display display-section text-foreground text-balance">
                 {title}
             </h2>
             <div className="grid grid-cols-1 gap-1 md:grid-cols-3">
@@ -53,11 +53,11 @@ export function RelatedTools({ currentSlug, category, pricing, tools, title = "R
                                     return <Icon aria-hidden="true" className="h-5 w-5" />;
                                 })()}
                             </div>
-                            <span className="truncate text-[14px] text-muted-foreground group-hover:text-vibe-deep group-focus-visible:text-vibe-deep">
+                            <span className="truncate text-small text-muted-foreground group-hover:text-vibe-deep group-focus-visible:text-vibe-deep">
                                 {tool.category}
                             </span>
                         </div>
-                        <h3 className="text-[18px] font-semibold leading-tight group-hover:text-vibe-deep group-focus-visible:text-vibe-deep">
+                        <h3 className="text-lead font-semibold leading-tight group-hover:text-vibe-deep group-focus-visible:text-vibe-deep">
                             {tool.title}
                         </h3>
                         <p className="line-clamp-2 text-base text-muted-foreground group-hover:text-vibe-deep group-focus-visible:text-vibe-deep">

@@ -26,7 +26,7 @@ export default function GlobalError({
           </div>
           
           <div className="space-y-2">
-            <h1 className="font-display uppercase leading-[0.9] text-[clamp(40px,6vw,72px)] text-foreground text-balance">Something went wrong</h1>
+            <h1 className="font-display text-[clamp(40px,6vw,72px)] text-foreground text-balance">Something went wrong</h1>
             <p className="text-base text-muted-foreground">
               We apologize for the inconvenience. Our team has been notified and is working on a fix.
             </p>
@@ -34,8 +34,8 @@ export default function GlobalError({
 
           {process.env.NODE_ENV === "development" && (
             <div className="p-4 bg-secondary rounded-none text-left overflow-auto">
-              <p className="text-[15px] font-mono text-foreground" /* taste-skill-ignore */>{error.message}</p>
-              <pre className="text-[13px] text-muted-foreground mt-2" /* taste-skill-ignore */>{error.stack}</pre>
+              <p className="text-body font-mono text-foreground" /* taste-skill-ignore */>{error.message}</p>
+              <pre className="text-caption text-muted-foreground mt-2" /* taste-skill-ignore */>{error.stack}</pre>
             </div>
           )}
 

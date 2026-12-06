@@ -31,7 +31,7 @@ export function FeaturedSpotlight({ tool }: FeaturedSpotlightProps) {
                 </div>
 
                 <div className="min-w-0 flex-1 text-center md:text-left">
-                    <div className="mb-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[14px] md:justify-start">
+                    <div className="mb-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-small md:justify-start">
                         <span className="bg-vibe-electric px-3 py-1 font-semibold text-vibe-deep">
                             Featured tool
                         </span>
@@ -41,18 +41,18 @@ export function FeaturedSpotlight({ tool }: FeaturedSpotlightProps) {
                         <span className="text-muted-foreground">Partner spotlight</span>
                     </div>
 
-                    <h2 className="mb-4 font-display text-[clamp(32px,4vw,56px)] uppercase leading-[0.9] tracking-[-0.005em] text-foreground text-balance">
+                    <h2 className="mb-4 font-display display-section text-foreground text-balance">
                         {activeTool.title}
                     </h2>
 
-                    <p className="mb-6 max-w-2xl text-[18px] leading-normal text-muted-foreground">
+                    <p className="mb-6 max-w-2xl text-lead leading-normal text-muted-foreground">
                         {activeTool.adCopy || activeTool.description}
                     </p>
 
                     <div className="flex flex-wrap items-center justify-center gap-4 md:justify-start">
                         <Button
                             asChild
-                            className="group h-12 rounded-none bg-vibe-electric px-8 text-[16px] font-semibold text-vibe-deep transition-transform duration-150 hover:bg-vibe-electric/90 active:translate-y-px motion-reduce:transition-none motion-reduce:active:translate-y-0"
+                            className="group h-12 rounded-none bg-vibe-electric px-8 text-body font-semibold text-vibe-deep transition-transform duration-150 hover:bg-vibe-electric/90 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
                         >
                             <Link href={`/tool/${activeTool.slug}`}>
                                 Try it now
@@ -68,7 +68,7 @@ export function FeaturedSpotlight({ tool }: FeaturedSpotlightProps) {
                             toolName={activeTool.title}
                             variant="link"
                         >
-                            Visit Official Site
+                            Visit official site
                         </AffiliateLink>
                     </div>
                 </div>

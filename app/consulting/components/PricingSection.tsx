@@ -51,10 +51,10 @@ export function PricingSection({ handleCheckout, loading }: PricingSectionProps)
     return (
         <Section spacing="large" containerSize="default">
             <div className="mb-12">
-                <h2 className="mb-4 font-display text-balance text-[clamp(32px,4vw,56px)] uppercase leading-[0.9] tracking-[-0.005em] text-foreground">
+                <h2 className="mb-4 font-display text-balance display-section text-foreground">
                     Transparent Pricing
                 </h2>
-                <p className="max-w-[60ch] text-[18px] leading-normal text-muted-foreground">
+                <p className="max-w-[60ch] text-lead leading-normal text-muted-foreground">
                     Simple, straightforward rates with no hidden fees. All packages include detailed analytics and performance tracking.
                 </p>
             </div>
@@ -66,20 +66,20 @@ export function PricingSection({ handleCheckout, loading }: PricingSectionProps)
                         className={`relative flex flex-col p-8 ${plan.highlighted ? "bg-foreground text-background" : "bg-card text-foreground"}`}
                     >
                         {plan.highlighted && (
-                            <span className="absolute right-0 top-0 bg-vibe-electric px-3 py-1.5 text-[14px] font-semibold text-vibe-deep">
-                                Most Popular
+                            <span className="absolute right-0 top-0 bg-vibe-electric px-3 py-1.5 text-small font-semibold text-vibe-deep">
+                                Most popular
                             </span>
                         )}
                         <div className="mb-6">
-                            <h3 className="mb-3 text-[20px] font-semibold">{plan.title}</h3>
+                            <h3 className="mb-3 text-title font-semibold">{plan.title}</h3>
                             <div className="flex items-baseline gap-2">
-                                <span className="font-display text-[48px] uppercase leading-none">Custom</span>
+                                <span className="font-display text-[48px] leading-none">Custom</span>
                                 <span className={plan.highlighted ? "text-background/75" : "text-muted-foreground"}>pricing</span>
                             </div>
                         </div>
                         <ul className="mb-8 space-y-3">
                             {plan.features.map((feature) => (
-                                <li key={feature} className="flex items-start gap-2 text-[15px]">
+                                <li key={feature} className="flex items-start gap-2 text-body">
                                     <Check
                                         aria-hidden="true"
                                         className={`mt-0.5 h-4 w-4 shrink-0 ${plan.highlighted ? "text-vibe-electric" : "text-vibe-link"}`}
@@ -90,18 +90,18 @@ export function PricingSection({ handleCheckout, loading }: PricingSectionProps)
                         </ul>
                         <Button
                             variant={plan.highlighted ? "default" : "secondary"}
-                            className={`mt-auto h-11 w-full rounded-none text-[16px] font-semibold ${plan.highlighted ? "" : "bg-background hover:bg-accent"}`}
+                            className={`mt-auto h-11 w-full rounded-none text-body font-semibold ${plan.highlighted ? "" : "bg-background hover:bg-accent"}`}
                             onClick={() => handleCheckout(plan.placement)}
                             disabled={loading}
                         >
                             {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                            Get Started
+                            Get started
                         </Button>
                     </div>
                 ))}
             </div>
 
-            <p className="mt-8 text-[15px] text-muted-foreground">
+            <p className="mt-8 text-body text-muted-foreground">
                 All prices in USD. Custom packages available for annual commitments.
             </p>
         </Section>

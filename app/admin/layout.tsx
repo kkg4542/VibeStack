@@ -33,8 +33,8 @@ export default async function AdminLayout({
         {/* Sidebar */}
         <aside className="fixed left-0 top-14 z-40 h-[calc(100svh-3.5rem)] w-64 overflow-y-auto bg-card">
           <div className="p-6">
-            <h1 className="font-display text-[32px] uppercase leading-[0.9] tracking-[-0.005em] text-foreground">Vibe Admin</h1>
-            <p className="mt-1 text-[14px] text-muted-foreground">Productivity Lab</p>
+            <h1 className="font-display text-[32px] text-foreground">Vibe Admin</h1>
+            <p className="mt-1 text-small text-muted-foreground">Productivity Lab</p>
           </div>
           <AdminNav />
         </aside>

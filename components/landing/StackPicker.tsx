@@ -153,11 +153,11 @@ export function StackPicker({ stacks }: StackPickerProps) {
                 onClick={(event) => handleClick(event, index)}
                 onKeyDown={(event) => handleKeyDown(event, index)}
                 className={
-                  "font-display relative block overflow-hidden px-4 py-2.5 text-[26px] font-extrabold uppercase leading-none tracking-[-0.005em] " +
+                  "font-display relative block overflow-hidden px-4 py-2.5 text-[26px] leading-none " +
                   "focus-visible:outline-2 focus-visible:-outline-offset-2 " +
                   (isSelected
                     ? "bg-vibe-electric text-vibe-deep focus-visible:outline-vibe-deep"
-                    : "text-[#eff0f1] hover:bg-[#222427] focus-visible:outline-[#eff0f1]")
+                    : "text-foreground hover:bg-card focus-visible:outline-foreground")
                 }
               >
                 {stack.goal}
@@ -184,7 +184,7 @@ export function StackPicker({ stacks }: StackPickerProps) {
       <div
         data-ui
         aria-live={autoplay ? "off" : "polite"}
-        className="min-h-[22rem] bg-[#222427] p-5 md:p-6"
+        className="min-h-[22rem] bg-card p-5 md:p-6"
         {...pauseHandlers}
       >
         <div
@@ -195,16 +195,16 @@ export function StackPicker({ stacks }: StackPickerProps) {
               : undefined
           }
         >
-          <p className="font-display truncate text-[28px] font-extrabold uppercase leading-none tracking-[-0.005em] text-[#eff0f1]">
+          <p className="font-display truncate text-[28px] leading-none text-foreground">
             {selected.name}
           </p>
-          <p className="mt-2 line-clamp-2 text-[18px] font-semibold leading-[1.35] text-[#eff0f1]">
+          <p className="mt-2 line-clamp-2 text-lead font-semibold leading-[1.35] text-foreground">
             {selected.tools.join(" + ")}
           </p>
           <div className="mt-3">
             <a
               href={`/stack/${selected.id}`}
-              className="text-[16px] font-semibold text-vibe-electric underline decoration-2 underline-offset-4 transition-colors hover:text-[#eff0f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#eff0f1] motion-reduce:transition-none"
+              className="text-body font-semibold text-vibe-electric underline decoration-2 underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none"
             >
               Open this stack<span className="sr-only">: {selected.name}</span>
             </a>
@@ -212,7 +212,7 @@ export function StackPicker({ stacks }: StackPickerProps) {
           {selected.steps.length > 0 && (
             <ol
               aria-label={`How to set up ${selected.name}`}
-              className="mt-4 list-decimal space-y-2 pl-5 text-[16px] leading-[1.4] text-[#eff0f1] marker:font-semibold marker:text-[#b0b2b6]"
+              className="mt-4 list-decimal space-y-2 pl-5 text-body leading-[1.4] text-foreground marker:font-semibold marker:text-muted-foreground"
             >
               {selected.steps.slice(0, 3).map((step) => (
                 <li key={step}>

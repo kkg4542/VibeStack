@@ -25,13 +25,13 @@ export const pricingPlans = [
 export const criteria = [
     {
         icon: Zap,
-        title: "Genuine Value",
+        title: "Genuine value",
         description: "Your tool must solve a real problem and provide clear value to developers or creators.",
         required: true
     },
     {
         icon: Shield,
-        title: "Quality Standards",
+        title: "Quality standards",
         description: "The tool should be well-built, reliable, and have a professional appearance.",
         required: true
     },
@@ -43,13 +43,13 @@ export const criteria = [
     },
     {
         icon: Clock,
-        title: "Active Development",
+        title: "Active development",
         description: "The tool should be actively maintained with regular updates and improvements.",
         required: true
     },
     {
         icon: ExternalLink,
-        title: "Working Website",
+        title: "Working website",
         description: "Must have a functional website where users can learn more and try the tool.",
         required: true
     }

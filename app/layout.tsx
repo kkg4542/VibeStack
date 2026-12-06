@@ -11,9 +11,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { SessionProvider } from "next-auth/react";
 import { Toaster } from "@/components/ui/sonner";
-import { ScrollProgress } from "@/components/effects/ScrollProgress";
 import { LazyMotionProvider } from "@/components/providers/LazyMotionProvider";
-import { CustomCursor } from "@/components/effects/CustomCursor";
 
 const publicSans = Public_Sans({
   variable: "--font-public-sans",
@@ -110,7 +108,7 @@ export default function RootLayout({
         <GoogleAnalytics />
       </head>
       <body
-        className={`antialiased bg-background text-foreground selection:bg-vibe-electric/30 selection:text-foreground`}
+        className={`bg-background text-foreground selection:bg-vibe-electric/30 selection:text-foreground`}
         suppressHydrationWarning
       >
         <a
@@ -123,10 +121,6 @@ export default function RootLayout({
           <CsrfProvider>
             <SessionProvider>
               <QueryProvider>
-                <LazyMotionProvider>
-                  <ScrollProgress />
-                  <CustomCursor />
-                </LazyMotionProvider>
                 <Navbar />
                 <main id="main-content">
                   <LazyMotionProvider>

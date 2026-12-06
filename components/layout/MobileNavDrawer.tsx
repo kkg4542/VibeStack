@@ -30,8 +30,8 @@ const FALLBACK_CATEGORIES = CATEGORY_ORDER.slice(0, 4);
 // only exist as icons or the logo on desktop.
 const quickLinks = [
     { href: "/", label: "Home" },
-    { href: "/build", label: "Find Stack" },
-    { href: "/tools", label: "AI Tools" },
+    { href: "/build", label: "Find a stack" },
+    { href: "/tools", label: "AI tools" },
     { href: "/blog", label: "Blog" },
     { href: "/pricing", label: "Pricing" },
     { href: "/faq", label: "FAQ" },
@@ -190,7 +190,7 @@ function DrawerBody({
 
             {/* Header */}
             <div className="flex shrink-0 items-center justify-between bg-background px-4 py-2">
-                <SheetPrimitive.Title className="font-display text-2xl uppercase leading-none tracking-[-0.005em]">
+                <SheetPrimitive.Title className="font-display text-2xl leading-none">
                     VibeStack
                     <span className="sr-only"> navigation menu</span>
                 </SheetPrimitive.Title>
@@ -234,7 +234,7 @@ function DrawerBody({
                                         href={link.href}
                                         onClick={() => handleLinkClick(link.href)}
                                         aria-current={isActive ? "page" : undefined}
-                                        className={`flex items-center justify-between px-4 py-2 font-display text-5xl uppercase leading-[0.88] tracking-[-0.005em] transition-colors ${focusRing} ${isActive
+                                        className={`flex items-center justify-between px-4 py-2 font-display text-5xl transition-colors ${focusRing} ${isActive
                                             ? "bg-vibe-electric text-vibe-deep"
                                             : "text-foreground hover:bg-secondary"
                                             }`}
@@ -254,7 +254,7 @@ function DrawerBody({
                         <button
                             type="button"
                             onClick={onSignIn}
-                            className="inline-flex h-12 w-full items-center justify-center bg-vibe-electric px-6 text-base font-semibold text-vibe-deep transition-colors hover:bg-vibe-electric/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                            className="inline-flex h-12 w-full items-center justify-center bg-vibe-electric px-6 text-base font-semibold text-vibe-deep transition-[color,background-color,transform] hover:bg-vibe-electric/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
                         >
                             Sign In
                         </button>
@@ -279,7 +279,7 @@ function DrawerBody({
                                     <span>{category.label}</span>
                                     <span className="flex items-center gap-2 text-muted-foreground">
                                         {category.count !== null && (
-                                            <span className="text-[13px] tabular-nums">{category.count}</span>
+                                            <span className="text-caption">{category.count}</span>
                                         )}
                                         <ChevronRight className="h-4 w-4" aria-hidden="true" />
                                     </span>
@@ -313,7 +313,7 @@ function DrawerBody({
                                         </span>
                                         <span className="min-w-0 flex-1">
                                             <span className="block truncate font-semibold">{toolItem.title}</span>
-                                            <span className="block text-[13px] text-muted-foreground">{toolItem.category}</span>
+                                            <span className="block text-caption text-muted-foreground">{toolItem.category}</span>
                                         </span>
                                     </Link>
                                 );

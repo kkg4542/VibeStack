@@ -18,7 +18,7 @@ export default function AdminLoginPage() {
         <form action={formAction}>
           <CardHeader className="space-y-3 text-center pt-8">
             <Shield aria-hidden="true" className="mx-auto h-8 w-8 text-vibe-link" />
-            <h1 className="font-display text-[40px] font-semibold uppercase leading-[0.9] tracking-[-0.005em]">VibeStack Admin</h1>
+            <h1 className="font-display text-[40px] font-semibold">VibeStack Admin</h1>
             <CardDescription>
               Enter your credentials to access the management panel
             </CardDescription>
@@ -47,7 +47,7 @@ export default function AdminLoginPage() {
             </div>
             
             {state?.error && (
-              <div className="bg-destructive/10 p-3 text-[15px] font-medium text-destructive">
+              <div className="bg-destructive/10 p-3 text-body font-medium text-destructive">
                 {state.error}
               </div>
             )}

@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { signIn, useSession } from "next-auth/react";
 import { 
     Star, 
@@ -12,32 +11,25 @@ import {
     MessageSquare, 
     ArrowRight,
     Shield,
-    Zap,
 } from "lucide-react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { m } from "framer-motion";
 import { PageBackground, BackgroundPresets } from "@/components/effects/PageBackground";
 
 const benefits = [
     {
         icon: Bookmark,
-        title: "Save Favorites",
+        title: "Save favorites",
         description: "Bookmark your favorite AI tools and stacks for quick access."
     },
     {
         icon: Star,
-        title: "Write Reviews",
+        title: "Write reviews",
         description: "Share your experience and help others find the best tools."
     },
     {
         icon: MessageSquare,
-        title: "Join Community",
+        title: "Join the community",
         description: "Connect with other developers and share recommendations."
-    },
-    {
-        icon: Zap,
-        title: "Personalized",
-        description: "Get AI-powered tool recommendations based on your interests."
     }
 ];
 
@@ -76,93 +68,57 @@ export default function SignInPage() {
             <div className="w-full max-w-5xl">
                 <div className="grid lg:grid-cols-2 gap-8 items-center">
                     {/* Left Side - Benefits */}
-                    <m.div
-                        initial={{ opacity: 1, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.6 }}
-                        className="hidden lg:block"
-                    >
+                    <div className="hidden lg:block">
                         <div className="mb-8">
-                            <p className="text-base font-semibold text-vibe-link mb-4">
-                                Join the community
-                            </p>
-                            <h1 className="font-display uppercase text-[clamp(40px,3.6vw,52px)] leading-[0.88] tracking-[-0.005em] mb-5 text-balance">
-                                Unlock the Full{" "}
-                                <span className="text-vibe-link">
-                                    VibeStack
-                                </span>{" "}
-                                Experience
+                            <h1 className="font-display text-[clamp(40px,3.6vw,52px)] mb-5 text-balance">
+                                Save stacks. Rate tools.
                             </h1>
                             <p className="text-lg text-muted-foreground">
-                                Discover and compare the best AI tools for your workflow.
+                                An account keeps your favorites and reviews in one place. Browsing stays free without one.
                             </p>
                         </div>
 
-                        <div className="space-y-4">
-                            {benefits.map((benefit, index) => {
+                        <ul className="space-y-5">
+                            {benefits.map((benefit) => {
                                 const Icon = benefit.icon;
                                 return (
-                                    <m.div
-                                        key={benefit.title}
-                                        initial={{ opacity: 1, y: 20 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        transition={{ duration: 0.4, delay: 0.2 + index * 0.1 }}
-                                    >
-                                        <Card className="rounded-none bg-card py-0 gap-0">
-                                            <CardContent className="p-4 flex items-start gap-4">
-                                                <Icon className="h-5 w-5 mt-0.5 shrink-0 text-vibe-link" aria-hidden="true" />
-                                                <div>
-                                                    <h3 className="font-semibold mb-1">{benefit.title}</h3>
-                                                    <p className="text-base text-muted-foreground">{benefit.description}</p>
-                                                </div>
-                                            </CardContent>
-                                        </Card>
-                                    </m.div>
+                                    <li key={benefit.title} className="flex items-start gap-4">
+                                        <Icon className="h-5 w-5 mt-0.5 shrink-0 text-vibe-link" aria-hidden="true" />
+                                        <div>
+                                            <p className="font-semibold mb-1">{benefit.title}</p>
+                                            <p className="text-base text-muted-foreground">{benefit.description}</p>
+                                        </div>
+                                    </li>
                                 );
                             })}
-                        </div>
+                        </ul>
 
-                        {/* Value line */}
-                        <m.div
-                            initial={{ opacity: 1, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.4, delay: 0.6 }}
-                            className="mt-8 flex items-center gap-2 text-base text-muted-foreground"
-                        >
-                            <Star className="h-4 w-4 text-vibe-link" />
-                            Save your favorite tools and build your own AI stack — free.
-                        </m.div>
-                    </m.div>
+                        <p className="mt-8 text-base text-muted-foreground">Free. No card.</p>
+                    </div>
 
                     {/* Right Side - Sign In Form */}
-                    <m.div
-                        initial={{ opacity: 1, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.6, delay: 0.2 }}
-                    >
+                    <div>
                         <Card className="relative overflow-hidden rounded-none bg-card py-0 gap-0">
                             <div className="h-1.5 bg-vibe-electric" aria-hidden="true" />
                             <CardContent className="p-8">
                                 {/* Logo & Title */}
                                 <div className="text-center mb-8">
-                                    <h2 className="font-display uppercase text-[clamp(32px,4vw,48px)] leading-[0.88] tracking-[-0.005em] mb-3">Welcome Back</h2>
+                                    <h2 className="font-display text-[clamp(32px,4vw,48px)] mb-3">Sign in</h2>
                                     <p className="text-muted-foreground">
-                                        Sign in to access your favorites and personalized recommendations
+                                        Sign in to keep your favorites and reviews.
                                     </p>
                                 </div>
 
                                 {/* Error Message */}
                                 {error && (
-                                    <m.div 
-                                        initial={{ opacity: 1, y: -10 }}
-                                        animate={{ opacity: 1, y: 0 }}
+                                    <div
                                         role="alert"
                                         className="mb-6 p-4 rounded-none bg-secondary text-destructive text-base"
                                     >
                                         {error === "OAuthAccountNotLinked"
                                             ? "This email is already associated with another account. Please sign in with the original provider."
                                             : "An error occurred during sign in. Please try again."}
-                                    </m.div>
+                                    </div>
                                 )}
 
                                 {/* Social Login Buttons */}
@@ -238,7 +194,7 @@ export default function SignInPage() {
                                 </div>
 
                                 {/* Divider */}
-                                <p className="my-5 text-center text-[13px] text-muted-foreground">or</p>
+                                <p className="my-5 text-center text-caption text-muted-foreground">or</p>
 
                                 {/* Guest Mode */}
                                 <Button
@@ -246,12 +202,12 @@ export default function SignInPage() {
                                     onClick={handleGuestMode}
                                     className="w-full h-12 rounded-none text-base"
                                 >
-                                    Continue as Guest
+                                    Continue as guest
                                     <ArrowRight className="ml-2 h-4 w-4" />
                                 </Button>
 
                                 {/* Terms */}
-                                <p className="mt-6 text-center text-[13px] text-muted-foreground">
+                                <p className="mt-6 text-center text-caption text-muted-foreground">
                                     By clicking continue, you agree to our{" "}
                                     <Link href="/terms" className="underline hover:text-foreground">Terms of Service</Link>
                                     {" "}and{" "}
@@ -259,7 +215,7 @@ export default function SignInPage() {
                                 </p>
 
                                 {/* Security Badge */}
-                                <div className="mt-6 flex items-center justify-center gap-2 text-[13px] text-muted-foreground">
+                                <div className="mt-6 flex items-center justify-center gap-2 text-caption text-muted-foreground">
                                     <Shield className="h-4 w-4" />
                                     <span>Secured with industry-standard encryption</span>
                                 </div>
@@ -269,7 +225,7 @@ export default function SignInPage() {
                         {/* Mobile Benefits (visible only on mobile) */}
                         <div className="lg:hidden mt-8">
                             <div className="grid grid-cols-2 gap-3">
-                                {benefits.slice(0, 4).map((benefit) => {
+                                {benefits.map((benefit) => {
                                     const Icon = benefit.icon;
                                     return (
                                         <div key={benefit.title} className="flex items-center gap-2 text-base">
@@ -280,7 +236,7 @@ export default function SignInPage() {
                                 })}
                             </div>
                         </div>
-                    </m.div>
+                    </div>
                 </div>
             </div>
         </PageBackground>

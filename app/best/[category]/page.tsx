@@ -114,7 +114,7 @@ export default async function BestCategoryPage({
 
       <Section spacing="default" containerSize="small">
         {/* Breadcrumb */}
-        <nav className="mb-10 flex flex-wrap items-center gap-1 text-[14px] text-muted-foreground">
+        <nav className="mb-10 flex flex-wrap items-center gap-1 text-small text-muted-foreground">
           <Link href="/" className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link">Home</Link>
           <ChevronRight aria-hidden="true" className="h-3.5 w-3.5" />
           <Link href="/tools" className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link">Tools</Link>
@@ -124,22 +124,22 @@ export default async function BestCategoryPage({
 
         {/* Hero */}
         <header className="mb-16">
-          <p className="mb-6 text-[16px] font-semibold text-vibe-link">
+          <p className="mb-6 text-body font-semibold text-vibe-link">
             Updated for 2026
           </p>
           <h1 className="mb-8 font-display text-[clamp(32px,6vw,88px)] text-balance text-foreground">
             {copy.heading}{" "}
             <span className="text-muted-foreground">— Ranked</span>
           </h1>
-          <p className="text-[18px] leading-normal text-muted-foreground sm:text-[20px]">{copy.intro}</p>
+          <p className="text-lead leading-normal text-muted-foreground sm:text-title">{copy.intro}</p>
         </header>
 
         {/* Buying guide */}
         <section className="mb-16 bg-card p-6 md:p-8">
-          <h2 className="mb-4 text-[20px] font-semibold">How we picked</h2>
+          <h2 className="mb-4 text-title font-semibold">How we picked</h2>
           <ul className="space-y-2.5">
             {copy.buyingGuide.map((g) => (
-              <li key={g} className="flex items-start gap-2 text-[16px] leading-normal text-muted-foreground">
+              <li key={g} className="flex items-start gap-2 text-body leading-normal text-muted-foreground">
                 <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-foreground" />
                 <span>{g}</span>
               </li>
@@ -150,11 +150,11 @@ export default async function BestCategoryPage({
         {/* At-a-glance comparison table */}
         {ranked.length > 0 ? (
           <section className="mb-16">
-            <h2 className="mb-6 font-display text-[clamp(32px,4vw,56px)] text-foreground">At a glance</h2>
+            <h2 className="mb-6 font-display display-section text-foreground">At a glance</h2>
             <div className="overflow-x-auto">
-              <table className="w-full border-separate border-spacing-y-1 text-left text-[16px]">
+              <table className="w-full border-separate border-spacing-y-1 text-left text-body">
                 <thead>
-                  <tr className="bg-secondary text-[14px] text-muted-foreground">
+                  <tr className="bg-secondary text-small text-muted-foreground">
                     <th scope="col" className="px-4 py-3 font-semibold">#</th>
                     <th scope="col" className="px-4 py-3 font-semibold">Tool</th>
                     <th scope="col" className="px-4 py-3 font-semibold">Pricing</th>
@@ -184,7 +184,7 @@ export default async function BestCategoryPage({
 
         {/* Ranked list */}
         {ranked.length === 0 ? (
-          <p className="mb-16 text-[16px] text-muted-foreground">
+          <p className="mb-16 text-body text-muted-foreground">
             We&apos;re still curating tools for this category.{" "}
             <Link href="/tools" className="font-semibold text-vibe-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link">Browse all tools</Link>.
           </p>
@@ -196,7 +196,7 @@ export default async function BestCategoryPage({
                 className="bg-card p-6 md:p-8"
               >
                 <div className="flex items-start gap-4 mb-4">
-                  <div className="min-w-12 shrink-0 font-display text-[clamp(40px,5vw,64px)] tabular-nums text-vibe-link">
+                  <div className="min-w-12 shrink-0 font-display text-[clamp(40px,5vw,64px)] text-vibe-link">
                     {i + 1}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -205,14 +205,14 @@ export default async function BestCategoryPage({
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-secondary text-foreground">
                         <ToolIconRenderer slug={tool.slug} className="h-5 w-5" />
                       </span>
-                      <h2 className="text-[24px] font-semibold">
+                      <h2 className="text-heading font-semibold">
                         <Link href={`/tool/${tool.slug}`} className="transition-colors hover:text-vibe-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link">
                           {tool.title}
                         </Link>
                       </h2>
-                      <span className="ml-auto shrink-0 bg-secondary px-3 py-1 text-[14px] font-semibold text-foreground">{tool.pricing}</span>
+                      <span className="ml-auto shrink-0 bg-secondary px-3 py-1 text-small font-semibold text-foreground">{tool.pricing}</span>
                     </div>
-                    <p className="text-[16px] leading-normal text-muted-foreground">{tool.description}</p>
+                    <p className="text-body leading-normal text-muted-foreground">{tool.description}</p>
                   </div>
                 </div>
 
@@ -221,10 +221,10 @@ export default async function BestCategoryPage({
                   <div className="mb-6 grid gap-1 sm:grid-cols-2">
                     {tool.pros?.length ? (
                       <div className="bg-secondary p-4">
-                        <h3 className="mb-2 text-[16px] font-semibold text-foreground">Pros</h3>
+                        <h3 className="mb-2 text-body font-semibold text-foreground">Pros</h3>
                         <ul className="space-y-1.5">
                           {tool.pros.slice(0, 3).map((p) => (
-                            <li key={p} className="flex items-start gap-2 text-[16px]">
+                            <li key={p} className="flex items-start gap-2 text-body">
                               <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-foreground" />
                               <span>{p}</span>
                             </li>
@@ -234,10 +234,10 @@ export default async function BestCategoryPage({
                     ) : null}
                     {tool.cons?.length ? (
                       <div className="bg-secondary p-4">
-                        <h3 className="mb-2 text-[16px] font-semibold text-foreground">Cons</h3>
+                        <h3 className="mb-2 text-body font-semibold text-foreground">Cons</h3>
                         <ul className="space-y-1.5">
                           {tool.cons.slice(0, 3).map((c) => (
-                            <li key={c} className="flex items-start gap-2 text-[16px]">
+                            <li key={c} className="flex items-start gap-2 text-body">
                               <X aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" />
                               <span>{c}</span>
                             </li>
@@ -258,7 +258,7 @@ export default async function BestCategoryPage({
                   >
                     Visit {tool.title}
                   </AffiliateLink>
-                  <Button asChild variant="ghost" size="sm" className="h-10 rounded-none px-4 text-[16px] font-semibold">
+                  <Button asChild variant="ghost" size="sm" className="h-10 rounded-none px-4 text-body font-semibold">
                     <Link href={`/tool/${tool.slug}`}>
                       Read full review
                       <ArrowRight aria-hidden="true" className="ml-1.5 h-4 w-4" />
@@ -273,8 +273,8 @@ export default async function BestCategoryPage({
         {/* Long-form editorial body */}
         {copy.body?.length ? (
           <section className="mb-16">
-            <h2 className="mb-6 font-display text-[clamp(32px,4vw,56px)] text-foreground">How to choose</h2>
-            <div className="space-y-4 text-[16px] leading-normal text-muted-foreground [&_a]:font-semibold [&_a]:text-vibe-link [&_a]:hover:underline [&_strong]:text-foreground">
+            <h2 className="mb-6 font-display display-section text-foreground">How to choose</h2>
+            <div className="space-y-4 text-body leading-normal text-muted-foreground [&_a]:font-semibold [&_a]:text-vibe-link [&_a]:hover:underline [&_strong]:text-foreground">
               {copy.body.map((para, i) => (
                 <p key={i} dangerouslySetInnerHTML={{ __html: para }} />
               ))}
@@ -284,7 +284,7 @@ export default async function BestCategoryPage({
 
         {/* FAQ */}
         <section className="mb-16">
-          <h2 className="mb-6 font-display text-[clamp(32px,4vw,56px)] text-foreground">Frequently asked questions</h2>
+          <h2 className="mb-6 font-display display-section text-foreground">Frequently asked questions</h2>
           <div className="space-y-1">
             {copy.faqs.map((f) => (
               <SimpleAccordionItem key={f.q} title={f.q}>
@@ -296,13 +296,13 @@ export default async function BestCategoryPage({
 
         {/* Cross-links to other category pages */}
         <section className="mb-16">
-          <h2 className="mb-4 text-[20px] font-semibold">More best-of guides</h2>
+          <h2 className="mb-4 text-title font-semibold">More best-of guides</h2>
           <div className="flex flex-wrap gap-1">
             {BEST_CATEGORIES.filter((c) => c.slug !== copy.slug).map((c) => (
               <Link
                 key={c.slug}
                 href={`/best/${c.slug}`}
-                className="inline-flex items-center gap-1.5 bg-card px-4 py-2.5 text-[16px] font-semibold text-foreground transition-colors duration-150 hover:bg-vibe-electric hover:text-vibe-deep focus-visible:bg-vibe-electric focus-visible:text-vibe-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none"
+                className="inline-flex items-center gap-1.5 bg-card px-4 py-2.5 text-body font-semibold text-foreground transition-colors duration-150 hover:bg-vibe-electric hover:text-vibe-deep focus-visible:bg-vibe-electric focus-visible:text-vibe-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none"
               >
                 {c.heading}
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />

@@ -6,7 +6,6 @@ import {
     Search,
     Home,
     ArrowLeft,
-    Sparkles,
     Wrench
 } from "lucide-react";
 import { SearchInput } from "@/components/ui/search-input";
@@ -36,7 +35,7 @@ export default function NotFound() {
     const latestPosts = blogPosts.slice(0, 2);
 
     const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link";
-    const btn = "h-12 rounded-none px-6 text-[16px] font-semibold";
+    const btn = "h-12 rounded-none px-6 text-body font-semibold";
 
     return (
         <PageBackground {...BackgroundPresets.content}>
@@ -50,13 +49,13 @@ export default function NotFound() {
                         404
                     </p>
 
-                    <p className="mb-4 text-[16px] font-semibold text-muted-foreground">Lost in the Stack?</p>
+                    <p className="mb-4 text-body font-semibold text-muted-foreground">Lost in the Stack?</p>
 
-                    <h1 className="mb-6 font-display text-balance text-[clamp(40px,6vw,96px)] uppercase leading-[0.88] tracking-[-0.005em] text-foreground">
+                    <h1 className="mb-6 font-display text-balance display-page text-foreground">
                         Page Not Found
                     </h1>
 
-                    <p className="mb-10 max-w-[60ch] text-[18px] leading-normal text-muted-foreground">
+                    <p className="mb-10 max-w-[60ch] text-lead leading-normal text-muted-foreground">
                         Oops! Looks like this page wandered off into the digital void.
                         But don&apos;t worry, we&apos;ve got plenty of other great content for you!
                     </p>
@@ -86,21 +85,20 @@ export default function NotFound() {
                         <Button asChild variant="default" className={btn}>
                             <Link href="/">
                                 <Home aria-hidden="true" className="mr-2 h-4 w-4" />
-                                Go Home
+                                Go home
                             </Link>
                         </Button>
 
                         <Button asChild variant="secondary" className={`${btn} hover:bg-accent`}>
                             <Link href="/tools">
                                 <Wrench aria-hidden="true" className="mr-2 h-4 w-4" />
-                                Browse Tools
+                                Browse tools
                             </Link>
                         </Button>
 
                         <Button asChild variant="secondary" className={`${btn} hover:bg-accent`}>
                             <Link href="/build">
-                                <Sparkles aria-hidden="true" className="mr-2 h-4 w-4" />
-                                AI Stack Finder
+                                Find your stack
                             </Link>
                         </Button>
                     </div>
@@ -110,7 +108,7 @@ export default function NotFound() {
                 <div className="grid gap-10 md:grid-cols-2 md:gap-6">
                     {/* Popular tools */}
                     <div>
-                        <h2 className="mb-6 text-[24px] font-semibold">Popular Tools</h2>
+                        <h2 className="mb-6 text-heading font-semibold">Popular Tools</h2>
                         <div className="space-y-2">
                             {featuredTools.map((tool: Tool) => (
                                 <Link
@@ -125,14 +123,14 @@ export default function NotFound() {
                                         })()}
                                     </div>
                                     <div className="min-w-0 flex-1">
-                                        <h3 className="text-[17px] font-semibold decoration-vibe-electric decoration-2 underline-offset-4 group-hover:underline">
+                                        <h3 className="text-lead font-semibold decoration-vibe-electric decoration-2 underline-offset-4 group-hover:underline">
                                             {tool.title}
                                         </h3>
-                                        <p className="line-clamp-1 text-[15px] text-muted-foreground">
+                                        <p className="line-clamp-1 text-body text-muted-foreground">
                                             {tool.description}
                                         </p>
                                     </div>
-                                    <span className="shrink-0 text-[14px] text-muted-foreground">
+                                    <span className="shrink-0 text-small text-muted-foreground">
                                         {tool.category}
                                     </span>
                                 </Link>
@@ -142,7 +140,7 @@ export default function NotFound() {
 
                     {/* Latest articles */}
                     <div>
-                        <h2 className="mb-6 text-[24px] font-semibold">Latest Articles</h2>
+                        <h2 className="mb-6 text-heading font-semibold">Latest Articles</h2>
                         <div className="space-y-2">
                             {latestPosts.map((post) => (
                                 <Link
@@ -150,13 +148,13 @@ export default function NotFound() {
                                     href={`/blog/${post.slug}`}
                                     className={`group block bg-card p-4 transition-colors duration-150 hover:bg-accent ${focus}`}
                                 >
-                                    <p className="mb-1 text-[14px] font-semibold text-vibe-link">
+                                    <p className="mb-1 text-small font-semibold text-vibe-link">
                                         {post.category}
                                     </p>
-                                    <h3 className="line-clamp-2 text-[17px] font-semibold decoration-vibe-electric decoration-2 underline-offset-4 group-hover:underline">
+                                    <h3 className="line-clamp-2 text-lead font-semibold decoration-vibe-electric decoration-2 underline-offset-4 group-hover:underline">
                                         {post.title}
                                     </h3>
-                                    <p className="mt-1 text-[14px] text-muted-foreground">
+                                    <p className="mt-1 text-small text-muted-foreground">
                                         {post.date}
                                     </p>
                                 </Link>
@@ -167,21 +165,21 @@ export default function NotFound() {
 
                 {/* Helpful links */}
                 <div className="mt-16 flex flex-col justify-between gap-4 bg-card p-6 md:flex-row md:items-center">
-                    <p className="text-[17px] text-foreground">
+                    <p className="text-lead text-foreground">
                         Can&apos;t find what you&apos;re looking for?
                     </p>
                     <div className="flex flex-wrap gap-3">
-                        <Button variant="secondary" className="h-11 rounded-none bg-background px-5 text-[16px] font-semibold hover:bg-accent" asChild>
+                        <Button variant="secondary" className="h-11 rounded-none bg-background px-5 text-body font-semibold hover:bg-accent" asChild>
                             <Link href="/search">
                                 <Search aria-hidden="true" className="mr-2 h-4 w-4" />
-                                Advanced Search
+                                Advanced search
                             </Link>
                         </Button>
                         <Link
                             href="/about"
-                            className={`inline-flex h-11 items-center px-3 text-[16px] font-semibold text-vibe-link underline-offset-4 hover:underline ${focus}`}
+                            className={`inline-flex h-11 items-center px-3 text-body font-semibold text-vibe-link underline-offset-4 hover:underline ${focus}`}
                         >
-                            Contact Support
+                            Contact support
                             <ArrowLeft aria-hidden="true" className="ml-2 h-4 w-4 rotate-180" />
                         </Link>
                     </div>

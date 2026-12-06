@@ -97,8 +97,8 @@ export function QuizLeadCapture({
       <div className="mb-8 flex items-start gap-4 bg-background p-6" role="status">
         <CheckCircle2 className="mt-1 h-6 w-6 shrink-0 text-vibe-link" aria-hidden="true" />
         <div>
-          <h3 className="mb-1 text-[18px] font-semibold text-foreground">{successMessage}</h3>
-          <p className="text-[16px] text-muted-foreground">
+          <h3 className="mb-1 text-lead font-semibold text-foreground">{successMessage}</h3>
+          <p className="text-body text-muted-foreground">
             You&apos;ll get the weekly VibeStack newsletter with new AI tools. Your{" "}
             <span className="font-semibold text-foreground">{stackName}</span> result stays on this page.
           </p>
@@ -114,7 +114,7 @@ export function QuizLeadCapture({
           <h3 className="mb-1 text-[clamp(20px,2.4vw,24px)] font-semibold leading-tight">
             Get the weekly AI tool newsletter
           </h3>
-          <p className="mb-4 text-[16px] opacity-80 md:mb-0">
+          <p className="mb-4 text-body opacity-80 md:mb-0">
             New AI tools in your inbox, once a week. No spam.
           </p>
         </div>
@@ -133,13 +133,13 @@ export function QuizLeadCapture({
               onChange={(e) => setEmail(e.target.value)}
               disabled={isSubmitting}
               required
-              className="h-12 rounded-none border-0 bg-background pl-9 text-[16px] text-foreground focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-electric"
+              className="h-12 rounded-none border-0 bg-background pl-9 text-body text-foreground focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-electric"
             />
           </div>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-none bg-vibe-electric px-6 text-[16px] font-semibold text-vibe-deep transition-colors hover:bg-[#e8401a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-electric disabled:opacity-60"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-none bg-vibe-electric px-6 text-body font-semibold text-vibe-deep transition-[color,background-color,transform] hover:bg-vibe-electric-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-electric disabled:opacity-60 duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
           >
             {isSubmitting ? (
               <>
@@ -158,7 +158,7 @@ export function QuizLeadCapture({
 
       <div aria-live="assertive">
         {errorMessage && (
-          <p className="mt-3 text-[14px] font-semibold text-background">
+          <p className="mt-3 text-small font-semibold text-background">
             {errorMessage}
           </p>
         )}

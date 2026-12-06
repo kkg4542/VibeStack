@@ -65,7 +65,7 @@ export default async function AdminToolsPage() {
                   </td>
                   <td className="px-4 py-3">
                     {tool.isFeatured ? (
-                      <Badge variant="secondary" className="rounded-none bg-secondary text-[13px] font-semibold text-warning">
+                      <Badge variant="secondary" className="rounded-none bg-secondary text-caption font-semibold text-warning">
                         Featured
                       </Badge>
                     ) : (

@@ -40,14 +40,14 @@ export function BlogInlineCallout({ postSlug, callout }: BlogInlineCalloutProps)
             data-blog-callout
             className="not-prose my-12 bg-card p-6 sm:p-8"
         >
-            <p className="text-[15px] font-semibold text-vibe-link">{copy.eyebrow}</p>
-            <p className="mt-2 text-[18px] leading-normal text-foreground">{copy.body(callout.label)}</p>
+            <p className="text-body font-semibold text-vibe-link">{copy.eyebrow}</p>
+            <p className="mt-2 text-lead leading-normal text-foreground">{copy.body(callout.label)}</p>
             <BlogTrackedLink
                 href={callout.href}
                 postSlug={postSlug}
                 placement="inline"
                 targetType={callout.kind}
-                className="group mt-4 inline-flex items-center text-[16px] font-semibold text-vibe-link underline-offset-4 hover:underline hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vibe-link"
+                className="group mt-4 inline-flex items-center text-body font-semibold text-vibe-link underline-offset-4 hover:underline hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vibe-link"
             >
                 {copy.cta}
                 <ArrowRight

@@ -40,7 +40,7 @@ export function FeaturedStacks({ stacks, freePlanById = {} }: FeaturedStacksProp
           </h2>
           <Link
             href="/build"
-            className="group inline-flex items-center gap-1.5 text-[18px] font-semibold text-vibe-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vibe-link"
+            className="group inline-flex items-center gap-1.5 text-lead font-semibold text-vibe-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vibe-link"
           >
             Build your own
             <ArrowRight
@@ -70,15 +70,15 @@ export function FeaturedStacks({ stacks, freePlanById = {} }: FeaturedStacksProp
                     {stack.name}
                   </span>
                   <span className="flex shrink-0 flex-col items-end text-right md:order-3 md:justify-self-end">
-                    <span className="font-display text-[clamp(32px,4.2vw,64px)] tabular-nums text-vibe-link group-hover:text-vibe-deep group-focus-visible:text-vibe-deep">
+                    <span className="font-display text-[clamp(32px,4.2vw,64px)] text-vibe-link group-hover:text-vibe-deep group-focus-visible:text-vibe-deep">
                       {freePlan ? `${freePlan.free}/${freePlan.total}` : stack.tools.length}
                     </span>
-                    <span className="text-[16px] leading-none text-foreground group-hover:text-vibe-deep group-focus-visible:text-vibe-deep">
+                    <span className="text-body leading-none text-foreground group-hover:text-vibe-deep group-focus-visible:text-vibe-deep">
                       {freePlan ? "with a free plan" : stack.tools.length === 1 ? "tool" : "tools"}
                     </span>
                   </span>
                 </span>
-                <span className="text-[18px] leading-normal text-foreground group-hover:text-vibe-deep group-focus-visible:text-vibe-deep md:order-2">
+                <span className="text-lead leading-normal text-foreground group-hover:text-vibe-deep group-focus-visible:text-vibe-deep md:order-2">
                   {stack.tools.map((tool) => tool.name).join(" + ")}
                 </span>
               </Container>

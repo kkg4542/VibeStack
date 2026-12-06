@@ -36,10 +36,10 @@ interface StackDetailClientProps {
 // section is visible in the SSR HTML and with JS off. The only motion is the
 // CSS scroll-driven `.reveal` (never below opacity .35, off under reduced
 // motion).
-const sectionHeading = "font-display text-[clamp(32px,4vw,56px)] leading-[0.88] text-foreground mb-6";
+const sectionHeading = "font-display display-section text-foreground mb-6";
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link";
 const squareButton = cn(
-    "inline-flex h-12 items-center justify-center gap-2 rounded-none px-6 text-[16px] font-semibold transition-colors",
+    "inline-flex h-12 items-center justify-center gap-2 rounded-none px-6 text-body font-semibold transition-[color,background-color,transform] duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100",
     focusRing
 );
 
@@ -78,7 +78,7 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                 <Link
                     href="/build"
                     className={cn(
-                        "group mb-8 inline-flex items-center text-[16px] text-muted-foreground transition-colors hover:text-foreground",
+                        "group mb-8 inline-flex items-center text-body text-muted-foreground transition-colors hover:text-foreground",
                         focusRing
                     )}
                 >
@@ -97,18 +97,18 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                         {/* Tags */}
                         <ul className="mb-6 flex flex-wrap gap-2">
                             {stack.tags.map((tag) => (
-                                <li key={tag} className="bg-secondary px-3 py-1 text-[14px] text-foreground">
+                                <li key={tag} className="bg-secondary px-3 py-1 text-small text-foreground">
                                     {tag}
                                 </li>
                             ))}
                         </ul>
 
                         {/* Title (stack.color is a neutral token since direction B) */}
-                        <h1 className={cn("font-display mb-6 text-[clamp(40px,6vw,96px)] leading-[0.88] text-balance", stack.color)}>
+                        <h1 className={cn("font-display mb-6 display-page text-balance", stack.color)}>
                             {stack.name}
                         </h1>
 
-                        <p className="mb-8 max-w-3xl text-[20px] leading-normal text-muted-foreground">
+                        <p className="mb-8 max-w-3xl text-title leading-normal text-muted-foreground">
                             {stack.description}
                         </p>
 
@@ -116,19 +116,19 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                         <dl className="mb-10 flex flex-wrap gap-x-10 gap-y-4">
                             {freeCount !== null && (
                                 <div>
-                                    <dt className="text-[14px] text-muted-foreground">With a free plan</dt>
-                                    <dd className="font-display text-[40px] leading-none tabular-nums text-foreground">
+                                    <dt className="text-small text-muted-foreground">With a free plan</dt>
+                                    <dd className="font-display text-[40px] leading-none text-foreground">
                                         {freeCount}/{totalTools}
                                     </dd>
                                 </div>
                             )}
                             <div>
-                                <dt className="text-[14px] text-muted-foreground">Tools</dt>
-                                <dd className="font-display text-[40px] leading-none tabular-nums text-foreground">{stackTools.length}</dd>
+                                <dt className="text-small text-muted-foreground">Tools</dt>
+                                <dd className="font-display text-[40px] leading-none text-foreground">{stackTools.length}</dd>
                             </div>
                             <div>
-                                <dt className="text-[14px] text-muted-foreground">Steps</dt>
-                                <dd className="font-display text-[40px] leading-none tabular-nums text-foreground">{stack.workflow.length}</dd>
+                                <dt className="text-small text-muted-foreground">Steps</dt>
+                                <dd className="font-display text-[40px] leading-none text-foreground">{stack.workflow.length}</dd>
                             </div>
                         </dl>
 
@@ -141,7 +141,7 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                                 className={cn(
                                     squareButton,
                                     isFavorite
-                                        ? "bg-vibe-electric text-vibe-deep hover:bg-[#e8401a]"
+                                        ? "bg-vibe-electric text-vibe-deep hover:bg-vibe-electric-hover"
                                         : "bg-secondary text-foreground hover:bg-muted"
                                 )}
                             >
@@ -155,7 +155,7 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                                 href="/build"
                                 className={cn(squareButton, "bg-secondary text-foreground hover:bg-muted")}
                             >
-                                Find Another
+                                Find another
                             </Link>
                         </div>
 
@@ -172,11 +172,11 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                     {/* Free-plan summary: the page's one orange field */}
                     {freeCount !== null && (
                         <div className="flex flex-col justify-end bg-vibe-electric p-8 text-vibe-deep">
-                            <h2 className="text-[16px] font-semibold">Free plans</h2>
-                            <div className="font-display my-3 text-[clamp(56px,6vw,88px)] leading-[0.88] tabular-nums">
+                            <h2 className="text-body font-semibold">Free plans</h2>
+                            <div className="font-display my-3 text-[clamp(56px,6vw,88px)]">
                                 {freeCount}/{totalTools}
                             </div>
-                            <p className="text-[16px] leading-normal">
+                            <p className="text-body leading-normal">
                                 {freeCount === 1 ? "tool in this stack offers" : "tools in this stack offer"} a free plan, per each tool&apos;s own page
                             </p>
                         </div>
@@ -190,7 +190,7 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                         <section className="reveal">
                             <h2 className={sectionHeading}>About This Stack</h2>
                             <div className="bg-card p-8">
-                                <p className="text-[18px] leading-relaxed text-muted-foreground">
+                                <p className="text-lead leading-relaxed text-muted-foreground">
                                     {stack.longDescription}
                                 </p>
                             </div>
@@ -208,10 +208,10 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                                             index % 2 === 0 ? "bg-card" : "bg-background"
                                         )}
                                     >
-                                        <span className="font-display w-10 shrink-0 text-[40px] leading-none tabular-nums text-vibe-link">
+                                        <span className="font-display w-10 shrink-0 text-[40px] leading-none text-vibe-link">
                                             {index + 1}
                                         </span>
-                                        <p className="flex-1 text-[18px] leading-relaxed text-foreground">{step}</p>
+                                        <p className="flex-1 text-lead leading-relaxed text-foreground">{step}</p>
                                     </li>
                                 ))}
                             </ol>
@@ -239,12 +239,12 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                                                 </div>
                                                 <ArrowRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-vibe-link motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
                                             </div>
-                                            <h3 className="mb-1 text-[18px] font-semibold text-foreground">{tool.title}</h3>
-                                            <p className="mb-3 text-[14px] text-muted-foreground">{tool.category}</p>
-                                            <p className="mb-4 line-clamp-2 text-[16px] text-muted-foreground">
+                                            <h3 className="mb-1 text-lead font-semibold text-foreground">{tool.title}</h3>
+                                            <p className="mb-3 text-small text-muted-foreground">{tool.category}</p>
+                                            <p className="mb-4 line-clamp-2 text-body text-muted-foreground">
                                                 {tool.description}
                                             </p>
-                                            <span className="mt-auto w-fit bg-secondary px-3 py-1 text-[14px] text-foreground group-hover:bg-background">
+                                            <span className="mt-auto w-fit bg-secondary px-3 py-1 text-small text-foreground group-hover:bg-background">
                                                 {tool.pricing}
                                             </span>
                                         </Link>
@@ -258,7 +258,7 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                             <h2 className={sectionHeading}>Ideal For</h2>
                             <ul className="flex flex-wrap gap-3">
                                 {stack.idealFor.map((item) => (
-                                    <li key={item} className="inline-flex items-center bg-card px-5 py-2.5 text-[16px] text-foreground">
+                                    <li key={item} className="inline-flex items-center bg-card px-5 py-2.5 text-body text-foreground">
                                         <Check className="mr-2 h-4 w-4 text-vibe-link" aria-hidden="true" />
                                         {item}
                                     </li>
@@ -271,22 +271,22 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                     <aside className="space-y-6">
                         {/* CTA: inverse field */}
                         <div className="bg-foreground p-6 text-background lg:sticky lg:top-24">
-                            <h3 className="mb-4 text-[20px] font-semibold">Ready to Build?</h3>
-                            <p className="mb-6 text-[16px] leading-normal opacity-80">
+                            <h3 className="mb-4 text-title font-semibold">Ready to Build?</h3>
+                            <p className="mb-6 text-body leading-normal opacity-80">
                                 Start using this stack today and accelerate your development workflow.
                             </p>
                             <div className="space-y-3">
                                 <Link
                                     href="/build"
-                                    className={cn(squareButton, "w-full bg-vibe-electric text-vibe-deep hover:bg-[#e8401a]")}
+                                    className={cn(squareButton, "w-full bg-vibe-electric text-vibe-deep hover:bg-vibe-electric-hover")}
                                 >
-                                    Find Your Stack
+                                    Find your stack
                                 </Link>
                                 <Link
                                     href="/tools"
                                     className={cn(squareButton, "w-full bg-background text-foreground hover:bg-card")}
                                 >
-                                    Browse All Tools
+                                    Browse all tools
                                 </Link>
                             </div>
                         </div>
@@ -294,7 +294,7 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                         {/* Curator Profile */}
                         {stack.curatedBy && (
                             <div className="bg-card p-6">
-                                <h3 className="mb-4 text-[16px] font-semibold">Curated By</h3>
+                                <h3 className="mb-4 text-body font-semibold">Curated By</h3>
                                 <div className="flex items-center gap-4">
                                     <Avatar className="h-12 w-12">
                                         <AvatarImage src={stack.curatedBy.avatar} alt={stack.curatedBy.name} />
@@ -303,8 +303,8 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                                         </AvatarFallback>
                                     </Avatar>
                                     <div>
-                                        <div className="text-[16px] font-semibold text-foreground">{stack.curatedBy.name}</div>
-                                        <div className="text-[14px] text-muted-foreground">{stack.curatedBy.role}</div>
+                                        <div className="text-body font-semibold text-foreground">{stack.curatedBy.name}</div>
+                                        <div className="text-small text-muted-foreground">{stack.curatedBy.role}</div>
                                     </div>
                                 </div>
                             </div>
@@ -312,15 +312,15 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
 
                         {/* Stack Stats */}
                         <div className="bg-card p-6">
-                            <h3 className="mb-4 text-[16px] font-semibold">Stack Stats</h3>
+                            <h3 className="mb-4 text-body font-semibold">Stack Stats</h3>
                             <dl className="space-y-1">
                                 {[
                                     { label: "Tools", value: stackTools.length },
                                     ...(freeCount !== null
                                         ? [{ label: "With a free plan", value: `${freeCount} of ${totalTools}` }]
                                         : []),
-                                    { label: "Workflow Steps", value: stack.workflow.length },
-                                    { label: "Target Users", value: `${stack.idealFor.length} types` },
+                                    { label: "Workflow steps", value: stack.workflow.length },
+                                    { label: "Target users", value: `${stack.idealFor.length} types` },
                                 ].map((row, index) => (
                                     <div
                                         key={row.label}
@@ -329,8 +329,8 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
                                             index % 2 === 0 ? "bg-background" : "bg-card"
                                         )}
                                     >
-                                        <dt className="text-[14px] text-muted-foreground">{row.label}</dt>
-                                        <dd className="text-[16px] font-semibold text-foreground">{row.value}</dd>
+                                        <dt className="text-small text-muted-foreground">{row.label}</dt>
+                                        <dd className="text-body font-semibold text-foreground">{row.value}</dd>
                                     </div>
                                 ))}
                             </dl>
@@ -350,22 +350,22 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
 
                             return (
                                 <div className="bg-card p-6">
-                                    <h3 className="mb-6 text-[16px] font-semibold">Community Insights</h3>
+                                    <h3 className="mb-6 text-body font-semibold">Community Insights</h3>
 
                                     {(hasViews || hasShares) && (
                                         <div className={cn("grid gap-4", hasViews && hasShares ? "grid-cols-2" : "grid-cols-1")}>
                                             {hasViews && (
                                                 <div className="bg-background p-4">
-                                                    <div className="mb-1 text-[14px] text-muted-foreground">Views</div>
-                                                    <div className="font-display text-[32px] leading-none tabular-nums text-foreground">
+                                                    <div className="mb-1 text-small text-muted-foreground">Views</div>
+                                                    <div className="font-display text-[32px] leading-none text-foreground">
                                                         {metrics!.views.toLocaleString()}
                                                     </div>
                                                 </div>
                                             )}
                                             {hasShares && (
                                                 <div className="bg-background p-4">
-                                                    <div className="mb-1 text-[14px] text-muted-foreground">Shares</div>
-                                                    <div className="font-display text-[32px] leading-none tabular-nums text-vibe-link">
+                                                    <div className="mb-1 text-small text-muted-foreground">Shares</div>
+                                                    <div className="font-display text-[32px] leading-none text-vibe-link">
                                                         {metrics!.shares.toLocaleString()}
                                                     </div>
                                                 </div>
@@ -375,7 +375,7 @@ export function StackDetailClient({ stack, metrics, stackTools }: StackDetailCli
 
                                     {hasPopularity && (
                                         <div className="mt-6">
-                                            <div className="flex items-center justify-between text-[14px] text-muted-foreground">
+                                            <div className="flex items-center justify-between text-small text-muted-foreground">
                                                 <span>Popularity Score</span>
                                                 <span className="font-semibold text-vibe-link">{metrics!.popularityScore}/100</span>
                                             </div>

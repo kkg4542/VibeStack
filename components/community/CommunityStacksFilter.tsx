@@ -13,14 +13,14 @@ interface CommunityStacksFilterProps {
 }
 
 const sortOptions = [
-  { value: 'popular', label: 'Most Popular', icon: TrendingUp },
-  { value: 'newest', label: 'Newest First', icon: Clock },
-  { value: 'mostSaved', label: 'Most Saved', icon: Heart },
-  { value: 'mostViewed', label: 'Most Viewed', icon: Eye },
+  { value: 'popular', label: 'Most popular', icon: TrendingUp },
+  { value: 'newest', label: 'Newest first', icon: Clock },
+  { value: 'mostSaved', label: 'Most saved', icon: Heart },
+  { value: 'mostViewed', label: 'Most viewed', icon: Eye },
 ] as const;
 
 const timeOptions = [
-  { value: 'all', label: 'All Time' },
+  { value: 'all', label: 'All time' },
   { value: 'week', label: 'This Week' },
   { value: 'month', label: 'This Month' },
   { value: 'year', label: 'This Year' },

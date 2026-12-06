@@ -20,8 +20,8 @@ export default async function TestimonialsPage() {
             <Container size="default">
                 {/* Header */}
                 <div className="mb-20 max-w-3xl pt-8">
-                    <p className="mb-5 text-[16px] font-semibold text-vibe-link">Community Love</p>
-                    <h1 className="mb-6 font-display text-balance text-[clamp(40px,6vw,96px)] uppercase leading-[0.88] tracking-[-0.005em] text-foreground">
+                    <p className="mb-5 text-body font-semibold text-vibe-link">Community Love</p>
+                    <h1 className="mb-6 font-display text-balance display-page text-foreground">
                         Loved by Developers
                     </h1>
                     <p className="max-w-[60ch] text-[19px] leading-normal text-muted-foreground">
@@ -34,13 +34,13 @@ export default async function TestimonialsPage() {
                     <TestimonialsGrid testimonials={testimonials} />
                 ) : (
                     <div className="max-w-xl bg-card p-8">
-                        <p className="mb-6 text-[18px] leading-normal text-foreground">
+                        <p className="mb-6 text-lead leading-normal text-foreground">
                             We&apos;re collecting stories from real users. Used VibeStack to
                             build your stack? We&apos;d love to feature you.
                         </p>
                         <Link
                             href="mailto:hello@usevibestack.com?subject=My%20VibeStack%20story"
-                            className="inline-flex h-12 items-center gap-2 bg-vibe-electric px-6 text-[16px] font-semibold text-vibe-deep transition-colors hover:bg-vibe-electric/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
+                            className="inline-flex h-12 items-center gap-2 bg-vibe-electric px-6 text-body font-semibold text-vibe-deep transition-[color,background-color,transform] hover:bg-vibe-electric/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link duration-150 active:scale-[0.96] motion-reduce:transition-none motion-reduce:active:scale-100"
                         >
                             <Heart aria-hidden="true" className="h-4 w-4" />
                             Share your story

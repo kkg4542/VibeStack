@@ -31,7 +31,7 @@ const HERO_CSS = `
 .vh-screen{min-height:min(calc(100svh - 64px),980px)}
 .vh-stage{width:100%;aspect-ratio:16/9}
 @media (min-width:1024px){.vh-stage{width:min(100%,calc((min(100svh - 64px,980px) - 7px - 6rem) * 16 / 9))}}
-.vh-frame{position:relative;display:inline-block;vertical-align:baseline;width:1.75em;height:.72em;overflow:hidden;background:#222427}
+.vh-frame{position:relative;display:inline-block;vertical-align:baseline;width:1.75em;height:.72em;overflow:hidden;background:var(--card)}
 .vh-bars{position:absolute;inset:.07em;display:flex;flex-direction:column-reverse;gap:.045em}
 .vh-bar-bob{display:block;flex:none;height:.105em;animation:vh-bob 2.8s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -.45s)}
 .vh-bar{display:block;height:100%;animation:vh-drop .6s cubic-bezier(.34,1.45,.64,1) both;animation-delay:calc(var(--i) * 130ms)}
@@ -41,7 +41,7 @@ const HERO_CSS = `
 `;
 
 /** Bar colours in the headline frame, bottom to top: accent, ink, then greys. */
-const BAR_COLOURS = ["var(--color-vibe-electric)", "#eff0f1", "#5a5c61", "#74767b"];
+const BAR_COLOURS = ["var(--color-vibe-electric)", "var(--color-vibe-paper)", "#5a5c61", "#74767b"];
 const MAX_BARS = 4;
 
 /**
@@ -59,7 +59,7 @@ function HeroHeadline({ tools = [] }: { tools?: string[] }) {
   return (
     <h1
       id="hero-heading"
-      className="font-display text-[clamp(2rem,12cqi,8rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.005em] text-[#eff0f1]"
+      className="font-display text-[clamp(2rem,12cqi,8rem)] text-foreground"
     >
       <span className="block whitespace-nowrap">Pick a goal.</span>{" "}
       <span className="block whitespace-nowrap">
@@ -95,7 +95,7 @@ export function VibeHero({ stacks, tools }: VibeHeroProps) {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="relative isolate overflow-hidden bg-vibe-deep pt-16 font-sans text-[#eff0f1]"
+      className="dark relative isolate overflow-hidden bg-vibe-deep pt-16 font-sans text-foreground"
     >
       {/* Full-bleed canvas; the scene itself is drawn inside the stage box. */}
       <HeroMotionBackground tools={tools} />
@@ -111,14 +111,14 @@ export function VibeHero({ stacks, tools }: VibeHeroProps) {
         >
           <div className="@container">
             <HeroHeadline tools={stacks[0]?.tools} />
-            <p className="mt-6 max-w-[44ch] text-[17px] leading-normal text-[#b0b2b6] md:text-[18px]">
+            <p className="mt-6 max-w-[44ch] text-lead leading-normal text-muted-foreground">
               Hand-picked AI tools grouped into stacks, with the order to set them up.
               Free to browse.
             </p>
             <Link
               id="hero-cta-build"
               href="/build"
-              className="group mt-6 inline-flex h-12 items-center gap-2 bg-vibe-electric px-6 text-[16px] font-semibold text-vibe-deep transition-transform duration-150 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#eff0f1] motion-reduce:transition-none motion-reduce:active:translate-y-0"
+              className="group mt-6 inline-flex h-12 items-center gap-2 bg-vibe-electric px-6 text-body font-semibold text-vibe-deep transition-transform duration-150 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground motion-reduce:transition-none motion-reduce:active:scale-100"
             >
               Find my stack
               <ArrowRight

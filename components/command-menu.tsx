@@ -77,7 +77,7 @@ export function CommandMenu({ ...props }: DialogProps) {
             >
                 <Search aria-hidden="true" className="h-4 w-4 xl:mr-2" />
                 <span className="hidden xl:inline-flex">Search tools...</span>
-                <kbd className="pointer-events-none absolute right-1.5 top-1.5 hidden h-7 select-none items-center gap-1 rounded-none bg-secondary px-2 text-[13px] font-medium text-foreground opacity-100 xl:flex">
+                <kbd className="pointer-events-none absolute right-1.5 top-1.5 hidden h-7 select-none items-center gap-1 rounded-none bg-secondary px-2 text-caption font-medium text-foreground opacity-100 xl:flex">
                     <span>⌘</span>K
                 </kbd>
             </Button>

@@ -16,16 +16,16 @@ import { Container } from "@/components/primitives/Container";
  * groups (cols 9-12). Bottom: the legal row, then the wordmark in orange,
  * one line, pushed down 18% so the footer's overflow-hidden crops it.
  *
- * Colours that sit ON the field are the opposite theme's values:
- *   light theme -> field #18191b: muted #9c9ea3, accent text #ff4a1f
- *   dark theme  -> field #eff0f1: muted #5b5d62, accent text #b93a16
+ * Colours that sit ON the field take the opposite theme's values; they are
+ * the inverse-* tokens in app/globals.css (text-inverse-muted,
+ * hover:text-inverse-link, text-inverse-accent for the wordmark).
  */
-const MUTED = "text-[#9c9ea3] dark:text-[#5b5d62]";
+const MUTED = "text-inverse-muted";
 const LINK =
-    "inline-block py-2.5 md:py-1 transition-colors duration-150 hover:text-vibe-electric dark:hover:text-[#b93a16] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none";
-const GROUP_TITLE = "text-[14px] font-semibold leading-normal";
+    "inline-block py-2.5 md:py-1 transition-colors duration-150 hover:text-inverse-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none";
+const GROUP_TITLE = "text-small font-semibold leading-normal";
 const LIST =
-    "mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[15px] leading-normal md:mt-3 md:block md:space-y-1 md:text-[16px]";
+    "mt-2 flex flex-wrap gap-x-4 gap-y-1 text-body leading-normal md:mt-3 md:block md:space-y-1 md:text-body";
 
 export function Footer() {
     const { csrfFetch } = useCsrfFetch();
@@ -81,7 +81,7 @@ export function Footer() {
                         </p>
                         <Link
                             href="/build"
-                            className="group mt-8 flex h-12 w-full items-center justify-center gap-2 bg-vibe-electric px-6 text-[16px] font-semibold text-vibe-deep transition-transform duration-150 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none motion-reduce:active:translate-y-0 md:inline-flex md:w-auto"
+                            className="group mt-8 flex h-12 w-full items-center justify-center gap-2 bg-vibe-electric px-6 text-body font-semibold text-vibe-deep transition-transform duration-150 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none motion-reduce:active:scale-100 md:inline-flex md:w-auto"
                         >
                             Find my stack
                             <ArrowRight
@@ -89,7 +89,7 @@ export function Footer() {
                                 className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
                             />
                         </Link>
-                        <p className={`mt-8 max-w-[44ch] text-[16px] leading-normal ${MUTED}`}>
+                        <p className={`mt-8 max-w-[44ch] text-body leading-normal ${MUTED}`}>
                             The AI Productivity Lab. We curate the best AI tools to help developers build faster and better.
                         </p>
                         <div className="mt-5 flex gap-5">
@@ -112,8 +112,8 @@ export function Footer() {
                         <div>
                             <h2 className={GROUP_TITLE}>Platform</h2>
                             <ul className={LIST}>
-                                <li><Link href="/tools" className={LINK}>AI Tools</Link></li>
-                                <li><Link href="/build" className={LINK}>Find Stack</Link></li>
+                                <li><Link href="/tools" className={LINK}>AI tools</Link></li>
+                                <li><Link href="/build" className={LINK}>Find a stack</Link></li>
                                 <li><Link href="/compare" className={LINK}>Compare</Link></li>
                                 <li><Link href="/favorites" className={LINK}>Favorites</Link></li>
                                 <li><Link href="/blog" className={LINK}>Blog</Link></li>
@@ -123,12 +123,12 @@ export function Footer() {
                         <div>
                             <h2 className={GROUP_TITLE}>Best of 2026</h2>
                             <ul className={LIST}>
-                                <li><Link href="/best/coding" className={LINK}>AI Coding Tools</Link></li>
-                                <li><Link href="/best/design" className={LINK}>AI Design Tools</Link></li>
-                                <li><Link href="/best/assistance" className={LINK}>AI Assistants</Link></li>
-                                <li><Link href="/best/productivity" className={LINK}>AI Productivity Tools</Link></li>
-                                <li><Link href="/best/management" className={LINK}>AI Project Management</Link></li>
-                                <li><Link href="/best/other" className={LINK}>More AI Tools</Link></li>
+                                <li><Link href="/best/coding" className={LINK}>AI coding tools</Link></li>
+                                <li><Link href="/best/design" className={LINK}>AI design tools</Link></li>
+                                <li><Link href="/best/assistance" className={LINK}>AI assistants</Link></li>
+                                <li><Link href="/best/productivity" className={LINK}>AI productivity tools</Link></li>
+                                <li><Link href="/best/management" className={LINK}>AI project management</Link></li>
+                                <li><Link href="/best/other" className={LINK}>More AI tools</Link></li>
                             </ul>
                         </div>
 
@@ -138,7 +138,7 @@ export function Footer() {
                                 <li><Link href="/faq" className={LINK}>FAQ</Link></li>
                                 <li><Link href="/roadmap" className={LINK}>Roadmap</Link></li>
                                 <li><Link href="/newsletter" className={LINK}>Newsletter</Link></li>
-                                <li><Link href="/submit-tool" className={LINK}>Submit Tool</Link></li>
+                                <li><Link href="/submit-tool" className={LINK}>Submit a tool</Link></li>
                                 <li><Link href="/pricing" className={LINK}>Pricing</Link></li>
                                 <li><Link href="/sponsor" className={LINK}>Sponsor / Advertise</Link></li>
                                 <li><Link href="/about" className={LINK}>About</Link></li>
@@ -148,7 +148,7 @@ export function Footer() {
                         {/* Newsletter */}
                         <div>
                             <h2 className={GROUP_TITLE}>Stay updated</h2>
-                            <p className={`mt-2 text-[15px] leading-normal md:mt-3 md:text-[16px] ${MUTED}`}>
+                            <p className={`mt-2 text-body leading-normal md:mt-3 md:text-body ${MUTED}`}>
                                 Get the latest AI tools delivered to your inbox weekly. No spam.
                             </p>
                             <form onSubmit={handleSubmit} className="mt-4 space-y-2">
@@ -162,13 +162,13 @@ export function Footer() {
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     disabled={status === "loading"}
-                                    className="h-12 rounded-none border-2 border-[#9c9ea3] bg-transparent text-[16px] text-background shadow-none placeholder:text-[#9c9ea3] focus-visible:border-current focus-visible:ring-0 dark:border-[#5b5d62] dark:placeholder:text-[#5b5d62]"
+                                    className="h-12 rounded-none border-2 border-inverse-muted bg-transparent text-body text-background shadow-none placeholder:text-inverse-muted focus-visible:border-current focus-visible:ring-0"
                                     aria-label="Email address for newsletter"
                                 />
                                 <button
                                     type="submit"
                                     disabled={status === "loading"}
-                                    className="inline-flex h-12 w-full items-center justify-center bg-background px-4 text-[16px] font-semibold text-foreground transition-transform duration-150 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current disabled:cursor-not-allowed disabled:opacity-70 motion-reduce:transition-none motion-reduce:active:translate-y-0"
+                                    className="inline-flex h-12 w-full items-center justify-center bg-background px-4 text-body font-semibold text-foreground transition-transform duration-150 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current disabled:cursor-not-allowed disabled:opacity-70 motion-reduce:transition-none motion-reduce:active:scale-100"
                                 >
                                     {status === "loading" ? (
                                         <>
@@ -184,13 +184,13 @@ export function Footer() {
                             {/* Status Message */}
                             <div aria-live="polite">
                                 {status === "success" && (
-                                    <p className="mt-3 flex items-center gap-2 text-[14px] leading-normal">
+                                    <p className="mt-3 flex items-center gap-2 text-small leading-normal">
                                         <CheckCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                                         {message}
                                     </p>
                                 )}
                                 {status === "error" && (
-                                    <p className="mt-3 flex items-center gap-2 text-[14px] leading-normal">
+                                    <p className="mt-3 flex items-center gap-2 text-small leading-normal">
                                         <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                                         {message}
                                     </p>
@@ -201,7 +201,7 @@ export function Footer() {
                 </div>
 
                 {/* Credits and legal, directly above the wordmark */}
-                <div className={`mt-20 flex flex-col gap-2 text-[13px] leading-normal md:mt-28 md:flex-row md:items-center md:justify-between ${MUTED}`}>
+                <div className={`mt-20 flex flex-col gap-2 text-caption leading-normal md:mt-28 md:flex-row md:items-center md:justify-between ${MUTED}`}>
                     <p>
                         © {new Date().getFullYear()}{" "}
                         <Link href="/" className={LINK}>VibeStack</Link>. All rights reserved.
@@ -223,7 +223,7 @@ export function Footer() {
                 */}
                 <p
                     aria-hidden="true"
-                    className="mt-3 -ml-[0.03em] translate-y-[18%] select-none whitespace-nowrap font-display text-[23vw] text-vibe-electric dark:text-[#fb4519] md:text-[length:min(23vw,270px)]"
+                    className="mt-3 -ml-[0.03em] translate-y-[18%] select-none whitespace-nowrap font-display text-[23vw] text-inverse-accent md:text-[length:min(23vw,270px)]"
                 >
                     VIBESTACK
                 </p>

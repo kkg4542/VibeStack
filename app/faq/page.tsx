@@ -18,7 +18,7 @@ import { Container } from "@/components/primitives/Container";
 
 const faqCategories = [
     {
-        title: "Getting Started",
+        title: "Getting started",
         icon: Sparkles,
         questions: [
             {
@@ -80,7 +80,7 @@ const faqCategories = [
         ]
     },
     {
-        title: "For Tool Creators",
+        title: "For tool creators",
         icon: Mail,
         questions: [
             {
@@ -111,7 +111,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
                 aria-expanded={isOpen}
                 className={`flex w-full items-center justify-between p-6 text-left transition-colors hover:bg-accent ${FOCUS}`}
             >
-                <span className="pr-4 text-[17px] font-semibold text-foreground">{question}</span>
+                <span className="pr-4 text-lead font-semibold text-foreground">{question}</span>
                 <ChevronDown
                     aria-hidden="true"
                     className={`h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none ${isOpen ? 'rotate-180' : ''}`}
@@ -124,7 +124,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
                 className="overflow-hidden"
             >
                 <div className="px-6 pb-6">
-                    <p className="text-[16px] leading-relaxed text-muted-foreground">{answer}</p>
+                    <p className="text-body leading-relaxed text-muted-foreground">{answer}</p>
                 </div>
             </m.div>
         </div>
@@ -148,13 +148,13 @@ export default function FAQPage() {
             <Container size="small">
                 {/* Hero */}
                 <header className="mb-16 pt-8">
-                    <p className="mb-5 text-[16px] font-semibold text-vibe-link">FAQ</p>
+                    <p className="mb-5 text-body font-semibold text-vibe-link">FAQ</p>
 
-                    <h1 className="mb-6 max-w-[14ch] font-display text-balance text-[clamp(40px,6vw,96px)] uppercase leading-[0.88] tracking-[-0.005em] text-foreground">
+                    <h1 className="mb-6 max-w-[14ch] font-display text-balance display-page text-foreground">
                         Frequently Asked Questions
                     </h1>
 
-                    <p className="mb-10 max-w-[60ch] text-[18px] leading-normal text-muted-foreground">
+                    <p className="mb-10 max-w-[60ch] text-lead leading-normal text-muted-foreground">
                         Everything you need to know about VibeStack. Can&apos;t find what you&apos;re looking for? Reach out to us directly.
                     </p>
 
@@ -180,7 +180,7 @@ export default function FAQPage() {
                             <section key={category.title}>
                                 <div className="mb-6 flex items-center gap-3">
                                     <Icon aria-hidden="true" className="h-6 w-6 text-vibe-link" />
-                                    <h2 className="text-[24px] font-semibold">{category.title}</h2>
+                                    <h2 className="text-heading font-semibold">{category.title}</h2>
                                 </div>
 
                                 <div className="space-y-2">
@@ -196,24 +196,24 @@ export default function FAQPage() {
                 {filteredCategories.length === 0 && (
                     <div className="bg-card px-6 py-16 text-center">
                         <HelpCircle aria-hidden="true" className="mx-auto mb-4 h-10 w-10 text-muted-foreground" />
-                        <p className="text-[17px] text-muted-foreground">No questions found matching your search.</p>
+                        <p className="text-lead text-muted-foreground">No questions found matching your search.</p>
                         <Button
                             variant="secondary"
-                            className="mt-6 h-11 rounded-none px-6 text-[16px]"
+                            className="mt-6 h-11 rounded-none px-6 text-body"
                             onClick={() => setSearchQuery("")}
                         >
-                            Clear Search
+                            Clear search
                         </Button>
                     </div>
                 )}
 
                 {/* Contact CTA */}
                 <div className="mt-20 bg-foreground p-8 text-background sm:p-10">
-                    <h3 className="mb-2 font-display text-[clamp(32px,4vw,48px)] uppercase leading-[0.9] tracking-[-0.005em]">Still have questions?</h3>
-                    <p className="mb-6 text-[17px] leading-normal">
+                    <h3 className="mb-2 font-display text-[clamp(32px,4vw,48px)]">Still have questions?</h3>
+                    <p className="mb-6 text-lead leading-normal">
                         Can&apos;t find the answer you&apos;re looking for? Please reach out to our team.
                     </p>
-                    <Button asChild className="h-12 rounded-none px-7 text-[16px] font-semibold">
+                    <Button asChild className="h-12 rounded-none px-7 text-body font-semibold">
                         <Link href="/about">Contact Us</Link>
                     </Button>
                 </div>

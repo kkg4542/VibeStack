@@ -43,27 +43,27 @@ function NewsletterCard({ issue }: { issue: typeof newsletterArchive[0]; index: 
         <div className={`h-full p-6 ${issue.featured ? "bg-foreground text-background" : "bg-card text-foreground"}`}>
             <div className="mb-4 flex items-start justify-between gap-4">
                 <div>
-                    <p className={`mb-1 text-[14px] ${issue.featured ? "text-background/75" : "text-muted-foreground"}`}>{issue.date}</p>
-                    <h3 className="mb-2 text-[20px] font-semibold leading-snug">
+                    <p className={`mb-1 text-small ${issue.featured ? "text-background/75" : "text-muted-foreground"}`}>{issue.date}</p>
+                    <h3 className="mb-2 text-title font-semibold leading-snug">
                         {issue.title}
                     </h3>
                 </div>
                 {issue.featured && (
-                    <span className="shrink-0 bg-vibe-electric px-2.5 py-1 text-[14px] font-semibold text-vibe-deep">
+                    <span className="shrink-0 bg-vibe-electric px-2.5 py-1 text-small font-semibold text-vibe-deep">
                         Latest
                     </span>
                 )}
             </div>
 
-            <p className={`mb-4 line-clamp-2 text-[16px] ${issue.featured ? "text-background/80" : "text-muted-foreground"}`}>
+            <p className={`mb-4 line-clamp-2 text-body ${issue.featured ? "text-background/80" : "text-muted-foreground"}`}>
                 {issue.description}
             </p>
 
-            <p className={`mb-5 text-[14px] ${issue.featured ? "text-background/75" : "text-muted-foreground"}`}>
+            <p className={`mb-5 text-small ${issue.featured ? "text-background/75" : "text-muted-foreground"}`}>
                 {issue.highlights.join(", ")}
             </p>
 
-            <div className="flex items-center justify-between text-[15px]">
+            <div className="flex items-center justify-between text-body">
                 <span className={`flex items-center gap-1.5 ${issue.featured ? "text-background/75" : "text-muted-foreground"}`}>
                     <Clock aria-hidden="true" className="h-4 w-4" />
                     {issue.readTime}
@@ -122,9 +122,9 @@ export default function NewsletterPage() {
             <div className="container mx-auto max-w-6xl px-4 py-16 md:py-24">
                 {/* Hero: plain SSR markup, no entrance animation, visible without JS */}
                 <header className="mb-24">
-                    <p className="mb-5 text-[16px] font-semibold text-vibe-link">Weekly Newsletter</p>
+                    <p className="mb-5 text-body font-semibold text-vibe-link">Weekly Newsletter</p>
 
-                    <h1 className="mb-6 max-w-[14ch] font-display text-balance text-[clamp(40px,6vw,96px)] uppercase leading-[0.88] tracking-[-0.005em] text-foreground">
+                    <h1 className="mb-6 max-w-[14ch] font-display text-balance display-page text-foreground">
                         The VibeStack Newsletter
                     </h1>
 
@@ -150,12 +150,12 @@ export default function NewsletterPage() {
                                 disabled={isSubmitting}
                                 size="xl"
                                 variant="gradient"
-                                className="h-12 rounded-none px-8 text-[16px]"
+                                className="h-12 rounded-none px-8 text-body"
                             >
                                 {isSubmitting ? "Subscribing..." : "Subscribe"}
                             </Button>
                         </form>
-                        <p className="mt-3 text-[14px] text-muted-foreground">
+                        <p className="mt-3 text-small text-muted-foreground">
                             No spam. Unsubscribe anytime.
                         </p>
                     </div>
@@ -167,8 +167,8 @@ export default function NewsletterPage() {
                             return (
                                 <div key={stat.label} className="bg-card p-5">
                                     <Icon aria-hidden="true" className="mb-3 h-5 w-5 text-vibe-link" />
-                                    <dd className="font-display text-[36px] uppercase leading-none text-foreground">{stat.value}</dd>
-                                    <dt className="mt-1 text-[14px] text-muted-foreground">{stat.label}</dt>
+                                    <dd className="font-display text-[36px] leading-none text-foreground">{stat.value}</dd>
+                                    <dt className="mt-1 text-small text-muted-foreground">{stat.label}</dt>
                                 </div>
                             );
                         })}
@@ -178,25 +178,25 @@ export default function NewsletterPage() {
                 {/* What to expect */}
                 <section className="mb-20">
                     <div className="mb-10">
-                        <h2 className="mb-3 font-display text-balance text-[clamp(32px,4vw,56px)] uppercase leading-[0.9] tracking-[-0.005em] text-foreground">What to Expect</h2>
-                        <p className="text-[18px] text-muted-foreground">Every issue includes</p>
+                        <h2 className="mb-3 font-display text-balance display-section text-foreground">What to Expect</h2>
+                        <p className="text-lead text-muted-foreground">Every issue includes</p>
                     </div>
 
                     <div className="grid gap-3 md:grid-cols-3 md:gap-6">
                         {[
                             {
                                 icon: Sparkles,
-                                title: "Tool Spotlights",
+                                title: "Tool spotlights",
                                 description: "In-depth reviews of the latest and most impactful AI tools"
                             },
                             {
                                 icon: Zap,
-                                title: "Productivity Tips",
+                                title: "Productivity tips",
                                 description: "Actionable workflows and techniques to boost your output"
                             },
                             {
                                 icon: CheckCircle2,
-                                title: "Curated Picks",
+                                title: "Curated picks",
                                 description: "Hand-selected tools that actually deliver on their promises"
                             }
                         ].map((item) => {
@@ -204,8 +204,8 @@ export default function NewsletterPage() {
                             return (
                                 <div key={item.title} className="h-full bg-card p-6 sm:p-8">
                                     <Icon aria-hidden="true" className="mb-5 h-7 w-7 text-vibe-link" />
-                                    <h3 className="mb-2 text-[20px] font-semibold">{item.title}</h3>
-                                    <p className="text-[16px] leading-normal text-muted-foreground">{item.description}</p>
+                                    <h3 className="mb-2 text-title font-semibold">{item.title}</h3>
+                                    <p className="text-body leading-normal text-muted-foreground">{item.description}</p>
                                 </div>
                             );
                         })}
@@ -216,8 +216,8 @@ export default function NewsletterPage() {
                 {newsletterArchive.length > 0 && (
                     <section>
                         <div className="mb-10">
-                            <h2 className="mb-3 font-display text-balance text-[clamp(32px,4vw,56px)] uppercase leading-[0.9] tracking-[-0.005em] text-foreground">Newsletter Archive</h2>
-                            <p className="text-[18px] text-muted-foreground">Browse previous issues</p>
+                            <h2 className="mb-3 font-display text-balance display-section text-foreground">Newsletter Archive</h2>
+                            <p className="text-lead text-muted-foreground">Browse previous issues</p>
                         </div>
 
                         <div className="grid gap-3 md:grid-cols-2 md:gap-6 lg:grid-cols-3">

@@ -79,17 +79,17 @@ export function PopularToolsRail() {
         >
             <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <h2 id="popular-tools-heading" className="mb-3 font-display text-balance text-[clamp(32px,4vw,56px)] uppercase leading-[0.9] tracking-[-0.005em] text-foreground">
+                    <h2 id="popular-tools-heading" className="mb-3 font-display text-balance display-section text-foreground">
                         Explore the AI Tool Directory
                     </h2>
-                    <p className="max-w-[60ch] text-[16px] leading-normal text-muted-foreground">
+                    <p className="max-w-[60ch] text-body leading-normal text-muted-foreground">
                         Every workflow we write about here also has a hands-on breakdown in the directory:
                         pricing, pros, cons, and how each tool stacks up against the competition.
                     </p>
                 </div>
                 <Link
                     href="/tools"
-                    className="group inline-flex shrink-0 items-center gap-1.5 text-[16px] font-semibold text-vibe-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vibe-link"
+                    className="group inline-flex shrink-0 items-center gap-1.5 text-body font-semibold text-vibe-link underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-vibe-link"
                 >
                     Browse all tools
                     <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
@@ -101,7 +101,7 @@ export function PopularToolsRail() {
                     <div key={group.title}>
                         <Link
                             href={group.categoryHref}
-                            className="mb-4 inline-flex items-center gap-2 text-[17px] font-semibold text-foreground transition-colors hover:text-vibe-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
+                            className="mb-4 inline-flex items-center gap-2 text-lead font-semibold text-foreground transition-colors hover:text-vibe-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
                         >
                             <group.icon className="h-4 w-4 text-vibe-link" aria-hidden="true" />
                             {group.title}
@@ -111,7 +111,7 @@ export function PopularToolsRail() {
                                 <li key={tool.slug}>
                                     <Link
                                         href={`/tool/${tool.slug}`}
-                                        className="group block text-[15px] leading-snug text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
+                                        className="group block text-body leading-snug text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
                                     >
                                         <span className="font-semibold text-foreground transition-colors group-hover:text-vibe-link">
                                             {tool.label}
@@ -127,13 +127,13 @@ export function PopularToolsRail() {
             </div>
 
             <div className="mt-10">
-                <span className="mb-3 block text-[15px] font-semibold text-foreground">Head-to-head comparisons</span>
+                <span className="mb-3 block text-body font-semibold text-foreground">Head-to-head comparisons</span>
                 <div className="flex flex-wrap gap-2">
                     {COMPARE_LINKS.map((link) => (
                         <Link
                             key={link.href}
                             href={link.href}
-                            className="inline-flex items-center bg-background px-3 py-2 text-[14px] text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
+                            className="inline-flex items-center bg-background px-3 py-2 text-small text-foreground transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link"
                         >
                             {link.label}
                         </Link>

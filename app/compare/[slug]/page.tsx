@@ -196,7 +196,7 @@ export default async function ComparisonSlugPage({ params }: Props) {
                 {/* Breadcrumb + actions. Plain server HTML: no entrance animation,
                     so everything is visible without JavaScript. */}
                 <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
-                    <nav className="flex flex-wrap items-center gap-1 text-[14px] text-muted-foreground">
+                    <nav className="flex flex-wrap items-center gap-1 text-small text-muted-foreground">
                         <Link href="/" className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link">Home</Link>
                         <ChevronRight aria-hidden="true" className="h-3.5 w-3.5" />
                         <Link href="/compare" className="hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link">Compare</Link>
@@ -208,7 +208,7 @@ export default async function ComparisonSlugPage({ params }: Props) {
                         <Button variant="secondary" className="rounded-none" asChild>
                             <Link href={`/compare?tools=${tool1.slug},${tool2.slug}`}>
                                 <Scale aria-hidden="true" className="mr-2 h-4 w-4" />
-                                Interactive Compare
+                                Interactive compare
                             </Link>
                         </Button>
                     </div>
@@ -216,22 +216,22 @@ export default async function ComparisonSlugPage({ params }: Props) {
 
                 {/* Title Section */}
                 <div className="mb-16 max-w-5xl">
-                    <p className="mb-6 text-[16px] font-semibold text-vibe-link">{tool1.category} Showdown · Updated for 2026</p>
+                    <p className="mb-6 text-body font-semibold text-vibe-link">{tool1.category} Showdown · Updated for 2026</p>
                     {/* tool.bgGradient is per-item colour data; in direction B it no longer renders. */}
                     <h1 className="mb-8 font-display text-[clamp(36px,5.5vw,88px)] text-balance text-foreground">
                         <span>{tool1.title}</span>{" "}
                         <span className="text-muted-foreground">vs</span>{" "}
                         <span>{tool2.title}</span>
                     </h1>
-                    <p className="max-w-2xl text-[18px] leading-normal text-muted-foreground sm:text-[20px]">
+                    <p className="max-w-2xl text-lead leading-normal text-muted-foreground sm:text-title">
                         Features, pricing, pros & cons — and a clear verdict on which {tool1.category.toLowerCase()} tool fits your workflow.
                     </p>
                 </div>
 
                 {/* Overview */}
                 <div className="mb-16 max-w-3xl">
-                    <h2 className="mb-6 font-display text-[clamp(32px,4vw,56px)] text-foreground">Overview</h2>
-                    <div className="space-y-4 text-[16px] leading-normal text-muted-foreground">
+                    <h2 className="mb-6 font-display display-section text-foreground">Overview</h2>
+                    <div className="space-y-4 text-body leading-normal text-muted-foreground">
                         {intro.map((para, i) => (
                             <p key={i}>{para}</p>
                         ))}
@@ -247,31 +247,31 @@ export default async function ComparisonSlugPage({ params }: Props) {
                                     <ToolIconRenderer slug={tool.slug} className="h-10 w-10" />
                                 </div>
                                 <div>
-                                    <h2 className="text-[24px] font-semibold">{tool.title}</h2>
-                                    <p className="mt-1 text-[16px] text-muted-foreground">{tool.pricing}</p>
+                                    <h2 className="text-heading font-semibold">{tool.title}</h2>
+                                    <p className="mt-1 text-body text-muted-foreground">{tool.pricing}</p>
                                 </div>
                             </div>
 
-                            <p className="mb-6 min-h-[50px] text-[16px] leading-normal text-muted-foreground">
+                            <p className="mb-6 min-h-[50px] text-body leading-normal text-muted-foreground">
                                 {tool.description}
                             </p>
 
                             <Button
-                                className={`mb-8 h-12 w-full rounded-none text-[16px] font-semibold shadow-none ${index === 0 ? "bg-vibe-electric text-vibe-deep hover:bg-vibe-electric/90" : ""}`}
+                                className={`mb-8 h-12 w-full rounded-none text-body font-semibold shadow-none ${index === 0 ? "bg-vibe-electric text-vibe-deep hover:bg-vibe-electric/90" : ""}`}
                                 variant={index === 0 ? "default" : "secondary"}
                                 asChild
                             >
                                 <Link href={`/tool/${tool.slug}`}>
-                                    View Full Review
+                                    View full review
                                 </Link>
                             </Button>
 
                             <div className="space-y-6">
                                 <div>
-                                    <h3 className="mb-3 flex items-center gap-2 text-[16px] font-semibold">
+                                    <h3 className="mb-3 flex items-center gap-2 text-body font-semibold">
                                         <Check aria-hidden="true" className="h-4 w-4" /> Key Features
                                     </h3>
-                                    <ul className="space-y-2 text-[16px] text-muted-foreground">
+                                    <ul className="space-y-2 text-body text-muted-foreground">
                                         {tool.features?.slice(0, 5).map(f => (
                                             <li key={f} className="flex items-start gap-2">
                                                 <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-muted-foreground" />
@@ -287,14 +287,14 @@ export default async function ComparisonSlugPage({ params }: Props) {
 
                 {/* Feature Comparison Table */}
                 <div className="max-w-4xl">
-                    <h2 className="mb-8 font-display text-[clamp(32px,4vw,56px)] text-foreground">Feature Breakdown</h2>
+                    <h2 className="mb-8 font-display display-section text-foreground">Feature Breakdown</h2>
                     <div className="overflow-x-auto">
-                        <table className="w-full border-separate border-spacing-y-1 text-[16px]">
+                        <table className="w-full border-separate border-spacing-y-1 text-body">
                             <thead>
                                 <tr className="bg-secondary">
                                     <th scope="col" className="w-1/3 px-4 py-4 text-left font-semibold">Feature</th>
-                                    <th scope="col" className="w-1/3 px-4 py-4 text-left text-[18px] font-semibold">{tool1.title}</th>
-                                    <th scope="col" className="w-1/3 px-4 py-4 text-left text-[18px] font-semibold">{tool2.title}</th>
+                                    <th scope="col" className="w-1/3 px-4 py-4 text-left text-lead font-semibold">{tool1.title}</th>
+                                    <th scope="col" className="w-1/3 px-4 py-4 text-left text-lead font-semibold">{tool2.title}</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -345,22 +345,22 @@ export default async function ComparisonSlugPage({ params }: Props) {
 
                 {/* Choose X / Choose Y */}
                 <div className="mt-20 max-w-4xl">
-                    <h2 className="mb-8 font-display text-[clamp(32px,4vw,56px)] text-foreground">Which one is right for you?</h2>
+                    <h2 className="mb-8 font-display display-section text-foreground">Which one is right for you?</h2>
                     <div className="grid gap-1 md:grid-cols-2">
                         {selectedTools.map((tool) => (
                             <div key={tool.slug} className="bg-card p-6">
-                                <h3 className="mb-4 text-[20px] font-semibold">
+                                <h3 className="mb-4 text-title font-semibold">
                                     Choose <span className="text-vibe-link">{tool.title}</span> if…
                                 </h3>
                                 <ul className="space-y-3">
                                     {(tool.pros ?? []).slice(0, 4).map((p) => (
-                                        <li key={p} className="flex items-start gap-2 text-[16px] text-muted-foreground">
+                                        <li key={p} className="flex items-start gap-2 text-body text-muted-foreground">
                                             <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-foreground" />
                                             <span>{p} matters to your workflow</span>
                                         </li>
                                     ))}
                                     {(tool.cons ?? []).slice(0, 1).map((c) => (
-                                        <li key={c} className="flex items-start gap-2 text-[16px] text-muted-foreground">
+                                        <li key={c} className="flex items-start gap-2 text-body text-muted-foreground">
                                             <X aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-foreground" />
                                             <span>…and you can live with: {lcFirst(c)}</span>
                                         </li>
@@ -373,18 +373,18 @@ export default async function ComparisonSlugPage({ params }: Props) {
 
                 {/* Verdict: the one inverse field on the page. */}
                 <div className="mt-20 max-w-4xl bg-foreground p-8 text-background md:p-12">
-                    <h2 className="mb-4 font-display text-[clamp(32px,4vw,56px)]">Our verdict</h2>
-                    <p className="text-[18px] leading-normal">{verdict}</p>
+                    <h2 className="mb-4 font-display display-section">Our verdict</h2>
+                    <p className="text-lead leading-normal">{verdict}</p>
                 </div>
 
                 {/* FAQ Section */}
                 <div className="mt-20 max-w-3xl">
-                    <h2 className="mb-8 font-display text-[clamp(32px,4vw,56px)] text-foreground">Frequently Asked Questions</h2>
+                    <h2 className="mb-8 font-display display-section text-foreground">Frequently Asked Questions</h2>
                     <div className="space-y-1 text-left">
                         {faqs.map((f) => (
                             <div key={f.q} className="bg-card p-6">
-                                <h3 className="mb-2 text-[18px] font-semibold">{f.q}</h3>
-                                <p className="text-[16px] leading-normal text-muted-foreground">{f.a}</p>
+                                <h3 className="mb-2 text-lead font-semibold">{f.q}</h3>
+                                <p className="text-body leading-normal text-muted-foreground">{f.a}</p>
                             </div>
                         ))}
                     </div>
@@ -393,13 +393,13 @@ export default async function ComparisonSlugPage({ params }: Props) {
                 {/* Related comparisons */}
                 {related.length > 0 && (
                     <div className="mt-20 max-w-4xl">
-                        <h2 className="mb-4 text-[20px] font-semibold">Related comparisons</h2>
+                        <h2 className="mb-4 text-title font-semibold">Related comparisons</h2>
                         <div className="flex flex-wrap gap-1">
                             {related.map((r) => (
                                 <Link
                                     key={r.slug}
                                     href={`/compare/${r.slug}`}
-                                    className="inline-flex items-center gap-1.5 bg-card px-4 py-2.5 text-[16px] font-semibold text-foreground transition-colors duration-150 hover:bg-vibe-electric hover:text-vibe-deep focus-visible:bg-vibe-electric focus-visible:text-vibe-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none"
+                                    className="inline-flex items-center gap-1.5 bg-card px-4 py-2.5 text-body font-semibold text-foreground transition-colors duration-150 hover:bg-vibe-electric hover:text-vibe-deep focus-visible:bg-vibe-electric focus-visible:text-vibe-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none"
                                 >
                                     {r.label}
                                     <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -411,12 +411,12 @@ export default async function ComparisonSlugPage({ params }: Props) {
 
                 {/* Category hub + curated stacks — static server-rendered links */}
                 <nav aria-label="Keep exploring" className="mt-16 max-w-4xl">
-                    <h2 className="mb-4 text-[20px] font-semibold">Keep exploring</h2>
+                    <h2 className="mb-4 text-title font-semibold">Keep exploring</h2>
                     <div className="flex flex-wrap gap-1">
                         {bestCategory && (
                             <Link
                                 href={`/best/${bestCategory.slug}`}
-                                className="inline-flex items-center gap-1.5 bg-card px-4 py-2.5 text-[16px] font-semibold text-foreground transition-colors duration-150 hover:bg-vibe-electric hover:text-vibe-deep focus-visible:bg-vibe-electric focus-visible:text-vibe-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none"
+                                className="inline-flex items-center gap-1.5 bg-card px-4 py-2.5 text-body font-semibold text-foreground transition-colors duration-150 hover:bg-vibe-electric hover:text-vibe-deep focus-visible:bg-vibe-electric focus-visible:text-vibe-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none"
                             >
                                 Best {tool1.category.toLowerCase()} tools
                                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -426,7 +426,7 @@ export default async function ComparisonSlugPage({ params }: Props) {
                             <Link
                                 key={s.id}
                                 href={`/stack/${s.id}`}
-                                className="inline-flex items-center gap-1.5 bg-card px-4 py-2.5 text-[16px] font-semibold text-foreground transition-colors duration-150 hover:bg-vibe-electric hover:text-vibe-deep focus-visible:bg-vibe-electric focus-visible:text-vibe-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none"
+                                className="inline-flex items-center gap-1.5 bg-card px-4 py-2.5 text-body font-semibold text-foreground transition-colors duration-150 hover:bg-vibe-electric hover:text-vibe-deep focus-visible:bg-vibe-electric focus-visible:text-vibe-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none"
                             >
                                 {s.name}
                                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
@@ -434,7 +434,7 @@ export default async function ComparisonSlugPage({ params }: Props) {
                         ))}
                     </div>
                     <div className="mt-6">
-                        <Link href="/tools" className="group inline-flex items-center text-[16px] font-semibold text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none">
+                        <Link href="/tools" className="group inline-flex items-center text-body font-semibold text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-link motion-reduce:transition-none">
                             <ArrowLeft aria-hidden="true" className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" />
                             Browse the full tool directory
                         </Link>

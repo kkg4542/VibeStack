@@ -104,8 +104,8 @@ const whySponsor = [
   },
 ];
 
-const H2 = "font-display text-balance text-[clamp(32px,4vw,56px)] uppercase leading-[0.9] tracking-[-0.005em] text-foreground";
-const BTN = "h-12 rounded-none px-8 text-[16px] font-semibold";
+const H2 = "font-display text-balance display-section text-foreground";
+const BTN = "h-12 rounded-none px-8 text-body font-semibold";
 
 export default function SponsorPage() {
   return (
@@ -113,11 +113,11 @@ export default function SponsorPage() {
       <Section spacing="default" containerSize="default">
         {/* Hero */}
         <section className="mb-24">
-          <p className="mb-5 text-[16px] font-semibold text-vibe-link">Sponsor VibeStack</p>
-          <h1 className="mb-6 font-display text-balance text-[clamp(32px,6vw,96px)] uppercase leading-[0.88] tracking-[-0.005em] text-foreground">
+          <p className="mb-5 text-body font-semibold text-vibe-link">Sponsor VibeStack</p>
+          <h1 className="mb-6 font-display text-balance text-[clamp(32px,6vw,96px)] text-foreground">
             Reach AI builders while they&apos;re choosing tools
           </h1>
-          <p className="mb-10 max-w-[60ch] text-[18px] leading-normal text-muted-foreground">
+          <p className="mb-10 max-w-[60ch] text-lead leading-normal text-muted-foreground">
             VibeStack is where developers, designers, and founders come to find
             and compare AI tools. Put your product in front of them at the exact
             moment they&apos;re deciding what to use.
@@ -145,7 +145,7 @@ export default function SponsorPage() {
           <h2 className={`${H2} mb-4`}>
             Who you&apos;ll reach
           </h2>
-          <p className="mb-10 max-w-[60ch] text-[18px] text-muted-foreground">
+          <p className="mb-10 max-w-[60ch] text-lead text-muted-foreground">
             A focused audience beats a big one. Here&apos;s who shows up.
           </p>
           <div className="grid gap-3 md:grid-cols-3 md:gap-6">
@@ -154,13 +154,13 @@ export default function SponsorPage() {
               return (
                 <div key={a.title} className="bg-card p-6 sm:p-8">
                   <Icon aria-hidden="true" className="mb-5 h-7 w-7 text-vibe-link" />
-                  <h3 className="mb-2 text-[20px] font-semibold">{a.title}</h3>
-                  <p className="text-[16px] leading-normal text-muted-foreground">{a.body}</p>
+                  <h3 className="mb-2 text-title font-semibold">{a.title}</h3>
+                  <p className="text-body leading-normal text-muted-foreground">{a.body}</p>
                 </div>
               );
             })}
           </div>
-          <p className="mt-6 text-[15px] text-muted-foreground">
+          <p className="mt-6 text-body text-muted-foreground">
             Want current traffic numbers, demographics, and referrer breakdown?{" "}
             <Link
               href={`mailto:${SPONSOR_EMAIL}?subject=VibeStack%20Media%20Kit%20Request`}
@@ -177,7 +177,7 @@ export default function SponsorPage() {
           <h2 className={`${H2} mb-4`}>
             Placement options
           </h2>
-          <p className="mb-10 max-w-[60ch] text-[18px] text-muted-foreground">
+          <p className="mb-10 max-w-[60ch] text-lead text-muted-foreground">
             Pick a placement, or email us to build a custom package.
           </p>
           <div className="grid gap-3 md:grid-cols-3 md:gap-6">
@@ -191,29 +191,29 @@ export default function SponsorPage() {
                 }`}
               >
                 {p.highlight && (
-                  <div className="absolute right-0 top-0 bg-vibe-electric px-3 py-1.5 text-[14px] font-semibold text-vibe-deep">
-                    Most Popular
+                  <div className="absolute right-0 top-0 bg-vibe-electric px-3 py-1.5 text-small font-semibold text-vibe-deep">
+                    Most popular
                   </div>
                 )}
                 <div className="mb-6">
-                  <div className={`mb-3 text-[16px] font-semibold ${p.highlight ? "text-background/75" : "text-muted-foreground"}`}>
+                  <div className={`mb-3 text-body font-semibold ${p.highlight ? "text-background/75" : "text-muted-foreground"}`}>
                     {p.name}
                   </div>
                   <div className="flex items-baseline gap-1">
-                    <span className="font-display text-[56px] uppercase leading-none">{p.price}</span>
+                    <span className="font-display text-[56px] leading-none">{p.price}</span>
                     {p.period && (
-                      <span className={`text-[15px] ${p.highlight ? "text-background/75" : "text-muted-foreground"}`}>
+                      <span className={`text-body ${p.highlight ? "text-background/75" : "text-muted-foreground"}`}>
                         {p.period}
                       </span>
                     )}
                   </div>
-                  <p className={`mt-3 min-h-[40px] text-[16px] ${p.highlight ? "text-background/80" : "text-muted-foreground"}`}>
+                  <p className={`mt-3 min-h-[40px] text-body ${p.highlight ? "text-background/80" : "text-muted-foreground"}`}>
                     {p.blurb}
                   </p>
                 </div>
                 <ul className="mb-8 flex-1 space-y-2.5">
                   {p.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-[16px]">
+                    <li key={f} className="flex items-start gap-2 text-body">
                       <Check aria-hidden="true" className={`mt-1 h-4 w-4 shrink-0 ${p.highlight ? "text-vibe-electric" : "text-vibe-link"}`} />
                       <span>{f}</span>
                     </li>
@@ -223,7 +223,7 @@ export default function SponsorPage() {
                   <Button
                     asChild
                     variant={p.highlight ? "default" : "secondary"}
-                    className={`h-11 w-full rounded-none text-[16px] font-semibold ${p.highlight ? "" : "bg-background hover:bg-accent"}`}
+                    className={`h-11 w-full rounded-none text-body font-semibold ${p.highlight ? "" : "bg-background hover:bg-accent"}`}
                   >
                     <Link href={`mailto:${SPONSOR_EMAIL}?subject=VibeStack%20Newsletter%20Sponsorship`}>
                       Email us
@@ -235,7 +235,7 @@ export default function SponsorPage() {
                     trigger={
                       <Button
                         variant={p.highlight ? "default" : "secondary"}
-                        className={`h-11 w-full rounded-none text-[16px] font-semibold ${p.highlight ? "" : "bg-background hover:bg-accent"}`}
+                        className={`h-11 w-full rounded-none text-body font-semibold ${p.highlight ? "" : "bg-background hover:bg-accent"}`}
                       >
                         Choose {p.name}
                         <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
@@ -259,8 +259,8 @@ export default function SponsorPage() {
               return (
                 <div key={w.title}>
                   <Icon aria-hidden="true" className="mb-4 h-7 w-7 text-vibe-link" />
-                  <h3 className="mb-2 text-[20px] font-semibold">{w.title}</h3>
-                  <p className="text-[16px] leading-normal text-muted-foreground">{w.body}</p>
+                  <h3 className="mb-2 text-title font-semibold">{w.title}</h3>
+                  <p className="text-body leading-normal text-muted-foreground">{w.body}</p>
                 </div>
               );
             })}
@@ -304,17 +304,17 @@ export default function SponsorPage() {
 
         {/* Final CTA: the accent field */}
         <section className="bg-vibe-electric p-8 text-vibe-deep sm:p-12 md:p-16">
-          <h2 className="mb-4 max-w-[18ch] font-display text-balance text-[clamp(32px,4vw,56px)] uppercase leading-[0.9] tracking-[-0.005em]">
+          <h2 className="mb-4 max-w-[18ch] font-display text-balance display-section">
             Put your tool in front of the right people
           </h2>
-          <p className="mb-8 max-w-[60ch] text-[18px] leading-normal">
+          <p className="mb-8 max-w-[60ch] text-lead leading-normal">
             Start a sponsorship in minutes, or grab the media kit first. Either
             way, we&apos;re quick to respond.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <SponsorshipModal
               trigger={
-                <Button size="lg" className={`${BTN} bg-vibe-deep text-[#eff0f1] hover:bg-vibe-deep/90`}>
+                <Button size="lg" className={`${BTN} bg-vibe-deep text-vibe-paper hover:bg-vibe-deep/90`}>
                   Get featured
                   <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
                 </Button>
@@ -322,7 +322,7 @@ export default function SponsorPage() {
             />
             <Link
               href={`mailto:${SPONSOR_EMAIL}?subject=VibeStack%20Media%20Kit%20Request`}
-              className="inline-flex h-12 items-center px-2 text-[16px] font-semibold text-vibe-deep underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-deep"
+              className="inline-flex h-12 items-center px-2 text-body font-semibold text-vibe-deep underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vibe-deep"
             >
               <Mail aria-hidden="true" className="mr-2 h-4 w-4" />
               {SPONSOR_EMAIL}

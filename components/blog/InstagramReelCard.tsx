@@ -42,7 +42,7 @@ export function InstagramReelCard({ url, title }: { url: string; title: string }
                         />
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/25" />
-                    <div className="absolute left-3 top-3 flex items-center gap-2 text-[14px] font-semibold text-white">
+                    <div className="absolute left-3 top-3 flex items-center gap-2 text-small font-semibold text-white">
                         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 backdrop-blur-sm" aria-hidden="true">
                             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
                                 <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -59,7 +59,7 @@ export function InstagramReelCard({ url, title }: { url: string; title: string }
                             </svg>
                         </span>
                     </div>
-                    <div className="absolute inset-x-0 bottom-0 p-4 text-[15px] font-semibold text-white">
+                    <div className="absolute inset-x-0 bottom-0 p-4 text-body font-semibold text-white">
                         인스타그램에서 릴스 보기 →
                     </div>
                 </div>

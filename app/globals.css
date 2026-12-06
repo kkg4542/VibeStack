@@ -13,6 +13,16 @@
    a .text-vibe-electric class override reached none of those. */
 @theme {
   --color-vibe-link: #b93a16;
+
+  /* Type scale. Font size only, no paired line-height: leading stays with
+     the element (leading-* classes or the inherited 1.5), so swapping an
+     arbitrary text-[Npx] for a step never changes line spacing. */
+  --text-caption: 13px;
+  --text-small: 14px;
+  --text-body: 16px;
+  --text-lead: 18px;
+  --text-title: 20px;
+  --text-heading: 24px;
 }
 
 @theme inline {
@@ -46,17 +56,21 @@
   --radius-xl: calc(var(--radius) + 4px);
 
   /* VibeStack Brand Colors — direction B: graphite + one safety-orange
-     accent. The legacy names (neon/cyan/purple/pink) are kept so existing
-     utilities still compile, but all resolve to orange tints: any leftover
-     gradient now renders as a near-flat orange, never neon. Text on an
-     orange fill is always --color-vibe-deep, never white. */
+     accent. Text on an orange fill is always --color-vibe-deep. Light ink
+     on a graphite or orange fill is --color-vibe-paper. */
   --color-vibe-electric: #ff4a1f;
-  --color-vibe-neon: #ff4a1f;
+  --color-vibe-electric-hover: #e8401a;
   --color-vibe-deep: #18191b;
-  --color-vibe-cyan: #ff4a1f;
-  --color-vibe-purple: #ff7a4d;
-  --color-vibe-pink: #ff4a1f;
-  --color-vibe-glow: rgba(255, 74, 31, 0.1);
+  --color-vibe-paper: #eff0f1;
+
+  /* Theme-dependent roles (values in :root / .dark below). danger is red
+     as TEXT (the --destructive fill is too dark to read as text in dark
+     mode). inverse-* sit on the footer's inverse field (bg-foreground), so
+     they take the opposite theme's values. */
+  --color-danger: var(--danger-text);
+  --color-inverse-muted: var(--inverse-muted);
+  --color-inverse-link: var(--inverse-link);
+  --color-inverse-accent: var(--inverse-accent);
 
   /* VibeStack Animation Easings */
   --ease-vibe: cubic-bezier(0.16, 1, 0.3, 1);
@@ -183,6 +197,11 @@
   --border: #d4d4d0;
   --input: #d4d4d0;
   --ring: #ff4a1f;
+
+  --danger-text: #b91c1c;
+  --inverse-muted: #9c9ea3;
+  --inverse-link: #ff4a1f;
+  --inverse-accent: #ff4a1f;
 }
 
 .dark {
@@ -219,6 +238,11 @@
   --border: #33353a;
   --input: #2c2e32;
   --ring: #ff4a1f;
+
+  --danger-text: #f87171;
+  --inverse-muted: #5b5d62;
+  --inverse-link: #b93a16;
+  --inverse-accent: #fb4519;
 }
 
 @layer base {
@@ -298,9 +322,11 @@
   background: color-mix(in oklab, var(--foreground) 6%, transparent);
 }
 
-/* Smooth Scroll Behavior */
-html {
-  scroll-behavior: smooth;
+/* Smooth scroll for in-page anchors, only when motion is welcome. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Custom Scrollbar */
@@ -367,17 +393,6 @@ html {
 }
 
 /* Dark mode specific Vibe colors */
-
-/* Legacy neon text now follows the accent-as-text token, so it clears
-   contrast in both themes. */
-.text-vibe-neon {
-  color: var(--color-vibe-link);
-}
-
-/* Flat tint, no glow. */
-.dark .bg-vibe-glow {
-  background: var(--muted);
-}
 
 /* ========================================
    ROUND 2 SHARED CONTRACT — colour, glow, motion
@@ -516,7 +531,7 @@ html {
 
 .btn-glow:is(.bg-vibe-electric, .bg-primary):hover,
 .btn-glow:is(.bg-vibe-electric, .bg-primary):focus-visible {
-  background-color: #e8401a;
+  background-color: var(--color-vibe-electric-hover);
 }
 
 /* Timer bar: width 0 -> 100% over --cycle (default 4s), looping
@@ -575,5 +590,20 @@ html {
     text-transform: uppercase;
     letter-spacing: -0.005em;
     line-height: .88;
+    /* Heavy condensed caps bloat under subpixel smoothing; body text keeps
+       the platform default. */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+}
+
+/* Display sizes for .font-display headings. The recipe (face, weight, caps,
+   tracking, leading) lives in .font-display; these carry only the size of
+   the two headings every page repeats. Hero, CTA and other one-off display
+   sizes keep their own measured values. */
+@utility display-section {
+  font-size: clamp(32px, 4vw, 56px);
+}
+@utility display-page {
+  font-size: clamp(40px, 6vw, 96px);
 }
