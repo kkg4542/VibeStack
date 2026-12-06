@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Plus, Users, TrendingUp, Clock, Eye, Heart, ArrowRight } from 'lucide-react';
+import { Plus, Users, Eye, Heart, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PageBackground, BackgroundPresets } from '@/components/effects/PageBackground';
 import { CommunityStacksFilter } from '@/components/community/CommunityStacksFilter';
@@ -61,13 +61,6 @@ export function CommunityStacksPageClient({ stacks: initialStacks, totalCount, f
         }
     };
 
-    // Stats for the page
-    const stats = [
-        { label: 'Community Stacks', value: totalCount.toLocaleString(), icon: Users },
-        { label: 'Most popular', value: 'This Week', icon: TrendingUp },
-        { label: 'Updated', value: 'Just Now', icon: Clock },
-    ];
-
     return (
         <PageBackground {...BackgroundPresets.content}>
             <Container className="pt-24 pb-20">
@@ -82,19 +75,12 @@ export function CommunityStacksPageClient({ stacks: initialStacks, totalCount, f
                         Share your stack and help others build better workflows.
                     </p>
 
-                    {/* Stats */}
-                    <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-                        {stats.map((stat) => (
-                            <div
-                                key={stat.label}
-                                className="flex items-center gap-2 text-body text-muted-foreground"
-                            >
-                                <stat.icon aria-hidden="true" className="h-4 w-4 text-vibe-link" />
-                                <span className="font-semibold text-foreground">{stat.value}</span>
-                                <span>{stat.label}</span>
-                            </div>
-                        ))}
-                    </div>
+                    {/* Stack count: the one figure on this page that comes from data */}
+                    <p className="mt-8 flex items-center gap-2 text-body text-muted-foreground">
+                        <Users aria-hidden="true" className="h-4 w-4 text-vibe-link" />
+                        <span className="font-semibold text-foreground">{totalCount.toLocaleString()}</span>
+                        <span>{totalCount === 1 ? 'community stack' : 'community stacks'}</span>
+                    </p>
 
                     {/* CTA */}
                     <div className="mt-10">

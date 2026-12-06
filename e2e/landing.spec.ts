@@ -16,6 +16,6 @@ test('tools page is accessible', async ({ page }) => {
     await expect(page).toHaveURL(/.*tools/);
 
     // Check if page title is visible
-    const pageTitle = page.getByRole('heading', { name: /All Tools/i });
+    const pageTitle = page.getByRole('heading', { level: 1, name: /Tools/i });
     await expect(pageTitle).toBeVisible();
 });

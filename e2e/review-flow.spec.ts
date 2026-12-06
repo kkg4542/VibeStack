@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Review Flow', () => {
     const toolSlug = 'chatgpt'; // Assuming this exists from seed
 
-    test.skip('unauthenticated user sees auth dialog when trying to review', async ({ page }) => {
+    test('unauthenticated user sees auth dialog when trying to review', async ({ page }) => {
         // 1. Mock Session (Unauthenticated)
         await page.route('**/api/auth/session', async route => {
             await route.fulfill({ json: {} }); // Empty object for unauthenticated
@@ -14,8 +14,12 @@ test.describe('Review Flow', () => {
 
         // 3. Click a star to enable the submit button
         // Select the button that contains the star svg
-        const starButton = page.locator('button:has(svg.lucide-star)').first();
+        const starButton = page.getByRole('radio', { name: '1 star' });
         await starButton.click();
+
+        // The review text is required, so the browser would block the submit
+        // before the auth check runs.
+        await page.getByPlaceholder('Share your experience').fill('Testing the sign-in prompt.');
 
         // 3. Click Post Review
         const submitButton = page.getByRole('button', { name: /post review/i });
@@ -49,7 +53,7 @@ test.describe('Review Flow', () => {
         await page.goto(`/tool/${toolSlug}`);
 
         // 4. Fill Form
-        const starButton = page.locator('button:has(svg.lucide-star)').nth(4); // 5 stars
+        const starButton = page.getByRole('radio', { name: '5 stars' });
         await starButton.click();
 
         const textarea = page.getByPlaceholder('Share your experience');

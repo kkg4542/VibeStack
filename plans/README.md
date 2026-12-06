@@ -43,7 +43,7 @@ Run one with: `unslop execute plans/00N-….md`.
 ## Verification (2026-12-06)
 - `npx tsc --noEmit`, `npm run lint`: clean. `npx vitest run`: 206 passed, 1 skipped.
 - `next build` not run: the local database holds 20 tools and the build guard in `lib/tools-db.ts` requires 40.
-- Playwright e2e: 10 of 20 fail after the change; the same tests (plus one timing failure) fail on the pre-change commit `78fd295`, so none is new. They are stale selectors (strict-mode matches, an "All Tools" heading that no longer exists) and the local tool-count guard.
+- Playwright e2e: at first 10 of 20 failed, and the same tests also failed on the pre-change commit `78fd295`. Since fixed (selectors updated to the current UI, `expect` timeout raised for `next dev` cold compiles, the load-time check moved to its own project that runs after the rest, the skipped auth-dialog test re-enabled): 21 of 21 pass, twice in a row. The tool pages need at least 40 tools in the database (`lib/tools-db.ts`), so the local run used 20 temporary rows, removed afterwards.
 - Browser checks: the sponsorship cards are reached by Tab and selected by Space and Enter (`aria-checked` follows); `/submit-tool` reports `aria-pressed`; `/auth/signin` and `/community-stacks` skip no heading level.
 - Screenshots of 19 routes, dark and light, at 1440 and 390, compared with the pre-change baseline. Layout unchanged apart from the intended edits. The homepage is taller because the testimonials section now renders: the baseline was shot while `unstable_cache` still held the empty result from before the local test testimonials were added. The tool page was compared separately against the pre-change commit with 20 temporary rows added (removed afterwards).
 - Detector: 1,035 hits before, 427 after.
@@ -58,23 +58,5 @@ Run one with: `unslop execute plans/00N-….md`.
 - **H-6**: `lib/tool-extended-content.ts:885` is prose about placeholder text; the blog title as before; `plans/README.md` quotes it.
 - **B-8a**: `submit-tool` as before; `SponsorshipPlanCard` is now `role="radio"` with keyboard handling (plan 007).
 
-## Found during execution, not fixed (needs the owner)
-- `app/community-stacks/CommunityStacksPageClient.tsx:65-69`: the stat strip shows "Most popular — This Week" and "Updated — Just Now". Neither value comes from data. Proposal: keep only the real stack count, or compute the two others. Removing them changes the header layout, so it is left for a decision.
-
-## Canon rules checked and clean
-DEC-2 on the homepage (no nested frames; rows separated by space and tone), DEC-4 (shadows only on popovers, dialogs, the floating compare bar), DEC-6 (muted tokens documented at ≥7:1), DEC-7 on the homepage (no section kickers), DEC-9 (no decorative gradients or glow; only edge masks and a media scrim), KR-1 (2px radius system; no nested rounded shapes found), KR-19 (monospace only in dev-only error output and the admin markdown editor), ST-11 (no emoji in interface `.tsx` outside admin), ST-13 (the navbar uses the product name as a text wordmark, no invented mark), XP-18 (dark text on orange fills), XP-33 / XP-34 / US-009 (no placeholder, build or service text in production), DEC-5 (testimonials come from verified records; "500+ tools" on `/roadmap` is an open goal, not a claim), C-11 (all-caps is a heading class, prose stays normal case), KR-7 (hero and CTA line breaks are deliberate compositions).
-
-## Detector hits dropped in verification
-- **DS-2a in `app/globals.css` (62)**: that file *is* the token source.
-- **B-1 in `app/**/opengraph-image.tsx` (59)**: Satori needs literal colours.
-- **B-1 `app/layout.tsx:45-46`**: `themeColor` metadata needs literals.
-- **B-2 `InstagramReelCard.tsx`, `MobileNavDrawer.tsx:84`**: scrims over media and behind a drawer.
-- **B-4 (86 `lucide-react` imports)**: one deliberate set, which ST-1 allows; no adapter needed.
-- **H-1 (6)** em dashes in code comments; **H-6 (2)** "The End of Lorem Ipsum" is a blog title.
-- **B-8a `app/submit-tool/page.tsx:189`**: the card contains a real `<Button>` (plan 007 only announces its state).
-- **I-2 `next.config.ts:50`**: an allowed image host, not a hotlinked UI image.
-- **G-5 `HeroMotionBackground.tsx:253`**: one-time ambient fade of a decorative canvas.
-- `app/error.tsx` monospace and `<summary>` without a marker: rendered only when `NODE_ENV === "development"`.
-
-## Already good (no plan)
-Homepage hero, goal picker, category table and closing CTA: one accent colour, square geometry, no gradients, no icon-tile grid, no eyebrow labels, transform/opacity-only motion with reduced-motion guards, real links as hit areas, arrow-key navigation in the category list.
+## Found during execution
+- `app/community-stacks/CommunityStacksPageClient.tsx`: the stat strip showed "Most popular — This Week" and "Updated — Just Now", values that came from no data. The owner chose to keep only the real stack count; done.

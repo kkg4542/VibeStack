@@ -8,8 +8,8 @@ test.describe('Stack Builder Flow', () => {
         // 2. Check hero section
         await expect(page.getByRole('heading', { name: /Find Your Vibe Stack/i })).toBeVisible();
 
-        // 3. Click Start Quiz
-        await page.getByRole('button', { name: /Start Quiz/i }).click();
+        // 3. Click Start Quiz (the hero button; the page repeats it in a closing CTA)
+        await page.getByRole('button', { name: /Start Quiz/i }).first().click();
 
         // 4. Check quiz interface appears
         await expect(page.getByText(/Question 1 of 6/i)).toBeVisible();
@@ -19,8 +19,8 @@ test.describe('Stack Builder Flow', () => {
     test('user can complete stack builder quiz', async ({ page }) => {
         await page.goto('/build');
         
-        // Start quiz
-        await page.getByRole('button', { name: /Start Quiz/i }).click();
+        // Start quiz (the hero button; the page repeats it in a closing CTA)
+        await page.getByRole('button', { name: /Start Quiz/i }).first().click();
 
         // Answer Question 1: Primary Goal
         await page.getByRole('button', { name: /Write Code/i }).click();
@@ -40,9 +40,10 @@ test.describe('Stack Builder Flow', () => {
         // Answer Question 6: What Matters Most
         await page.getByRole('button', { name: /Speed/i }).click();
 
-        // Check results page
-        await expect(page.getByText(/Recommended Stack/i)).toBeVisible();
-        await expect(page.getByRole('heading', { level: 2 })).toBeVisible();
+        // Check results page: the kicker, then the recommended stack's name as an h2
+        const kicker = page.getByText(/Recommended Stack/i);
+        await expect(kicker).toBeVisible();
+        await expect(kicker.locator('xpath=following-sibling::h2[1]')).toHaveText(/\S/);
     });
 });
 
@@ -55,8 +56,8 @@ test.describe('Tools Search and Filter', () => {
         await searchInput.fill('cursor');
         await searchInput.press('Enter');
 
-        // Check that results appear
-        await expect(page.getByText(/cursor/i)).toBeVisible();
+        // Check that the matching tool card appears
+        await expect(page.locator('#tool-card-cursor')).toBeVisible();
     });
 
     test('user can filter tools by category', async ({ page }) => {
@@ -81,8 +82,9 @@ test.describe('Newsletter Subscription', () => {
         // Check hero
         await expect(page.getByRole('heading', { name: /Newsletter/i })).toBeVisible();
 
-        // Fill email
-        const emailInput = page.getByPlaceholder(/Enter your email/i);
+        // Fill email (the page's own form; the footer has a second one)
+        const main = page.locator('main');
+        const emailInput = main.getByPlaceholder(/Enter your email/i);
         await emailInput.fill('test@example.com');
 
         // Mock API response
@@ -94,7 +96,7 @@ test.describe('Newsletter Subscription', () => {
         });
 
         // Click subscribe
-        await page.getByRole('button', { name: /Subscribe/i }).click();
+        await main.getByRole('button', { name: /Subscribe/i }).click();
 
         // Check success message
         await expect(page.getByText(/Successfully subscribed/i)).toBeVisible();
@@ -105,16 +107,18 @@ test.describe('Navigation and Layout', () => {
     test('navigation menu works', async ({ page }) => {
         await page.goto('/');
 
-        // Check navigation links
-        await expect(page.getByRole('link', { name: /Tools/i })).toBeVisible();
-        await expect(page.getByRole('link', { name: /Build/i })).toBeVisible();
+        // Check navigation links (header nav; "Find a stack" leads to /build)
+        const toolsLink = page.locator('#nav-link-tools');
+        const buildLink = page.locator('#nav-link-build');
+        await expect(toolsLink).toBeVisible();
+        await expect(buildLink).toBeVisible();
 
         // Navigate to Tools
-        await page.getByRole('link', { name: /Tools/i }).click();
+        await toolsLink.click();
         await expect(page).toHaveURL(/.*tools/);
 
         // Navigate to Build
-        await page.getByRole('link', { name: /Build/i }).click();
+        await page.locator('#nav-link-build').click();
         await expect(page).toHaveURL(/.*build/);
     });
 
@@ -134,11 +138,12 @@ test.describe('Tool Detail Page', () => {
         await page.goto('/tool/cursor');
 
         // Check tool name
-        await expect(page.getByRole('heading', { name: /Cursor/i })).toBeVisible();
+        await expect(page.getByRole('heading', { level: 1, name: /Cursor/i })).toBeVisible();
 
-        // Check key sections
-        await expect(page.getByText(/Category/i)).toBeVisible();
-        await expect(page.getByText(/Pricing/i)).toBeVisible();
+        // Check key facts in the hero
+        const facts = page.locator('main dl').first();
+        await expect(facts.getByText('Category', { exact: true })).toBeVisible();
+        await expect(facts.getByText('Pricing', { exact: true })).toBeVisible();
 
         // Check write a review section
         await expect(page.getByText(/Write a Review/i)).toBeVisible();
@@ -147,11 +152,11 @@ test.describe('Tool Detail Page', () => {
     test('user can view affiliate link', async ({ page }) => {
         await page.goto('/tool/cursor');
 
-        // Look for visit website button/link
-        const visitButton = page.getByRole('link', { name: /Visit|Website|Try/i });
-        if (await visitButton.isVisible()) {
-            await expect(visitButton).toHaveAttribute('href', /cursor\.sh/);
-        }
+        // The outbound link goes through the same-origin click tracker, /go/[slug].
+        // Its label is an A/B variant (Visit Website / Try Free / Get Started).
+        const visitButton = page.locator('main a[href^="/go/"]').first();
+        await expect(visitButton).toBeVisible();
+        await expect(visitButton).toHaveAttribute('href', /^\/go\/cursor(\?|$)/);
     });
 });
 
@@ -162,14 +167,13 @@ test.describe('Responsive Design', () => {
         
         await page.goto('/');
 
-        // Check that mobile menu button exists
-        const mobileMenuButton = page.getByRole('button', { name: /menu|open/i });
-        if (await mobileMenuButton.isVisible()) {
-            await mobileMenuButton.click();
-            
-            // Check that navigation is visible
-            await expect(page.getByRole('navigation')).toBeVisible();
-        }
+        // Open the mobile menu
+        const mobileMenuButton = page.getByRole('button', { name: 'Open navigation menu' });
+        await expect(mobileMenuButton).toBeVisible();
+        await mobileMenuButton.click();
+
+        // Check that the drawer's navigation is visible
+        await expect(page.getByRole('navigation', { name: 'Quick links' })).toBeVisible();
     });
 
     test('page is responsive on tablet', async ({ page }) => {
@@ -182,24 +186,14 @@ test.describe('Responsive Design', () => {
     });
 });
 
-test.describe('Performance and Accessibility', () => {
-    test('page loads within acceptable time', async ({ page }) => {
-        const start = Date.now();
-        await page.goto('/');
-        const loadTime = Date.now() - start;
-        
-        // Page should load in less than 3 seconds
-        expect(loadTime).toBeLessThan(3000);
-    });
-
+test.describe('Accessibility', () => {
     test('images have alt text', async ({ page }) => {
         await page.goto('/tools');
         
-        const images = await page.locator('img').all();
-        for (const img of images) {
-            const alt = await img.getAttribute('alt');
-            // Skip decorative images (they might have empty alt)
-            // But most images should have descriptive alt text
-        }
+        // Every image needs an alt attribute; decorative ones may use alt="".
+        const missingAlt = await page.locator('img:not([alt])').evaluateAll(
+            (imgs) => imgs.map((img) => (img as HTMLImageElement).src)
+        );
+        expect(missingAlt).toEqual([]);
     });
 });
