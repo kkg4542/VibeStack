@@ -145,6 +145,29 @@ const nextConfig: NextConfig = {
         destination: '/tool/midjourney',
         permanent: true,
       },
+      // Pairs that comparePairs() published once and later dropped when the
+      // tool list changed (it keeps only the first COMPARE_PAIR_LIMIT
+      // same-category pairs). Google had crawled them and reported them as 404
+      // in Search Console (Dec 2026). Both tools still exist, so each goes to
+      // its first tool's page, as the retired pairs above do. Remove an entry
+      // here if its pair is ever published again: a redirect shadows the page.
+      ...[
+        'bolt-new-vs-replit',
+        'bolt-new-vs-aider',
+        'bolt-new-vs-cody',
+        'bolt-new-vs-coderabbit',
+        'v0-by-vercel-vs-tabnine',
+        'v0-by-vercel-vs-windsurf-ide',
+        'v0-by-vercel-vs-cosine',
+        'v0-by-vercel-vs-cody',
+        'v0-by-vercel-vs-supermaven',
+        'v0-by-vercel-vs-coderabbit',
+        'v0-by-vercel-vs-gemini-code-assist',
+      ].map((pair) => ({
+        source: `/compare/${pair}`,
+        destination: `/tool/${pair.split('-vs-')[0]}`,
+        permanent: true,
+      })),
       // The Efficiency Stack was Supermaven + Cursor. Retiring Supermaven left
       // it a one-tool "stack", so it was dropped from lib/stacks.ts rather than
       // published as a list of one. /stack/[stackId] uses dynamicParams: false
