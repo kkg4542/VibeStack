@@ -18,7 +18,15 @@ export default defineConfig({
         {
             name: 'chromium',
             use: { ...devices['Desktop Chrome'] },
-            testIgnore: /performance\.spec\.ts/,
+            testIgnore: /(performance|text-overlap)\.spec\.ts/,
+        },
+        {
+            // The text collision check loads every route at three widths; it
+            // runs after the functional tests so it does not slow them down.
+            name: 'text-overlap',
+            use: { ...devices['Desktop Chrome'] },
+            testMatch: /text-overlap\.spec\.ts/,
+            dependencies: ['chromium'],
         },
         {
             // Timing checks run alone, after the functional tests, so parallel
@@ -26,7 +34,7 @@ export default defineConfig({
             name: 'performance',
             use: { ...devices['Desktop Chrome'] },
             testMatch: /performance\.spec\.ts/,
-            dependencies: ['chromium'],
+            dependencies: ['text-overlap'],
         },
     ],
     webServer: {

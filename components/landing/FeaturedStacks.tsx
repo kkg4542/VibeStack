@@ -70,7 +70,9 @@ export function FeaturedStacks({ stacks, freePlanById = {} }: FeaturedStacksProp
                     {stack.name}
                   </span>
                   <span className="flex shrink-0 flex-col items-end text-right md:order-3 md:justify-self-end">
-                    <span className="font-display text-[clamp(32px,4.2vw,64px)] text-vibe-link group-hover:text-vibe-deep group-focus-visible:text-vibe-deep">
+                    {/* The display face's slash hangs 0.215em below the baseline, past
+                        the .88 line box; the bottom padding keeps it off the label. */}
+                    <span className={cn("font-display text-[clamp(32px,4.2vw,64px)] text-vibe-link group-hover:text-vibe-deep group-focus-visible:text-vibe-deep", freePlan && "pb-[0.28em]")}>
                       {freePlan ? `${freePlan.free}/${freePlan.total}` : stack.tools.length}
                     </span>
                     <span className="text-body leading-none text-foreground group-hover:text-vibe-deep group-focus-visible:text-vibe-deep">

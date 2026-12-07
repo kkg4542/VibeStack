@@ -60,3 +60,7 @@ Run one with: `unslop execute plans/00N-….md`.
 
 ## Found during execution
 - `app/community-stacks/CommunityStacksPageClient.tsx`: the stat strip showed "Most popular — This Week" and "Updated — Just Now", values that came from no data. The owner chose to keep only the real stack count; done.
+
+## Found after deploy (2026-12-07)
+- `components/landing/FeaturedStacks.tsx`: in Popular stacks, the slash of "2/2" ran into the "with a free plan" label below it, at every width. The `.font-display` line height is .88 and the Big Shoulders slash hangs 0.215em below the baseline, past the line box. The defect predates this audit (`94d08a1`), so the before/after screenshot comparison, which only looks for changes, could not show it, and the detector reads code, not rendered glyphs. Fixed with `pb-[0.28em]` on the number when it is a fraction.
+- New check `e2e/text-overlap.spec.ts` (its own Playwright project, after the functional tests): for every large or tight-leading text element on 12 routes at 1440, 768 and 390px, it compares screenshots with each text hidden in turn and fails when two inks touch. It fails on the old code and passes on the fix; a full sweep of 27 routes at four widths found no other collision.
