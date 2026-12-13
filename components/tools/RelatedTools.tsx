@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ToolData } from "@/lib/tool-types";
 import { getToolIcon } from "@/components/icons/tool-icons";
+import { pickRelatedTools } from "@/lib/related-tools";
 
 interface Props {
     currentSlug: string;
@@ -16,21 +17,7 @@ interface Props {
  * Hover or focus turns the whole card into an orange field with dark text.
  */
 export function RelatedTools({ currentSlug, category, pricing, tools, title = "Related tools" }: Props) {
-    // Smart algorithm: prioritize same category, then similar pricing
-    const relatedTools = tools
-        .filter((t) => t.slug !== currentSlug)
-        .map((t) => {
-            // Calculate relevance score
-            let score = 0;
-            if (t.category === category) score += 10;
-            if (t.pricing === pricing) score += 5;
-            // Secondary: same category but different pricing
-            if (t.category === category && t.pricing !== pricing) score += 3;
-            return { tool: t, score };
-        })
-        .sort((a, b) => b.score - a.score)
-        .slice(0, 4)
-        .map((item) => item.tool);
+    const relatedTools = pickRelatedTools(currentSlug, category, pricing, tools);
 
     if (relatedTools.length === 0) return null;
 

@@ -5,6 +5,7 @@ import { stacks, STACKS_REVISED } from "@/lib/stacks";
 import { BEST_CATEGORIES, BEST_REVISED } from "@/lib/best-categories";
 import { comparePairs } from "@/lib/compare-content";
 import { toolLastRevised } from "@/lib/tool-revised";
+import { prisma } from "@/lib/prisma";
 
 const CATEGORY_SLUGS = ["coding", "management", "productivity", "assistance", "design", "other"];
 
@@ -25,7 +26,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         { route: "/tools", priority: 0.9, changeFrequency: "weekly" as const },
         { route: "/blog", priority: 0.8, changeFrequency: "weekly" as const },
         { route: "/compare", priority: 0.8, changeFrequency: "weekly" as const },
-        { route: "/community-stacks", priority: 0.8, changeFrequency: "weekly" as const },
         { route: "/about", priority: 0.6, changeFrequency: "monthly" as const },
         { route: "/build", priority: 0.7, changeFrequency: "monthly" as const },
         { route: "/submit-tool", priority: 0.6, changeFrequency: "monthly" as const },
@@ -107,8 +107,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         };
     });
 
+    // /community-stacks is noindex while it lists nothing; only submit it once
+    // a public stack exists. A failed count leaves it out rather than failing
+    // the whole sitemap.
+    const hasCommunityStacks = await prisma.communityStack
+        .count({ where: { isPublic: true } })
+        .then((n) => n > 0)
+        .catch(() => false);
+    const communityPages = hasCommunityStacks
+        ? [{
+              url: `${baseUrl}/community-stacks`,
+              lastModified: staticLastModified,
+              changeFrequency: "weekly" as const,
+              priority: 0.8,
+          }]
+        : [];
+
     return [
         ...staticPages,
+        ...communityPages,
         ...categoryPages,
         ...toolPages,
         ...stackPages,

@@ -188,3 +188,35 @@ export function getRelatedPosts(post: BlogPost, posts: BlogPost[], limit = 4): B
     const picked = ranked.filter((p) => p !== next).slice(0, next ? limit - 1 : limit);
     return next ? [...picked, next] : picked;
 }
+
+/**
+ * English posts that talk about a tool, for the "<Tool> on the blog" list on
+ * /tool/[slug].
+ *
+ * Links only ran blog → tool, so a post's inbound links were the blog index,
+ * its four "More from the blog" siblings and the odd in-body mention — the
+ * posts Search Console left at "Crawled - currently not indexed" sat at 6-8
+ * inbound pages against a site median of 9. A tool page linking back to the
+ * posts that discuss it is the natural reverse edge.
+ *
+ * "Talks about" means the post's tags name the tool (the same rule as
+ * getRelatedContent, so the two directions agree), its hand-picked callout is
+ * the tool, or its body links to the tool page. Tag matches rank first, then body links; ties keep blog order.
+ * Korean posts are skipped because the tool pages are English.
+ */
+export function getPostsMentioningTool(tool: ToolData, posts: BlogPost[], limit = 3): BlogPost[] {
+    const href = `href="/tool/${tool.slug}"`;
+    return posts
+        .filter((p) => (p.lang ?? "en") === "en")
+        .map((p, i) => {
+            const tagged =
+                (p.tags ?? []).some((tag) => matchesTag(tool, tag)) ||
+                (p.callout?.kind === "tool" && p.callout.slug === tool.slug);
+            const linked = p.content.includes(href);
+            return { p, i, score: (tagged ? 2 : 0) + (linked ? 1 : 0) };
+        })
+        .filter(({ score }) => score > 0)
+        .sort((a, b) => b.score - a.score || a.i - b.i)
+        .slice(0, limit)
+        .map(({ p }) => p);
+}

@@ -18,6 +18,7 @@ import { fitTitle } from "@/lib/seo-title";
 import sanitizeHtml from "sanitize-html";
 
 import { ToolCompareLinks } from "@/components/seo/ToolCompareLinks";
+import { ToolBlogLinks } from "@/components/seo/ToolBlogLinks";
 
 import { ToolHero } from "./components/ToolHero";
 import { ToolSEO } from "./components/ToolSEO";
@@ -516,6 +517,9 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
                             toolTitle={tool.title}
                             tools={allTools}
                         />
+
+                        {/* Blog posts that discuss this tool (reverse of the blog → tool links) */}
+                        <ToolBlogLinks tool={tool} />
 
                         {/* Similar Tools */}
                         <RelatedTools

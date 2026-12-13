@@ -262,20 +262,59 @@ export const postsKo: BlogPost[] = [
     excerpt:
       "usevibestack.com 소개 릴스 정리본. 목표를 고르면 맞는 AI 도구 조합과 설정 순서가 나오는 방식을 'Coding beginners' 예시로 적었어요.",
     date: "Nov 29, 2026",
+    updated: "Dec 13, 2026",
     author: "David Kim",
     category: "Guide",
-    readTime: "2 min read",
+    readTime: "7 min read",
     image: "/images/blog/usevibestack-pick-goal-ai-tool-stack.png",
     // No tags: tag matching would drop an English "Our X review" callout mid-article.
     tags: [],
     reel: { url: "https://www.instagram.com/vibestack.ai/reel/DgV9ND4MEL1/" },
+    faq: [
+      {
+        q: "usevibestack.com은 돈을 내야 하나요?",
+        a: "둘러보는 건 무료예요. 목표를 고르고 스택 페이지와 도구 페이지를 보는 데 결제가 필요 없어요. 돈이 드는 건 스택 안의 각 도구를 유료 플랜으로 쓸 때예요.",
+      },
+      {
+        q: "스택에 있는 도구를 한 번에 다 설치해야 하나요?",
+        a: "아니요. 설정 순서 1단계에 나오는 도구 하나부터 시작하면 돼요. 예를 들어 Learner Stack은 설치 없이 Replit을 여는 것부터 시작해요.",
+      },
+      {
+        q: "첫 화면의 목표 목록은 바뀌나요?",
+        a: "네. 첫 화면에는 인기 스택 6개의 목표가 보이고, 목록과 순서는 바뀔 수 있어요. 목록에 없는 스택(Vibe Coding, Weekend Build)은 스택 페이지에서 바로 볼 수 있어요.",
+      },
+      {
+        q: "도구 가격은 어디서 확인하나요?",
+        a: "각 도구 페이지의 Pricing detail에 요금제와 무료 플랜 한도를 적어 두었어요. 가격은 자주 바뀌니 결제 전에는 도구의 공식 요금 페이지에서 한 번 더 확인해 주세요.",
+      },
+    ],
     content: `
-      <p>릴스에서 보여 드린 usevibestack.com 이용 방법 정리본이에요. 어떤 AI 도구부터 시작해야 할지 몰라서 못 시작했다면, 목표를 먼저 고르면 돼요.</p>
+      <p>릴스에서 보여 드린 usevibestack.com 이용 방법 정리본이에요. 어떤 AI 도구부터 시작해야 할지 몰라서 못 시작했다면, 목표를 먼저 고르면 돼요. 12/13에 내용을 보강했어요. 첫 화면의 목표 6개가 각각 어떤 도구 조합으로 이어지는지, 무료로 시작할 때 어디서 막히는지까지 사이트에 적힌 내용 기준으로 정리했어요.</p>
+
+      <h2>왜 도구가 아니라 목표부터 고르나요</h2>
+      <p>AI 도구는 많고, 비슷해 보이는 것도 많아요. 저희 사이트에도 코딩·디자인·비서·생산성·관리·기타 여섯 분류로 나눠 도구를 모아 두었어요. 도구 이름부터 보면 "이것도 좋아 보이고 저것도 좋아 보여서" 아무것도 못 고르기 쉬워요.</p>
+      <p>그래서 첫 화면은 질문을 바꿔요. "어떤 도구가 좋아요?"가 아니라 "무엇을 하고 싶어요?"예요. 목표를 고르면 함께 쓰기 좋은 도구 두세 개를 묶은 조합(스택)과, 그 도구를 어떤 순서로 설정하면 되는지가 같이 나와요. 둘러보는 데는 가입도 돈도 들지 않아요.</p>
 
       <h2>어떻게 쓰나요</h2>
-      <p><a href="https://usevibestack.com" target="_blank" rel="noopener noreferrer">usevibestack.com</a> 첫 화면에서 목표를 고르면, 그 목표에 맞는 AI 도구 조합(스택)과 설정 순서가 나와요.</p>
+      <ol>
+        <li><a href="https://usevibestack.com" target="_blank" rel="noopener noreferrer">usevibestack.com</a> 첫 화면에서 'Your goal, your stack.' 아래 목표 하나를 고르세요.</li>
+        <li>그 목표의 스택 이름, 도구 조합, 설정 순서 4단계가 바로 나와요.</li>
+        <li>'Open this stack'을 누르면 스택 페이지가 열려요. 도구마다 무료 플랜이 있는지가 각 도구 페이지 기준으로 표시돼요.</li>
+        <li>도구 이름을 누르면 도구 페이지로 가요. 요금제, 장단점, 대신 쓸 만한 도구까지 볼 수 있어요.</li>
+      </ol>
 
-      <h2>예시: Coding beginners</h2>
+      <h2>첫 화면의 목표 6개와 도구 조합 (12/13 기준)</h2>
+      <ul>
+        <li><strong>Coding beginners</strong> → <a href="/stack/learner">The Learner Stack</a> (Cursor + Replit)</li>
+        <li><strong>Research</strong> → <a href="/stack/smart-assistant">The Smart Assistant Stack</a> (Claude + Perplexity)</li>
+        <li><strong>Rapid prototyping</strong> → <a href="/stack/magic-wand">The Magic Wand Stack</a> (v0 by Vercel + Builder.io)</li>
+        <li><strong>Professional designers</strong> → <a href="/stack/product-designer">The Product Designer Stack</a> (Builder.io + v0 by Vercel)</li>
+        <li><strong>Professional developers</strong> → <a href="/stack/power-pair">The Power Pair Stack</a> (GitHub Copilot + Gemini Code Assist)</li>
+        <li><strong>Senior developers</strong> → <a href="/stack/10x-engineer">The 10x Engineer Stack</a> (Devin + Linear)</li>
+      </ul>
+      <p>목표 목록과 순서는 사이트에서 바뀔 수 있어요. 아래에서 처음 시작하는 분이 많이 고를 세 가지를 자세히 볼게요.</p>
+
+      <h2>예시 1: Coding beginners</h2>
       <p>"Coding beginners"를 고르면 <strong>The Learner Stack (Cursor + Replit)</strong>이 열리고, 설정 순서 4단계가 같이 나와요.</p>
       <ol>
         <li>Replit 열기 (설치 없이)</li>
@@ -283,14 +322,83 @@ export const postsKo: BlogPost[] = [
         <li>쓰면서 바로 설명 받기</li>
         <li>만들고 바로 공유</li>
       </ol>
-      <p>둘 다 무료 플랜이 있다고 사이트에 표시돼 있어요. 가격과 한도는 바뀔 수 있으니 각 도구 페이지에서 확인해 주세요.</p>
+      <p>Replit은 브라우저에서 바로 열리는 개발 환경이라 내 컴퓨터에 아무것도 설치하지 않고 시작할 수 있어요. Cursor는 AI와 함께 코드를 쓰는 편집기예요. 처음 배울 때는 "왜 이렇게 쓰는지"를 바로 물어볼 수 있다는 점이 커요.</p>
+      <p>둘 다 무료 플랜이 있다고 사이트에 표시돼 있어요. 다만 무료 플랜에는 한도가 있어요. 각 도구 페이지의 요금 설명 기준으로는 이래요.</p>
+      <ul>
+        <li><a href="/tool/replit">Replit</a>: 무료 Starter에는 하루 Agent 사용량, 적은 월 클라우드 크레딧, 공개 앱 1개가 들어 있어요. 유료 플랜을 써도 많이 쓴 만큼 사용료가 따로 붙어요.</li>
+        <li><a href="/tool/cursor">Cursor</a>: 무료 플랜은 Agent·Chat·Tab 사용량이 제한돼 있고, 다른 회사 모델(Claude, GPT)은 들어 있지 않아요.</li>
+      </ul>
+
+      <h2>예시 2: Research</h2>
+      <p>"Research"를 고르면 <strong>The Smart Assistant Stack (Claude + Perplexity)</strong>이 나와요. 설정 순서는 이래요.</p>
+      <ol>
+        <li>Perplexity로 웹 검색하기</li>
+        <li>Claude로 깊게 파고들기</li>
+        <li>예시와 설명 받기</li>
+        <li>둘에서 얻은 내용을 합치기</li>
+      </ol>
+      <p>나눠 쓰는 이유는 역할이 달라서예요. Perplexity는 출처 링크를 붙여 답하는 검색형 비서이고, Claude는 긴 글을 읽고 정리하거나 깊게 따져 보는 데 강해요. 먼저 Perplexity로 자료를 모으고, 모은 내용을 Claude에게 정리해 달라고 하는 흐름이에요.</p>
+      <ul>
+        <li><a href="/tool/perplexity">Perplexity</a>: 무료 플랜은 하루 Deep Research 5번, Pro Search 3번이에요.</li>
+        <li><a href="/tool/claude">Claude</a>: 무료 플랜은 Sonnet·Haiku 모델만 쓸 수 있고, 5시간·주 단위 사용 한도가 있어요. Claude Code는 무료 플랜에 들어 있지 않아요.</li>
+      </ul>
+
+      <h2>예시 3: Rapid prototyping</h2>
+      <p>"Rapid prototyping"을 고르면 <strong>The Magic Wand Stack (v0 by Vercel + Builder.io)</strong>이 나와요. 아이디어를 화면으로 빨리 확인하고 싶을 때 쓰는 조합이에요.</p>
+      <ol>
+        <li>만들고 싶은 화면을 말로 설명하기</li>
+        <li>AI가 React 컴포넌트를 만들어 주기</li>
+        <li>바로 쓸 수 있는 코드로 내보내기</li>
+        <li>한 번에 배포하기</li>
+      </ol>
+      <p>v0가 설명을 화면 코드로 바꿔 주고, Builder.io에서 그 화면을 끌어서 옮기거나 고쳐요. 디자인 툴을 다루지 않아도 화면을 먼저 볼 수 있다는 게 장점이에요.</p>
+      <ul>
+        <li><a href="/tool/v0-by-vercel">v0</a>: 크레딧 방식이에요. 무료 플랜은 하루 메시지 7개까지예요.</li>
+        <li><a href="/tool/builder-io">Builder.io</a>: 무료 플랜으로 비주얼 편집기를 실제 페이지에 붙여 시험해 볼 수 있어요. 쓰는 사람과 사용량이 늘면 비용도 늘어요.</li>
+      </ul>
+
+      <h2>나머지 세 목표는 이런 분께 맞아요</h2>
+      <ul>
+        <li><strong>Professional designers</strong>: Figma에서 디자인한 걸 Builder.io로 연결해 코드로 바꾸는 흐름이에요. 이미 Figma를 쓰는 디자이너·팀용이에요.</li>
+        <li><strong>Professional developers</strong>: 편집기 안에서 GitHub Copilot은 자동 완성, Gemini Code Assist는 여러 파일을 보고 하는 질문을 맡아요. 단, Gemini Code Assist는 2026년 6월 18일부터 개인 무료 사용이 끝나 유료 Standard·Enterprise 좌석이 필요해요. 그래서 이 스택은 두 도구 중 하나만 무료 플랜이 있다고 표시돼요.</li>
+        <li><strong>Senior developers</strong>: Linear에 할 일을 적고 Devin(코딩 에이전트)이 구현을 맡는 조합이에요. <a href="/tool/devin-ai">Devin</a>은 좌석이 아니라 에이전트가 일한 양으로 요금을 매겨요. 처음 배우는 분보다는 일을 나눠 맡길 줄 아는 개발자에게 맞아요.</li>
+      </ul>
+
+      <h2>내 목표가 목록에 없다면</h2>
+      <p>첫 화면에는 6개만 보이지만 스택 페이지는 더 있어요.</p>
+      <ul>
+        <li>말로 설명해서 앱을 만들어 보고 싶다면 <a href="/stack/vibe-coding">The Vibe Coding Stack</a> (Cursor + Claude + Vercel)</li>
+        <li>주말 이틀 안에 작은 앱을 올려 보고 싶다면 <a href="/stack/weekend-build">The Weekend Build Stack</a> (Claude + Bolt.new + Vercel)</li>
+        <li>분야별로 고르고 싶다면 <a href="/best/coding">코딩</a>·<a href="/best/design">디자인</a>·<a href="/best/assistance">AI 비서</a> 모음 페이지</li>
+        <li>두 도구 중 고민이라면 <a href="/compare">비교 페이지</a></li>
+      </ul>
+
+      <h2>무료로 시작할 때 막히는 곳</h2>
+      <p>"무료 플랜 있음"은 "계속 무료로 다 된다"는 뜻이 아니에요. 도구 페이지에 적힌 내용 중 처음 시작하는 분이 자주 걸릴 만한 것만 모았어요.</p>
+      <ul>
+        <li>Claude 무료 플랜으로는 Claude Code를 못 써요. Pro 이상이 필요해요.</li>
+        <li><a href="/tool/vercel">Vercel</a>의 무료 Hobby 플랜은 개인·비상업용이에요. 돈을 받는 서비스라면 Pro가 필요해요.</li>
+        <li><a href="/tool/bolt-new">Bolt.new</a> 무료 플랜은 만든 사이트에 Bolt 표시가 붙고, 하루 토큰 한도가 있어요.</li>
+        <li>v0 무료 플랜은 하루 메시지 7개까지라, 화면을 여러 번 고치다 보면 금방 닿아요.</li>
+        <li>Gemini Code Assist는 이제 개인 무료 플랜이 없어요.</li>
+      </ul>
+      <p>그래서 처음에는 한 목표, 한 스택만 골라 무료 플랜으로 끝까지 한 번 해 보는 걸 권해요. 한도에 자주 닿을 때 그 도구 하나만 유료로 바꾸면 돼요.</p>
 
       <h2>알아 둘 점</h2>
       <ul>
         <li>릴스 캡션에 적은 도구·스택 개수는 11/29 사이트 기준이고, 사이트는 계속 바뀌어요.</li>
+        <li>이 글의 요금·한도는 12/13에 각 도구 페이지에 적힌 내용 기준이에요. 가격과 한도는 자주 바뀌니 결제 전에 공식 요금 페이지에서 한 번 더 확인해 주세요.</li>
+        <li>스택은 저희가 고른 조합이에요. 정답이 아니라 시작점으로 써 주세요.</li>
         <li>둘러보는 건 무료예요.</li>
       </ul>
       <p>목표를 골라 보세요 → <a href="https://usevibestack.com" target="_blank" rel="noopener noreferrer">usevibestack.com</a></p>
+      <p>AI 도구를 뭐부터 써야 할지 묻는 친구에게 이 글을 보내 주세요.</p>
+
+      <h2>출처</h2>
+      <ul>
+        <li>usevibestack.com 첫 화면과 스택 페이지 (12/13 기준)</li>
+        <li>각 도구 페이지의 Pricing detail: Cursor, Replit, Claude, Perplexity, v0 by Vercel, Builder.io, GitHub Copilot, Gemini Code Assist, Devin, Vercel, Bolt.new</li>
+      </ul>
     `,
   },
   {

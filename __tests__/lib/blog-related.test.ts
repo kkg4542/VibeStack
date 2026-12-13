@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { getInlineCallout, getRelatedContent, hasNoRelatedContent, pickInlineCallout } from "@/lib/blog-related";
+import { getInlineCallout, getPostsMentioningTool, getRelatedContent, hasNoRelatedContent, pickInlineCallout } from "@/lib/blog-related";
 import { blogPosts } from "@/lib/blog";
 import { BEST_CATEGORIES } from "@/lib/best-categories";
 import { hasExtendedContent } from "@/lib/tool-extended-content";
@@ -189,5 +189,60 @@ describe("getRelatedPosts", () => {
         const inbound = new Map(blogPosts.map((p) => [p.slug, 0]));
         for (const post of blogPosts) for (const r of getRelatedPosts(post, blogPosts)) inbound.set(r.slug, inbound.get(r.slug)! + 1);
         expect([...inbound.entries()].filter(([, c]) => c === 0)).toEqual([]);
+    });
+});
+
+describe("getPostsMentioningTool", () => {
+    const mk = (slug: string, extra: Partial<BlogPost>): BlogPost => ({ ...post([]), slug, ...extra });
+
+    it("finds posts by tag, by hand-picked callout and by an in-body link, tags first", () => {
+        const posts = [
+            mk("body-link", { content: '<p>See <a href="/tool/aider">Aider</a>.</p>' }),
+            mk("tagged", { tags: ["Aider"] }),
+            mk("callout", { callout: { kind: "tool", slug: "aider" } }),
+            mk("unrelated", { tags: ["Cursor"], content: '<a href="/tool/cursor">' }),
+        ];
+        const aider = TOOLS.find((t) => t.slug === "aider")!;
+        expect(getPostsMentioningTool(aider, posts).map((p) => p.slug)).toEqual(["tagged", "callout", "body-link"]);
+    });
+
+    it("does not treat a link to a longer slug as a mention", () => {
+        const posts = [mk("x", { content: '<a href="/tool/cursor-pro">' })];
+        const cursor = TOOLS.find((t) => t.slug === "cursor")!;
+        expect(getPostsMentioningTool(cursor, posts)).toEqual([]);
+    });
+
+    it("skips Korean posts and caps the list", () => {
+        const posts = [
+            mk("ko", { tags: ["Cursor"], lang: "ko" }),
+            ...[1, 2, 3, 4].map((i) => mk(`en-${i}`, { tags: ["Cursor"] })),
+        ];
+        const cursor = TOOLS.find((t) => t.slug === "cursor")!;
+        const found = getPostsMentioningTool(cursor, posts);
+        expect(found.map((p) => p.slug)).toEqual(["en-1", "en-2", "en-3"]);
+    });
+
+    it("links real tool pages back to the review posts Search Console left unindexed", () => {
+        const elevenlabs = tool("elevenlabs", "ElevenLabs", "Other");
+        const runway = tool("runway", "Runway", "Design");
+        expect(getPostsMentioningTool(elevenlabs, blogPosts).map((p) => p.slug)).toContain("elevenlabs-review");
+        expect(getPostsMentioningTool(runway, blogPosts).map((p) => p.slug)).toContain("sora-video-generation-revolution");
+    });
+});
+
+describe("usevibestack-pick-goal-ai-tool-stack", () => {
+    const p = blogPosts.find((x) => x.slug === "usevibestack-pick-goal-ai-tool-stack")!;
+
+    it("is no longer a thin reel summary", () => {
+        const words = p.content.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+        expect(words).toBeGreaterThan(900);
+    });
+
+    it("only links stack pages that exist", async () => {
+        const { stacks } = await import("@/lib/stacks");
+        const ids = new Set(stacks.map((s) => s.id));
+        const linked = [...p.content.matchAll(/href="\/stack\/([^"]+)"/g)].map((m) => m[1]);
+        expect(linked.length).toBeGreaterThan(0);
+        for (const id of linked) expect(ids.has(id)).toBe(true);
     });
 });

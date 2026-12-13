@@ -572,7 +572,7 @@ export const postsBatch4: BlogPost[] = [
       <ul>
         <li><strong><a href="https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals" target="_blank" rel="noopener">Gemini Code Assist for individuals</a>.</strong> Google says that starting June 18, 2026 the IDE extensions stopped serving requests for the individual, AI Pro and AI Ultra tiers, and points users to Antigravity.</li>
         <li><strong><a href="https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-developer-ide-end-of-support.html" target="_blank" rel="noopener">Amazon Q Developer IDE plugins</a>.</strong> AWS says it will discontinue support for the Q Developer IDE plugins on April 30, 2027, and points to Kiro. The pricing page still lists a Free tier (50 agentic requests a month) and Pro at $19/user/mo, but starting there means planning a move within months.</li>
-        <li><strong>Tabnine.</strong> Its public pricing URL now redirects to a contact-sales page. There is no public price we could verify; check with the vendor.</li>
+        <li><strong><a href="/tool/tabnine">Tabnine</a>.</strong> Its public pricing URL now redirects to a contact-sales page. There is no public price we could verify; check with the vendor.</li>
         <li><strong>Cody (Sourcegraph).</strong> Sourcegraph's pricing page lists only an Enterprise plan with a minimum annual contract. No Cody plan or free plan is listed.</li>
       </ul>
 
