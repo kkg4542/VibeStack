@@ -5,6 +5,7 @@ import { stacks, STACKS_REVISED } from "@/lib/stacks";
 import { BEST_CATEGORIES, BEST_REVISED } from "@/lib/best-categories";
 import { comparePairs } from "@/lib/compare-content";
 import { toolLastRevised } from "@/lib/tool-revised";
+import { apps, APPS_REVISED } from "@/lib/apps";
 import { prisma } from "@/lib/prisma";
 
 const CATEGORY_SLUGS = ["coding", "management", "productivity", "assistance", "design", "other"];
@@ -123,8 +124,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           }]
         : [];
 
+    // Landing pages for the founder's own iPhone/Mac apps
+    const appPages = ["", ...apps.map((a) => `/${a.slug}`)].map((suffix) => ({
+        url: `${baseUrl}/apps${suffix}`,
+        lastModified: new Date(APPS_REVISED),
+        changeFrequency: "monthly" as const,
+        priority: 0.6,
+    }));
+
     return [
         ...staticPages,
+        ...appPages,
         ...communityPages,
         ...categoryPages,
         ...toolPages,
