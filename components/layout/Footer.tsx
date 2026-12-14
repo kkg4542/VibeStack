@@ -117,6 +117,7 @@ export function Footer() {
                                 <li><Link href="/compare" className={LINK}>Compare</Link></li>
                                 <li><Link href="/favorites" className={LINK}>Favorites</Link></li>
                                 <li><Link href="/blog" className={LINK}>Blog</Link></li>
+                                <li><Link href="/apps" className={LINK}>Our apps</Link></li>
                             </ul>
                         </div>
 
